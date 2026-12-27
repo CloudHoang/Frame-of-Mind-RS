@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to Frame of Mind are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+This file covers the Home Assistant integration. Additions to the art
+catalogue are published separately and reach every installation without a
+new release.
+
+## [Unreleased]
+
+### Added
+
+- Daily public-domain painting on a Samsung The Frame TV, uploaded without a
+  matte through the SamsungTV Smart integration.
+- Selection by season and weather forecast, with season mode and weather mode
+  switches and Auto / Always / Never for each season and weather type.
+- No repeats within a configurable number of days.
+- Entities: Artwork, Artist and Description sensors; Next artwork and Never
+  show this artwork buttons; an Artwork select to pick a work by hand; switches
+  for the daily change, season mode and weather mode.
+- Actions `frame_of_mind.show` and `frame_of_mind.hide`.
+- Blueprint for a daily notification with Skip and Never show again buttons.
+- Retry of failed uploads when the TV comes back and every 15 minutes.
+- Catalogue of 145 works with sources, licences, colours and descriptions.
+- Icon and logo for Home Assistant and HACS.
+
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/commits/main

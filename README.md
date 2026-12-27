@@ -71,6 +71,15 @@ uv venv && uv pip install -r requirements_test.txt
 uv run pytest
 ```
 
+## Releasing
+
+1. Update `version` in `custom_components/frame_of_mind/manifest.json`.
+2. In `CHANGELOG.md`, rename *Unreleased* to the new version and date, and
+   start a new empty *Unreleased* section.
+3. Commit and push, then create a GitHub release with the tag `v<version>`.
+   The *Release* workflow checks that the tag, the manifest and the changelog
+   agree, and runs all checks on the tagged code.
+
 ## Contributing a work
 
 1. Find a high-resolution, public-domain reproduction (museum open-access
