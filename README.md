@@ -31,15 +31,21 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
 ## Requirements
 
 - Home Assistant 2026.12 or later
-- A Samsung The Frame TV, controlled by a version of the SamsungTV Smart
-  integration (`samsungtv_smart`) that provides the Art Mode services
+- A Samsung The Frame TV, controlled by the
+  [SamsungTV Smart and Art Mode](https://github.com/TheFab21/ha-samsungtv-smart)
+  integration (`samsungtv_smart`, installed through the Marketplace), which provides the
+  Art Mode services. Frame of Mind is tested with version 9.20.4 of that
+  integration and a 2022 The Frame (QE55LS03B).
 - A weather entity with a daily forecast, for weather mode
 
 ## Installation
 
-1. In HACS, add this repository as a custom repository (type *Integration*)
-   and install **Frame of Mind**. Restart Home Assistant.
-2. Go to **Settings → Devices & services → Add integration → Frame of Mind**.
+1. Go to **Settings → Marketplace**, choose **Add from link**, paste
+   `https://github.com/fjwillemsen/ha_frame_of_mind` and install
+   **Frame of Mind**. (Before Home Assistant 2026.11, the Marketplace was the
+   separate HACS add-on.)
+2. Set it up when asked, or go to
+   **Settings → Devices & services → Add integration → Frame of Mind**.
 3. Choose your Frame TV, a weather entity with a daily forecast and the time
    of the daily change. The catalogue address is filled in for you.
 
@@ -80,17 +86,34 @@ uv run pytest
    The *Release* workflow checks that the tag, the manifest and the changelog
    agree, and runs all checks on the tagged code.
 
-## Contributing a work
+## Contributing art
+
+Suggestions are very welcome, both single works and whole collections:
+
+- **Suggest a work:** open an issue with the
+  [artwork form](https://github.com/fjwillemsen/ha_frame_of_mind/issues/new?template=artwork_suggestion.yml).
+  It asks for the title, artist, a link to a high-resolution public-domain image
+  and the season or weather it shows.
+- **Suggest a collection or archive:** if you know a museum collection, archive
+  or other library of high-resolution public-domain art, open an issue with the
+  [art source form](https://github.com/fjwillemsen/ha_frame_of_mind/issues/new?template=art_source.yml).
+  Sources with an open licence and an API or bulk download are especially useful.
+
+### Adding a work to the catalogue
+
+The images themselves are not stored in this repository, so new works are
+added by the maintainer from a suggestion. The steps, for reference:
 
 1. Find a high-resolution, public-domain reproduction (museum open-access
    collections and Wikimedia Commons are good sources).
 2. Crop it to 16:9 at 3840×2160 and save it as `library/images/<id>.jpg`.
 3. Add `catalog/artworks/<id>.yaml` (see [docs/catalog.md](docs/catalog.md)).
-4. Run the tools from the repository root:
+4. Run the tools from the repository root, then publish:
 
    ```sh
    uv run --project tools fom analyze <id>
    uv run --project tools fom validate --images
+   uv run --env-file .env --project tools --extra publish fom publish
    ```
 
 ## Licence

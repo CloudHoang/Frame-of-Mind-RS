@@ -8,7 +8,7 @@ Frame of Mind has three parts:
    public bucket together with a generated `catalog.json` index. They are not
    tracked in git.
 3. **The integration** (`custom_components/frame_of_mind/`): a Home
-   Assistant integration installed through HACS that picks the day's work,
+   Assistant integration installed through the Marketplace that picks the day's work,
    uploads it to the TV and exposes controls.
 
 ```
@@ -22,7 +22,7 @@ catalog/artworks/*.yaml ──fom publish──▶ bucket: catalog.json + images
 ## Talking to the TV
 
 The integration does not talk to the TV directly. It calls the Art Mode
-services of the SamsungTV Smart integration (`art_upload`, `art_select_image`,
+services of the [SamsungTV Smart and Art Mode](https://github.com/TheFab21/ha-samsungtv-smart) integration (`art_upload`, `art_select_image`,
 `art_delete`, `art_available`, `art_change_matte`), which work over the TV's
 local WebSocket API. Frame of Mind keeps a small number of its own uploads on
 the TV and removes older ones, and it never touches photos you uploaded yourself.

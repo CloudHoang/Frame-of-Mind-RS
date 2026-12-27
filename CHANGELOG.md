@@ -24,6 +24,6 @@ new release.
 - Blueprint for a daily notification with Skip and Never show again buttons.
 - Retry of failed uploads when the TV comes back and every 15 minutes.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
-- Icon and logo for Home Assistant and HACS.
+- Icon and logo for Home Assistant and the Marketplace.
 
 [Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/commits/main
