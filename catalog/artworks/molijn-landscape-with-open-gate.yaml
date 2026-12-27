@@ -1,0 +1,72 @@
+schema_version: 1
+id: molijn-landscape-with-open-gate
+title: Landscape with Open Gate
+artist:
+  name: Pieter Molijn
+  born: 1595
+  died: 1661
+  nationality: Dutch
+date:
+  display: c. 1630/1635
+  year: 1630
+medium: oil on panel
+dimensions_cm:
+  height: 33.6
+  width: 47.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1986.10.1
+  url: https://www.nga.gov/collection/art-object-page.66765.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.66765.html
+  file_url: >-
+    https://api.nga.gov/iiif/a1da7862-6a90-402f-b904-3b5912e66161/full/max/0/default.jpg
+  width: 17925
+  height: 12484
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1661; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Fund and Gift of Arthur
+    K. and Susan H. Wheelock
+image:
+  file: molijn-landscape-with-open-gate.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2372421
+  sha256: 516955ea86082bad998547f33c5c584b14d07e8c5daf23041a2de45804e85edf
+colors:
+  dominant:
+    - hex: '#b1a485'
+      share: 0.303
+    - hex: '#90876d'
+      share: 0.217
+    - hex: '#5d4725'
+      share: 0.151
+    - hex: '#43311e'
+      share: 0.145
+    - hex: '#77663d'
+      share: 0.107
+  brightness: 0.496
+  warmth: 0.659
+tags:
+  seasons:
+    - autumn
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

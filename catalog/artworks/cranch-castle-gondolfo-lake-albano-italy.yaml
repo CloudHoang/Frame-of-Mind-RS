@@ -1,0 +1,71 @@
+schema_version: 1
+id: cranch-castle-gondolfo-lake-albano-italy
+title: Castle Gondolfo, Lake Albano, Italy
+artist:
+  name: Christopher Pearse Cranch
+  born: 1813
+  died: 1892
+  nationality: American
+date:
+  display: '1852'
+  year: 1852
+medium: oil on canvas
+dimensions_cm:
+  height: 92.71
+  width: 138.43
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.110
+  url: https://www.nga.gov/collection/art-object-page.178320.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.178320.html
+  file_url: >-
+    https://api.nga.gov/iiif/12daec31-876f-46b1-8f0b-eff186efc4f3/full/max/0/default.jpg
+  width: 26829
+  height: 17831
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1892; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of William Wilson
+    Corcoran, 1869)
+image:
+  file: cranch-castle-gondolfo-lake-albano-italy.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2257363
+  sha256: c80e4e4bd854947187785b0055cea6f3732e6b146368d7a82b4c09a7dface4ce
+colors:
+  dominant:
+    - hex: '#5b4025'
+      share: 0.214
+    - hex: '#dcc6a8'
+      share: 0.207
+    - hex: '#b5ae9c'
+      share: 0.194
+    - hex: '#35261b'
+      share: 0.167
+    - hex: '#7a4e24'
+      share: 0.129
+  brightness: 0.496
+  warmth: 0.612
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

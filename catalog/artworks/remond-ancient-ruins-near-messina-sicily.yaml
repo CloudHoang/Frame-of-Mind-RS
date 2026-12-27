@@ -1,0 +1,71 @@
+schema_version: 1
+id: remond-ancient-ruins-near-messina-sicily
+title: Ancient Ruins near Messina, Sicily
+artist:
+  name: Jean-Charles-Joseph Rémond
+  born: 1795
+  died: 1875
+  nationality: French
+date:
+  display: '1842'
+  year: 1842
+medium: oil on paper on canvas
+dimensions_cm:
+  height: 26.7
+  width: 34.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.166.32
+  url: https://www.nga.gov/collection/art-object-page.130895.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.130895.html
+  file_url: >-
+    https://api.nga.gov/iiif/edc2237a-36a1-471e-aac0-73465c96cfbe/full/max/0/default.jpg
+  width: 9593
+  height: 6859
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Frank Anderson Trapp
+image:
+  file: remond-ancient-ruins-near-messina-sicily.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2534869
+  sha256: 265af4b9eee7b53392fbe5ab851c64d8146179711e7c2554d3c4f15e3669cab5
+colors:
+  dominant:
+    - hex: '#c6c0a7'
+      share: 0.233
+    - hex: '#dfbb8e'
+      share: 0.191
+    - hex: '#b88d5f'
+      share: 0.169
+    - hex: '#948771'
+      share: 0.143
+    - hex: '#57432f'
+      share: 0.137
+  brightness: 0.61
+  warmth: 0.688
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

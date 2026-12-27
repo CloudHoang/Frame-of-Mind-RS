@@ -1,0 +1,58 @@
+schema_version: 1
+id: normann-norwegian-fjord-landscape
+title: Norwegian Fjord Landscape
+artist:
+  name: Adelsteen Normann
+  born: 1848
+  died: 1918
+  nationality: Norwegian
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1918; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: normann-norwegian-fjord-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2041713
+  sha256: 6897ea7e9e35b815c1bd7f27ef711e08213bbf1eb5bef252d5454d1323424721
+colors:
+  dominant:
+    - hex: '#aaabac'
+      share: 0.353
+    - hex: '#867d77'
+      share: 0.172
+    - hex: '#595758'
+      share: 0.138
+    - hex: '#cac2b8'
+      share: 0.132
+    - hex: '#958459'
+      share: 0.113
+  brightness: 0.584
+  warmth: 0.225
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

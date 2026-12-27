@@ -1,0 +1,60 @@
+schema_version: 1
+id: pissarro-apple-picking-at-eragny-sur-epte
+title: Apple Picking at Éragny-sur-Epte
+artist:
+  name: Camille Pissarro
+  born: 1830
+  died: 1903
+  nationality: French
+date:
+  display: '1888'
+  year: 1888
+medium: null
+dimensions_cm: null
+collection:
+  institution: Dallas Museum of Art
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: pissarro-apple-picking-at-eragny-sur-epte.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 4193428
+  sha256: 8b432c3a4a07300036881dd742d14f4a874cb3f4c46e84337f527391525906a9
+colors:
+  dominant:
+    - hex: '#c9b898'
+      share: 0.255
+    - hex: '#bbb5ab'
+      share: 0.195
+    - hex: '#69737d'
+      share: 0.185
+    - hex: '#bea96f'
+      share: 0.146
+    - hex: '#7f8974'
+      share: 0.114
+  brightness: 0.648
+  warmth: 0.442
+tags:
+  seasons:
+    - autumn
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

@@ -1,0 +1,72 @@
+schema_version: 1
+id: pissarro-landscape-at-les-patis-pontoise
+title: Landscape at Les Pâtis, Pontoise
+artist:
+  name: Camille Pissarro
+  born: 1830
+  died: 1903
+  nationality: French
+date:
+  display: '1868'
+  year: 1868
+medium: oil on canvas
+dimensions_cm:
+  height: 81.0
+  width: 100.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1991.101.1
+  url: https://www.nga.gov/collection/art-object-page.72886.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.72886.html
+  file_url: >-
+    https://api.nga.gov/iiif/39a9ac6c-8098-491f-8a9f-b517567275d5/full/max/0/default.jpg
+  width: 22831
+  height: 18511
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Mr. and Mrs. David Rockefeller,
+    in Honor of the 50th Anniversary of the National Gallery of Art
+image:
+  file: pissarro-landscape-at-les-patis-pontoise.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2526969
+  sha256: 981a30a4d53f8c36f293d980c16d6ec69b8255add333461aaece789c4815ed8e
+colors:
+  dominant:
+    - hex: '#57683c'
+      share: 0.298
+    - hex: '#324528'
+      share: 0.22
+    - hex: '#aac0bd'
+      share: 0.199
+    - hex: '#8d8e50'
+      share: 0.148
+    - hex: '#82734d'
+      share: 0.099
+  brightness: 0.486
+  warmth: 0.603
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,60 @@
+schema_version: 1
+id: monet-bathers-at-la-grenouillere
+title: Bathers at La Grenouillère
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1869'
+  year: 1869
+medium: null
+dimensions_cm: null
+collection:
+  institution: The National Gallery, London
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-bathers-at-la-grenouillere.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2414584
+  sha256: 147324b4eb41e3771babd4f372c9f75e1e557d2fa046980dd06e6d09d5308fc0
+colors:
+  dominant:
+    - hex: '#454e42'
+      share: 0.338
+    - hex: '#606f6a'
+      share: 0.184
+    - hex: '#303531'
+      share: 0.183
+    - hex: '#645c45'
+      share: 0.146
+    - hex: '#969f8a'
+      share: 0.094
+  brightness: 0.378
+  warmth: 0.27
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

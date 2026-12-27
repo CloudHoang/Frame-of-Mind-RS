@@ -1,0 +1,60 @@
+schema_version: 1
+id: segantini-spring-in-the-alps
+title: Spring in the Alps
+artist:
+  name: Giovanni Segantini
+  born: 1858
+  died: 1899
+  nationality: Italian
+date:
+  display: '1897'
+  year: 1897
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: segantini-spring-in-the-alps.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 5546147
+  sha256: 4e9a1cd61dc5618bed3c765906f1a23d3a40a2340843a3e76bd0e9460a256efe
+colors:
+  dominant:
+    - hex: '#6e7e50'
+      share: 0.278
+    - hex: '#6f6c5b'
+      share: 0.206
+    - hex: '#a4a18f'
+      share: 0.148
+    - hex: '#374240'
+      share: 0.124
+    - hex: '#356090'
+      share: 0.123
+  brightness: 0.483
+  warmth: 0.178
+tags:
+  seasons:
+    - spring
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

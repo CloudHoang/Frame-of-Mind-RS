@@ -1,0 +1,69 @@
+schema_version: 1
+id: daubigny-farm
+title: The Farm
+artist:
+  name: Charles-François Daubigny
+  born: 1817
+  died: 1878
+  nationality: French
+date:
+  display: '1855'
+  year: 1855
+medium: oil on canvas
+dimensions_cm:
+  height: 51.4
+  width: 81.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.116
+  url: https://www.nga.gov/collection/art-object-page.46591.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46591.html
+  file_url: >-
+    https://api.nga.gov/iiif/d2472011-e463-44c9-bc5c-dff80fc71082/full/max/0/default.jpg
+  width: 7008
+  height: 4396
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: daubigny-farm.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2605567
+  sha256: 96387bdf0e12abcc1baa2ad3dcf4e9f486a5bc96a9887cf512664d8036ab233d
+colors:
+  dominant:
+    - hex: '#a6b7b9'
+      share: 0.254
+    - hex: '#c1c8c0'
+      share: 0.226
+    - hex: '#5c5435'
+      share: 0.219
+    - hex: '#7e6b3a'
+      share: 0.152
+    - hex: '#373b2d'
+      share: 0.115
+  brightness: 0.565
+  warmth: 0.424
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

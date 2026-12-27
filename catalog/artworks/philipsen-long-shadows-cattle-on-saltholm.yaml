@@ -1,0 +1,58 @@
+schema_version: 1
+id: philipsen-long-shadows-cattle-on-saltholm
+title: Long Shadows. Cattle on the Island of Saltholm
+artist:
+  name: Theodor Philipsen
+  born: 1840
+  died: 1920
+  nationality: Danish
+date:
+  display: c. 1888-1892
+  year: 1888
+medium: oil on canvas
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1920; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: philipsen-long-shadows-cattle-on-saltholm.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2761697
+  sha256: 1447d08413c56a1bb1bdf64d4af559af357c2f6c14b2b475b68c7e15bd806a72
+colors:
+  dominant:
+    - hex: '#6d644c'
+      share: 0.286
+    - hex: '#80704c'
+      share: 0.238
+    - hex: '#bfc0ba'
+      share: 0.163
+    - hex: '#948868'
+      share: 0.132
+    - hex: '#554533'
+      share: 0.107
+  brightness: 0.51
+  warmth: 0.512
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

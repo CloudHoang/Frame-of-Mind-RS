@@ -1,0 +1,59 @@
+schema_version: 1
+id: sisley-loing-at-saint-mammes
+title: The Loing at Saint-Mammès
+artist:
+  name: Alfred Sisley
+  born: 1839
+  died: 1899
+  nationality: French
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: sisley-loing-at-saint-mammes.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 4270304
+  sha256: b408a38519785e3ed69b1d3c3a3c4eea5374fa8f20e93e65f7af2b5359e932ff
+colors:
+  dominant:
+    - hex: '#6e879f'
+      share: 0.254
+    - hex: '#8b9dac'
+      share: 0.243
+    - hex: '#505a74'
+      share: 0.21
+    - hex: '#6c625c'
+      share: 0.123
+    - hex: '#302f36'
+      share: 0.1
+  brightness: 0.491
+  warmth: -0.323
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Exact title not yet confirmed; Sisley painted this view several times. Source of this
+    reproduction not recorded.

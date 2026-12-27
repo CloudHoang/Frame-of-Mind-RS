@@ -1,0 +1,17 @@
+# Local image library (published to the R2 bucket, not to git)
+library/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

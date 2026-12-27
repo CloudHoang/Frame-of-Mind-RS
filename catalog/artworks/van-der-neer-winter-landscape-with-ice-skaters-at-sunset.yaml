@@ -1,0 +1,73 @@
+schema_version: 1
+id: van-der-neer-winter-landscape-with-ice-skaters-at-sunset
+title: Winter Landscape with Ice Skaters at Sunset
+artist:
+  name: Aert van der Neer
+  born: 1603
+  died: 1677
+  nationality: Dutch
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection:
+  institution: Gemäldegalerie, Staatliche Museen zu Berlin
+  accession_number: 842E
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Aert_van_der_Neer_%28ca._1603_-_1677%29_-_Winter_Landscape_with_Ice_Skaters_at_Sunset_-_842E_-_Gem%C3%A4ldegalerie.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/f/f9/Aert_van_der_Neer_%28ca._1603_-_1677%29_-_Winter_Landscape_with_Ice_Skaters_at_Sunset_-_842E_-_Gem%C3%A4ldegalerie.jpg
+  width: 4821
+  height: 3501
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1677; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: van-der-neer-winter-landscape-with-ice-skaters-at-sunset.jpg
+  crop:
+    x: 72
+    y: 779
+    width: 4677
+    height: 2631
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3329625
+  sha256: 5557fc02be7094b0a9d3345230b3826454ddff8469c5770a34d03a1d844a98be
+colors:
+  dominant:
+    - hex: '#7a7764'
+      share: 0.223
+    - hex: '#5d594e'
+      share: 0.206
+    - hex: '#91865e'
+      share: 0.167
+    - hex: '#1e1914'
+      share: 0.145
+    - hex: '#b7ac78'
+      share: 0.136
+  brightness: 0.42
+  warmth: 0.479
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

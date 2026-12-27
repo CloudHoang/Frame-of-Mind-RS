@@ -1,0 +1,60 @@
+schema_version: 1
+id: macdonald-mountain-solitude
+title: Mountain Solitude (Lake Oesa)
+artist:
+  name: J. E. H. MacDonald
+  born: 1873
+  died: 1932
+  nationality: Canadian
+date:
+  display: '1932'
+  year: 1932
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1932; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: macdonald-mountain-solitude.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2843287
+  sha256: 733eb4077db1e14f99337b5e07e440689ea82082d4cbddc2b4fd6c02fefa42d0
+colors:
+  dominant:
+    - hex: '#7c7874'
+      share: 0.373
+    - hex: '#ccc5b3'
+      share: 0.227
+    - hex: '#534e48'
+      share: 0.125
+    - hex: '#a6a493'
+      share: 0.104
+    - hex: '#9b8069'
+      share: 0.086
+  brightness: 0.57
+  warmth: 0.234
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Artist identified from the title; the source file said 'Unknown Artist'. Source of this
+    reproduction not recorded.

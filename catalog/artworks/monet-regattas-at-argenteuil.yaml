@@ -1,0 +1,60 @@
+schema_version: 1
+id: monet-regattas-at-argenteuil
+title: Regattas at Argenteuil
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1872'
+  year: 1872
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-regattas-at-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3249242
+  sha256: fc297992140e04f524b586f617b3203daf0d199e5d8e2be073b98cf26d8a0352
+colors:
+  dominant:
+    - hex: '#a1a6a1'
+      share: 0.284
+    - hex: '#8b9291'
+      share: 0.237
+    - hex: '#c2ba97'
+      share: 0.141
+    - hex: '#726c4d'
+      share: 0.136
+    - hex: '#90825a'
+      share: 0.107
+  brightness: 0.617
+  warmth: 0.35
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

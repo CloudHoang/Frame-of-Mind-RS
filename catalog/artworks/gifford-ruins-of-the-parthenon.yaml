@@ -1,0 +1,72 @@
+schema_version: 1
+id: gifford-ruins-of-the-parthenon
+title: Ruins of the Parthenon
+artist:
+  name: Sanford Robinson Gifford
+  born: 1823
+  died: 1880
+  nationality: American
+date:
+  display: '1880'
+  year: 1880
+medium: oil on canvas
+dimensions_cm:
+  height: 69.53
+  width: 132.72
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.20
+  url: https://www.nga.gov/collection/art-object-page.121547.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.121547.html
+  file_url: >-
+    https://api.nga.gov/iiif/7b29c413-dd42-4cb5-a989-74ec08feb0e4/full/max/0/default.jpg
+  width: 23010
+  height: 12019
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1880; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1881)
+image:
+  file: gifford-ruins-of-the-parthenon.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2323440
+  sha256: bb2f053d2dbd406e6180efc47d34f476319d48d1b2d62e65f5760d8a61aa819c
+colors:
+  dominant:
+    - hex: '#c49c7e'
+      share: 0.357
+    - hex: '#9e9682'
+      share: 0.266
+    - hex: '#c0844b'
+      share: 0.103
+    - hex: '#a25c24'
+      share: 0.096
+    - hex: '#be8734'
+      share: 0.095
+  brightness: 0.63
+  warmth: 0.793
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,58 @@
+schema_version: 1
+id: sargent-bay-of-uri-brunnen
+title: Bay of Uri, Brunnen
+artist:
+  name: John Singer Sargent
+  born: 1856
+  died: 1925
+  nationality: American
+date:
+  display: '1870'
+  year: 1870
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1925; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: sargent-bay-of-uri-brunnen.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2784512
+  sha256: 6a086733fae308bf3ba4fb2b41ca54276c225b462381257015e0c3faf0849917
+colors:
+  dominant:
+    - hex: '#e2e6e5'
+      share: 0.362
+    - hex: '#acc1cc'
+      share: 0.229
+    - hex: '#7fa1af'
+      share: 0.213
+    - hex: '#6d8285'
+      share: 0.095
+    - hex: '#b7b09e'
+      share: 0.06
+  brightness: 0.751
+  warmth: -0.17
+tags:
+  seasons:
+    - spring
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

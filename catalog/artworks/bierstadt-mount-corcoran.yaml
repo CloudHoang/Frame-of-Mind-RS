@@ -1,0 +1,72 @@
+schema_version: 1
+id: bierstadt-mount-corcoran
+title: Mount Corcoran
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: c. 1876-1877
+  year: 1876
+medium: oil on canvas
+dimensions_cm:
+  height: 154.1
+  width: 243.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.4
+  url: https://www.nga.gov/collection/art-object-page.166428.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166428.html
+  file_url: >-
+    https://api.nga.gov/iiif/b5657933-52bc-4bfa-9bb9-12ea235e7198/full/max/0/default.jpg
+  width: 8903
+  height: 5591
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1878)
+image:
+  file: bierstadt-mount-corcoran.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2560887
+  sha256: c3f4a02c4370ba2d79852e31e4908bac1b751627b4c608c8e5e6f20fd770f111
+colors:
+  dominant:
+    - hex: '#3a3021'
+      share: 0.349
+    - hex: '#818679'
+      share: 0.187
+    - hex: '#b5bdab'
+      share: 0.161
+    - hex: '#564325'
+      share: 0.15
+    - hex: '#856233'
+      share: 0.083
+  brightness: 0.418
+  warmth: 0.429
+tags:
+  seasons:
+    - summer
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

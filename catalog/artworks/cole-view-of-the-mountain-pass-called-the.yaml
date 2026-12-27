@@ -1,0 +1,71 @@
+schema_version: 1
+id: cole-view-of-the-mountain-pass-called-the
+title: >-
+  A View of the Mountain Pass Called the Notch of the White Mountains (Crawford Notch)
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1839'
+  year: 1839
+medium: oil on canvas
+dimensions_cm:
+  height: 102.0
+  width: 155.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1967.8.1
+  url: https://www.nga.gov/collection/art-object-page.50727.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50727.html
+  file_url: >-
+    https://api.nga.gov/iiif/47966446-8944-44fa-9166-be2c68bbc30a/full/max/0/default.jpg
+  width: 26925
+  height: 17532
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Andrew W. Mellon Fund
+image:
+  file: cole-view-of-the-mountain-pass-called-the.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2667892
+  sha256: f600345b775d952f9899ea92fad97a9e7391d85b4044a3844f7fdb5cca819f0a
+colors:
+  dominant:
+    - hex: '#714f20'
+      share: 0.285
+    - hex: '#8e7155'
+      share: 0.204
+    - hex: '#482c1c'
+      share: 0.153
+    - hex: '#b7c3c1'
+      share: 0.148
+    - hex: '#a67329'
+      share: 0.147
+  brightness: 0.477
+  warmth: 0.734
+tags:
+  seasons:
+    - autumn
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

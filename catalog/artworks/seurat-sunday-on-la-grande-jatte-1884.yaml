@@ -1,0 +1,61 @@
+schema_version: 1
+id: seurat-sunday-on-la-grande-jatte-1884
+title: A Sunday on La Grande Jatte - 1884
+artist:
+  name: Georges Seurat
+  born: 1859
+  died: 1891
+  nationality: French
+date:
+  display: 1884-1886
+  year: 1884
+medium: null
+dimensions_cm: null
+collection:
+  institution: Art Institute of Chicago
+  accession_number: '1926.224'
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1891; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: seurat-sunday-on-la-grande-jatte-1884.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 9837302
+  sha256: b40c4cc9b6d62f077c8c85237a3dd3f6bd2085db00549dd61011bcef55c38277
+colors:
+  dominant:
+    - hex: '#b4b06e'
+      share: 0.206
+    - hex: '#3f3745'
+      share: 0.189
+    - hex: '#416144'
+      share: 0.189
+    - hex: '#6b6e74'
+      share: 0.154
+    - hex: '#bcc0bd'
+      share: 0.142
+  brightness: 0.512
+  warmth: 0.354
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Copied from an earlier collection; source of this reproduction not recorded.

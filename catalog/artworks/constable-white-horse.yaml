@@ -1,0 +1,69 @@
+schema_version: 1
+id: constable-white-horse
+title: The White Horse
+artist:
+  name: John Constable
+  born: 1776
+  died: 1837
+  nationality: British
+date:
+  display: 1818-1819
+  year: 1818
+medium: oil on canvas
+dimensions_cm:
+  height: 127.0
+  width: 183.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.9
+  url: https://www.nga.gov/collection/art-object-page.1146.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1146.html
+  file_url: >-
+    https://api.nga.gov/iiif/f43020bc-c6cb-4225-9808-f95d854f5025/full/max/0/default.jpg
+  width: 25579
+  height: 17882
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1837; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: constable-white-horse.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3136496
+  sha256: ea54418c2ee95f13c0db33720c320725acf16bdbf364e5945d333a76b74b6562
+colors:
+  dominant:
+    - hex: '#3e3022'
+      share: 0.237
+    - hex: '#58472c'
+      share: 0.234
+    - hex: '#9e907d'
+      share: 0.17
+    - hex: '#bfac97'
+      share: 0.158
+    - hex: '#7e673e'
+      share: 0.118
+  brightness: 0.426
+  warmth: 0.55
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

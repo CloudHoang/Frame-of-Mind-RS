@@ -1,0 +1,71 @@
+schema_version: 1
+id: seurat-summer-landscape
+title: A Summer Landscape
+artist:
+  name: Georges Seurat
+  born: 1859
+  died: 1891
+  nationality: French
+date:
+  display: '1883'
+  year: 1883
+medium: oil on wood
+dimensions_cm:
+  height: 15.88
+  width: 25.08
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.18.52
+  url: https://www.nga.gov/collection/art-object-page.164962.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.164962.html
+  file_url: >-
+    https://api.nga.gov/iiif/dfabc057-5627-4b59-98be-68b17ab49087/full/max/0/default.jpg
+  width: 7263
+  height: 4502
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1891; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: seurat-summer-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3553629
+  sha256: d40ec5d65ec2c955e55eb96a4fdbd297aa2024a8df23ecdba08bfd823fc403e6
+colors:
+  dominant:
+    - hex: '#a8a08e'
+      share: 0.245
+    - hex: '#94905f'
+      share: 0.215
+    - hex: '#758f5c'
+      share: 0.204
+    - hex: '#859091'
+      share: 0.197
+    - hex: '#b79060'
+      share: 0.112
+  brightness: 0.597
+  warmth: 0.564
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

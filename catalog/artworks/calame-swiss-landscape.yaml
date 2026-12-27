@@ -1,0 +1,70 @@
+schema_version: 1
+id: calame-swiss-landscape
+title: Swiss Landscape
+artist:
+  name: Alexandre Calame
+  born: 1810
+  died: 1864
+  nationality: Swiss
+date:
+  display: c. 1830
+  year: 1830
+medium: oil on paper on canvas
+dimensions_cm:
+  height: 40.0
+  width: 52.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2003.41.1
+  url: https://www.nga.gov/collection/art-object-page.127219.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.127219.html
+  file_url: >-
+    https://api.nga.gov/iiif/3edbebac-16d5-48d2-a57f-54bad01e19b1/full/max/0/default.jpg
+  width: 11638
+  height: 8921
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1864; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Victoria and Roger Sant
+image:
+  file: calame-swiss-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2844857
+  sha256: 14827871a4a118c8aefd327a99d58332a53b0d365e06a81da21cf01cdd921ab7
+colors:
+  dominant:
+    - hex: '#d0d1c7'
+      share: 0.32
+    - hex: '#a6b3b7'
+      share: 0.222
+    - hex: '#96753c'
+      share: 0.153
+    - hex: '#c3995a'
+      share: 0.147
+    - hex: '#6a552c'
+      share: 0.1
+  brightness: 0.653
+  warmth: 0.553
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,71 @@
+schema_version: 1
+id: whistler-battersea-reach
+title: Battersea Reach
+artist:
+  name: James McNeill Whistler
+  born: 1834
+  died: 1903
+  nationality: American
+date:
+  display: c. 1863
+  year: 1858
+medium: oil on canvas
+dimensions_cm:
+  height: 50.8
+  width: 76.36
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.35
+  url: https://www.nga.gov/collection/art-object-page.82416.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.82416.html
+  file_url: >-
+    https://api.nga.gov/iiif/ac936d8c-9ae1-491f-8848-421016c51c9b/full/max/0/default.jpg
+  width: 32607
+  height: 21584
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Bequest of James Parmelee,
+    1941)
+image:
+  file: whistler-battersea-reach.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2750753
+  sha256: b7427bd6a65117fc410ba2cfd4e48bd4426a93d6a39ebc96603bef63a571f9ec
+colors:
+  dominant:
+    - hex: '#bbad98'
+      share: 0.318
+    - hex: '#aa9376'
+      share: 0.2
+    - hex: '#704c30'
+      share: 0.139
+    - hex: '#907253'
+      share: 0.127
+    - hex: '#4b3222'
+      share: 0.119
+  brightness: 0.525
+  warmth: 0.626
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

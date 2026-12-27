@@ -1,0 +1,73 @@
+schema_version: 1
+id: michallon-forum-at-pompeii
+title: The Forum at Pompeii
+artist:
+  name: Achille-Etna Michallon
+  born: 1796
+  died: 1822
+  nationality: French
+date:
+  display: '1819'
+  year: 1819
+medium: oil on paper
+dimensions_cm:
+  height: 16.0
+  width: 22.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2020.15.1
+  url: https://www.nga.gov/collection/art-object-page.221599.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.221599.html
+  file_url: >-
+    https://api.nga.gov/iiif/67a40105-e674-472c-999b-06fed2986008/full/max/0/default.jpg
+  width: 14718
+  height: 10400
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1822; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of the Matthiesen Gallery and John
+    Lishawa Ltd. in memory of E. A. Carmean Jr. (1945–2019) and Philip Conisbee (1946–2008),
+    both curators at the National Gallery of Art
+image:
+  file: michallon-forum-at-pompeii.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2472084
+  sha256: 0bf870062d8be995d349f00e39943e9e4ecf0aa5763255937881d6ad9e996f4e
+colors:
+  dominant:
+    - hex: '#645245'
+      share: 0.217
+    - hex: '#484f50'
+      share: 0.205
+    - hex: '#6b7377'
+      share: 0.164
+    - hex: '#abb1a1'
+      share: 0.15
+    - hex: '#836954'
+      share: 0.138
+  brightness: 0.468
+  warmth: 0.265
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

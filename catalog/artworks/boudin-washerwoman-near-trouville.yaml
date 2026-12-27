@@ -1,0 +1,71 @@
+schema_version: 1
+id: boudin-washerwoman-near-trouville
+title: Washerwoman near Trouville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: c. 1872/1876
+  year: 1872
+medium: oil on wood
+dimensions_cm:
+  height: 27.6
+  width: 41.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.15
+  url: https://www.nga.gov/collection/art-object-page.61365.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61365.html
+  file_url: >-
+    https://api.nga.gov/iiif/31f31ddd-bc7a-46e2-a3f5-ccb23873b60c/full/max/0/default.jpg
+  width: 5218
+  height: 3494
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: boudin-washerwoman-near-trouville.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2888114
+  sha256: 432fc087dbaf90b31736d2cabcd229e790645bde1e9f4b1fb1f8cae0af6cad5d
+colors:
+  dominant:
+    - hex: '#b8baa8'
+      share: 0.34
+    - hex: '#a4a99c'
+      share: 0.234
+    - hex: '#cfd0b9'
+      share: 0.158
+    - hex: '#ccb88b'
+      share: 0.133
+    - hex: '#917d58'
+      share: 0.083
+  brightness: 0.709
+  warmth: 0.453
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

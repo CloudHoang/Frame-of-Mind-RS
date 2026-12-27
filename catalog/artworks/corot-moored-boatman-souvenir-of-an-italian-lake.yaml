@@ -1,0 +1,73 @@
+schema_version: 1
+id: corot-moored-boatman-souvenir-of-an-italian-lake
+title: 'The Moored Boatman: Souvenir of an Italian Lake'
+artist:
+  name: Jean-Baptiste-Camille Corot
+  born: 1796
+  died: 1875
+  nationality: French
+date:
+  display: '1861'
+  year: 1861
+medium: oil on canvas
+dimensions_cm:
+  height: 60.96
+  width: 90.17
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.25
+  url: https://www.nga.gov/collection/art-object-page.195865.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195865.html
+  file_url: >-
+    https://api.nga.gov/iiif/0769e5d6-dcd0-4595-9876-3f48d5305a06/full/max/0/default.jpg
+  width: 18356
+  height: 12185
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: corot-moored-boatman-souvenir-of-an-italian-lake.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2611739
+  sha256: d3d7217c11bc775fd8192fd9dd54d49dadca1f57db16866c053356e6b414ce78
+colors:
+  dominant:
+    - hex: '#cec8b4'
+      share: 0.247
+    - hex: '#4b4330'
+      share: 0.246
+    - hex: '#342d22'
+      share: 0.194
+    - hex: '#706449'
+      share: 0.122
+    - hex: '#a09b88'
+      share: 0.111
+  brightness: 0.463
+  warmth: 0.41
+tags:
+  seasons:
+    - spring
+  weather:
+    - fog
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

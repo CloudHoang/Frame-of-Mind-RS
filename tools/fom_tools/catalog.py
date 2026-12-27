@@ -1,0 +1,121 @@
+"""Reading, writing and validating catalogue files."""
+
+from __future__ import annotations
+
+import datetime
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterator
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+
+ARTWORKS_DIR = Path("catalog/artworks")
+SCHEMA_PATH = Path("catalog/schema/artwork.schema.json")
+IMAGES_DIR = Path("library/images")
+
+# Key order used when writing files, so diffs stay small and readable.
+KEY_ORDER = [
+    "schema_version",
+    "id",
+    "title",
+    "alternative_titles",
+    "artist",
+    "date",
+    "medium",
+    "dimensions_cm",
+    "collection",
+    "source",
+    "rights",
+    "image",
+    "colors",
+    "tags",
+    "content",
+    "description",
+    "review",
+]
+
+
+@dataclass
+class Artwork:
+    """One catalogue entry and the file it was read from."""
+
+    path: Path
+    data: dict[str, Any]
+
+    @property
+    def id(self) -> str:
+        return self.data["id"]
+
+    @property
+    def image_path(self) -> Path:
+        return IMAGES_DIR / self.data["image"]["file"]
+
+
+class _Dumper(yaml.SafeDumper):
+    """YAML dumper that indents lists and writes long text as folded blocks."""
+
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:
+        super().increase_indent(flow, False)
+
+
+def _str_representer(dumper: yaml.SafeDumper, value: str) -> yaml.Node:
+    style = ">" if len(value) > 80 and "\n" not in value else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+_Dumper.add_representer(str, _str_representer)
+
+
+def ordered(data: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of an artwork dict with top-level keys in canonical order."""
+    known = {key: data[key] for key in KEY_ORDER if key in data}
+    extra = {key: value for key, value in data.items() if key not in known}
+    return {**known, **extra}
+
+
+def load(path: Path) -> Artwork:
+    with path.open(encoding="utf-8") as handle:
+        return Artwork(path=path, data=yaml.safe_load(handle))
+
+
+def save(artwork: Artwork) -> None:
+    text = yaml.dump(
+        ordered(artwork.data),
+        Dumper=_Dumper,
+        sort_keys=False,
+        allow_unicode=True,
+        width=88,
+    )
+    artwork.path.write_text(text, encoding="utf-8")
+
+
+def iter_artworks(root: Path = ARTWORKS_DIR) -> Iterator[Artwork]:
+    for path in sorted(root.glob("*.yaml")):
+        yield load(path)
+
+
+def validator() -> Draft202012Validator:
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+def problems(artwork: Artwork, check: Draft202012Validator) -> list[str]:
+    """Return human-readable problems with one artwork; empty when it is valid."""
+    found = [
+        f"{'/'.join(str(p) for p in error.absolute_path) or '<root>'}: {error.message}"
+        for error in check.iter_errors(artwork.data)
+    ]
+    data = artwork.data
+    if data.get("id") and artwork.path.stem != data["id"]:
+        found.append(f"file name {artwork.path.name} does not match id {data['id']}")
+    image = data.get("image", {})
+    if data.get("id") and image.get("file") and image["file"] != f"{data['id']}.jpg":
+        found.append(f"image.file should be {data['id']}.jpg")
+    if data.get("rights", {}).get("artwork") == "public_domain":
+        died = data.get("artist", {}).get("died")
+        # EU term: life + 70 years, running to the end of the calendar year.
+        if died is not None and datetime.date.today().year < died + 71:
+            found.append(f"artist died in {died}; not yet public domain in the EU")
+    return found

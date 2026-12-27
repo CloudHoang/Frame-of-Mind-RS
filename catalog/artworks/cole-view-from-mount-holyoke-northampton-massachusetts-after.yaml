@@ -1,0 +1,74 @@
+schema_version: 1
+id: cole-view-from-mount-holyoke-northampton-massachusetts-after
+title: >-
+  View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm (The Oxbow)
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1836'
+  year: 1836
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: '08.228'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-007.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/2/2e/View_from_Mount_Holyoke%2C_Northampton%2C_Massachusetts%2C_after_a_Thunderstorm%E2%80%94The_Oxbow_MET_DP-12550-007.jpg
+  width: 4000
+  height: 2733
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: null
+image:
+  file: cole-view-from-mount-holyoke-northampton-massachusetts-after.jpg
+  crop:
+    x: 60
+    y: 369
+    width: 3880
+    height: 2182
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 1845599
+  sha256: b1830625708f5c8df06bf5c4e2c2b078f4ba19500adaf0a904fcae79c540ea4a
+colors:
+  dominant:
+    - hex: '#332e18'
+      share: 0.247
+    - hex: '#6c6153'
+      share: 0.18
+    - hex: '#50441d'
+      share: 0.176
+    - hex: '#a4937e'
+      share: 0.166
+    - hex: '#aca89e'
+      share: 0.143
+  brightness: 0.415
+  warmth: 0.556
+tags:
+  seasons:
+    - summer
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

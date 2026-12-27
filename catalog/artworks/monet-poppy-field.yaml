@@ -1,0 +1,59 @@
+schema_version: 1
+id: monet-poppy-field
+title: Poppy Field
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-poppy-field.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3286770
+  sha256: 580113de407777baade4908299fd3312101b728afe95194e98bdbd24097f6d0b
+colors:
+  dominant:
+    - hex: '#abb2ab'
+      share: 0.532
+    - hex: '#5a6253'
+      share: 0.17
+    - hex: '#646b4b'
+      share: 0.104
+    - hex: '#737a78'
+      share: 0.092
+    - hex: '#7d5f51'
+      share: 0.069
+  brightness: 0.584
+  warmth: 0.194
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Monet painted many poppy fields; exact version not yet confirmed. Source of this reproduction
+    not recorded.

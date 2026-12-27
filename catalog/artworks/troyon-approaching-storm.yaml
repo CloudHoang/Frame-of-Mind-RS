@@ -1,0 +1,70 @@
+schema_version: 1
+id: troyon-approaching-storm
+title: The Approaching Storm
+artist:
+  name: Constant Troyon
+  born: 1810
+  died: 1865
+  nationality: French
+date:
+  display: '1849'
+  year: 1849
+medium: oil on canvas on board
+dimensions_cm:
+  height: 116.2
+  width: 157.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1995.42.1
+  url: https://www.nga.gov/collection/art-object-page.92234.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.92234.html
+  file_url: >-
+    https://api.nga.gov/iiif/4b7a7e71-191c-41f7-8da9-d8a00eded3bc/full/max/0/default.jpg
+  width: 9934
+  height: 7358
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1865; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Fund
+image:
+  file: troyon-approaching-storm.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2472855
+  sha256: 9993ce9f5709063885c44148d142741b5a067d2aaaca3c586d9a4852f1da8d01
+colors:
+  dominant:
+    - hex: '#3b2a21'
+      share: 0.367
+    - hex: '#533c27'
+      share: 0.227
+    - hex: '#575550'
+      share: 0.146
+    - hex: '#78613f'
+      share: 0.116
+    - hex: '#838676'
+      share: 0.088
+  brightness: 0.323
+  warmth: 0.467
+tags:
+  seasons:
+    - summer
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

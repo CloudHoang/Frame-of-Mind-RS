@@ -1,0 +1,74 @@
+schema_version: 1
+id: bruegel-hunters-in-the-snow
+title: The Hunters in the Snow (Winter)
+artist:
+  name: Pieter Bruegel the Elder
+  born: 1525
+  died: 1569
+  nationality: Flemish
+date:
+  display: '1565'
+  year: 1565
+medium: null
+dimensions_cm: null
+collection:
+  institution: Kunsthistorisches Museum, Vienna
+  accession_number: GG 1838
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/d8/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg
+  width: 6819
+  height: 4853
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1569; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: bruegel-hunters-in-the-snow.jpg
+  crop:
+    x: 102
+    y: 714
+    width: 6615
+    height: 3721
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2417270
+  sha256: c63b306e515d017e6275edf243c948b1a70a14b4a3e8d10287a67ada64d64267
+colors:
+  dominant:
+    - hex: '#6c7257'
+      share: 0.266
+    - hex: '#e2d8be'
+      share: 0.211
+    - hex: '#1c1b18'
+      share: 0.168
+    - hex: '#aba488'
+      share: 0.168
+    - hex: '#463e2d'
+      share: 0.142
+  brightness: 0.489
+  warmth: 0.478
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+    - snow
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

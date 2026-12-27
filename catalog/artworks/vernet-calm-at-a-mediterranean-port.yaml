@@ -1,0 +1,73 @@
+schema_version: 1
+id: vernet-calm-at-a-mediterranean-port
+title: A Calm at a Mediterranean Port
+artist:
+  name: Claude-Joseph Vernet
+  born: 1714
+  died: 1789
+  nationality: French
+date:
+  display: '1770'
+  year: 1770
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: 2002.9.2
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude-Joseph_Vernet_-_A_Calm_at_a_Mediterranean_Port_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/1/15/Claude-Joseph_Vernet_-_A_Calm_at_a_Mediterranean_Port_-_Google_Art_Project.jpg
+  width: 4255
+  height: 3287
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1789; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: vernet-calm-at-a-mediterranean-port.jpg
+  crop:
+    x: 0
+    y: 351
+    width: 4255
+    height: 2393
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 1870755
+  sha256: 8521a2cc7225d17e37a818157034be6d2f53d8231faaaaa21061e7b4ee66d601
+colors:
+  dominant:
+    - hex: '#9a9b7f'
+      share: 0.224
+    - hex: '#aa9c71'
+      share: 0.204
+    - hex: '#94794c'
+      share: 0.152
+    - hex: '#b59252'
+      share: 0.149
+    - hex: '#2a2a1a'
+      share: 0.145
+  brightness: 0.515
+  warmth: 0.705
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

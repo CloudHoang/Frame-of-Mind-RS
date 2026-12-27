@@ -1,0 +1,72 @@
+schema_version: 1
+id: gifford-artist-sketching-at-mount-desert-maine
+title: The Artist Sketching at Mount Desert, Maine
+artist:
+  name: Sanford Robinson Gifford
+  born: 1823
+  died: 1880
+  nationality: American
+date:
+  display: 1864-1865
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 27.9
+  width: 48.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.99.1
+  url: https://www.nga.gov/collection/art-object-page.121618.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.121618.html
+  file_url: >-
+    https://api.nga.gov/iiif/d721c70d-c45f-491c-a409-43cf241c4a0b/full/max/0/default.jpg
+  width: 4984
+  height: 2869
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1880; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Jo Ann and Julian Ganz, Jr. in honor
+    of John Wilmerding
+image:
+  file: gifford-artist-sketching-at-mount-desert-maine.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2890806
+  sha256: ff70e77f4ea7d5fad42fa0be531d9887b4f8245cc2cc02f19ff615a2016da8d8
+colors:
+  dominant:
+    - hex: '#b0a48c'
+      share: 0.222
+    - hex: '#352b19'
+      share: 0.21
+    - hex: '#7e6f5e'
+      share: 0.179
+    - hex: '#503e22'
+      share: 0.159
+    - hex: '#9f9b8c'
+      share: 0.128
+  brightness: 0.44
+  warmth: 0.528
+tags:
+  seasons:
+    - summer
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

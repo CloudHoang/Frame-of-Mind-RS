@@ -1,0 +1,69 @@
+schema_version: 1
+id: carracci-river-landscape
+title: River Landscape
+artist:
+  name: Annibale Carracci
+  born: 1560
+  died: 1609
+  nationality: Italian
+date:
+  display: c. 1590
+  year: 1590
+medium: oil on canvas
+dimensions_cm:
+  height: 88.3
+  width: 148.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1952.5.58
+  url: https://www.nga.gov/collection/art-object-page.41673.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.41673.html
+  file_url: >-
+    https://api.nga.gov/iiif/0e373a5e-718d-40a2-bc6b-47be1812459b/full/max/0/default.jpg
+  width: 5970
+  height: 3510
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1609; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: carracci-river-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3729796
+  sha256: 30a53eb5ced2d303a0cbbf8a2e9b861dec7729108d4c3a230e8a995cf50d81c9
+colors:
+  dominant:
+    - hex: '#2b2e1d'
+      share: 0.239
+    - hex: '#53512a'
+      share: 0.202
+    - hex: '#c2c5c0'
+      share: 0.191
+    - hex: '#7a6921'
+      share: 0.133
+    - hex: '#a29a67'
+      share: 0.122
+  brightness: 0.459
+  warmth: 0.614
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,59 @@
+schema_version: 1
+id: van-gogh-la-guinguette
+title: La Guinguette
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1886'
+  year: 1886
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-la-guinguette.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3130045
+  sha256: 63ef555779ddc5274945f4b3f6f2bd7be28eac247de23243e5a73f80bfaf40dd
+colors:
+  dominant:
+    - hex: '#3f3321'
+      share: 0.231
+    - hex: '#1a1512'
+      share: 0.214
+    - hex: '#635430'
+      share: 0.18
+    - hex: '#a3936f'
+      share: 0.144
+    - hex: '#73705b'
+      share: 0.12
+  brightness: 0.363
+  warmth: 0.483
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

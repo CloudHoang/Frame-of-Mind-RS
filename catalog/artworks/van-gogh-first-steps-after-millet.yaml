@@ -1,0 +1,71 @@
+schema_version: 1
+id: van-gogh-first-steps-after-millet
+title: First Steps, after Millet
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1890'
+  year: 1890
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: 64.165.2
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_First_Steps.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/e/ee/Vincent_van_Gogh_-_First_Steps.jpg
+  width: 5712
+  height: 4530
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: van-gogh-first-steps-after-millet.jpg
+  crop:
+    x: 41
+    y: 699
+    width: 5597
+    height: 3148
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2884458
+  sha256: ee179c12c35efb473dabbde2e81cdaaf8704caab64a84a7165522c2ebc0c8c96
+colors:
+  dominant:
+    - hex: '#8c9272'
+      share: 0.288
+    - hex: '#bbbc9e'
+      share: 0.258
+    - hex: '#95955e'
+      share: 0.172
+    - hex: '#67644a'
+      share: 0.12
+    - hex: '#9aa09d'
+      share: 0.116
+  brightness: 0.616
+  warmth: 0.531
+tags:
+  seasons:
+    - spring
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

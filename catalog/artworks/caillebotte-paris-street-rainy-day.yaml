@@ -1,0 +1,72 @@
+schema_version: 1
+id: caillebotte-paris-street-rainy-day
+title: Paris Street; Rainy Day
+artist:
+  name: Gustave Caillebotte
+  born: 1848
+  died: 1894
+  nationality: French
+date:
+  display: '1877'
+  year: 1877
+medium: null
+dimensions_cm: null
+collection:
+  institution: Art Institute of Chicago
+  accession_number: '1964.336'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg
+  width: 5982
+  height: 4531
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1894; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: caillebotte-paris-street-rainy-day.jpg
+  crop:
+    x: 89
+    y: 576
+    width: 5804
+    height: 3265
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2002008
+  sha256: 2ceb1764cce7070b652b6ce4820ba694a6c609db9d7d3a3277c902c16bbc653f
+colors:
+  dominant:
+    - hex: '#aeada4'
+      share: 0.293
+    - hex: '#d4d0bc'
+      share: 0.18
+    - hex: '#3f3e39'
+      share: 0.174
+    - hex: '#595f5f'
+      share: 0.151
+    - hex: '#838888'
+      share: 0.15
+  brightness: 0.574
+  warmth: 0.163
+tags:
+  seasons: []
+  weather:
+    - rain
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

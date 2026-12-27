@@ -1,0 +1,69 @@
+schema_version: 1
+id: horace-vernet-departure-for-the-hunt-in-the-pontine
+title: Departure for the Hunt in the Pontine Marshes
+artist:
+  name: Horace Vernet
+  born: 1789
+  died: 1863
+  nationality: French
+date:
+  display: '1833'
+  year: 1833
+medium: oil on canvas
+dimensions_cm:
+  height: 100.01
+  width: 150.65
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.38.1
+  url: https://www.nga.gov/collection/art-object-page.129432.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.129432.html
+  file_url: >-
+    https://api.nga.gov/iiif/1eda6869-15cd-4148-99b0-a642def8e780/full/max/0/default.jpg
+  width: 22917
+  height: 16698
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1863; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Fund
+image:
+  file: horace-vernet-departure-for-the-hunt-in-the-pontine.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2272360
+  sha256: 16079df3e97c833911680bb313e48874e65c1cdc43975cce5a29248595a95afa
+colors:
+  dominant:
+    - hex: '#18160f'
+      share: 0.46
+    - hex: '#27281b'
+      share: 0.175
+    - hex: '#36281a'
+      share: 0.137
+    - hex: '#55462a'
+      share: 0.127
+    - hex: '#826b33'
+      share: 0.076
+  brightness: 0.173
+  warmth: 0.398
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

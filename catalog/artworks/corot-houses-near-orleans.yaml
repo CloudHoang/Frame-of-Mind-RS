@@ -1,0 +1,61 @@
+schema_version: 1
+id: corot-houses-near-orleans
+title: Houses near Orléans
+alternative_titles:
+  - Maisons aux environs d'Orléans
+artist:
+  name: Jean-Baptiste-Camille Corot
+  born: 1796
+  died: 1875
+  nationality: French
+date:
+  display: c. 1830
+  year: 1830
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: corot-houses-near-orleans.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2990462
+  sha256: 49ebb6b8f47540d52fc443e2855c019fee6e12dbfea8a2d1e4a5aafabc340a3e
+colors:
+  dominant:
+    - hex: '#b4b5c2'
+      share: 0.219
+    - hex: '#12110c'
+      share: 0.191
+    - hex: '#ab8658'
+      share: 0.184
+    - hex: '#343a19'
+      share: 0.145
+    - hex: '#5f582a'
+      share: 0.132
+  brightness: 0.407
+  warmth: 0.472
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

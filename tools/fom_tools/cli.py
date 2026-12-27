@@ -1,0 +1,90 @@
+"""`fom` command line: validate and analyze the catalogue."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import sys
+
+from PIL import Image
+
+from . import catalog, colors
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    check = catalog.validator()
+    ids: dict[str, str] = {}
+    failures = 0
+    count = 0
+    for artwork in catalog.iter_artworks():
+        count += 1
+        found = catalog.problems(artwork, check)
+        if artwork.id in ids:
+            found.append(f"duplicate id, also used by {ids[artwork.id]}")
+        ids.setdefault(artwork.id, artwork.path.name)
+        if args.images and not artwork.image_path.exists():
+            found.append(f"image missing: {artwork.image_path}")
+        if found:
+            failures += 1
+            print(f"{artwork.path}:")
+            for problem in found:
+                print(f"  - {problem}")
+    print(f"{count} artworks checked, {failures} with problems")
+    return 1 if failures else 0
+
+
+def _sha256(path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def cmd_analyze(args: argparse.Namespace) -> int:
+    missing = 0
+    updated = 0
+    for artwork in catalog.iter_artworks():
+        if args.only and artwork.id not in args.only:
+            continue
+        path = artwork.image_path
+        if not path.exists():
+            print(f"skip {artwork.id}: {path} not found")
+            missing += 1
+            continue
+        image = artwork.data["image"]
+        digest = _sha256(path)
+        if not args.force and image.get("sha256") == digest and "colors" in artwork.data:
+            continue
+        with Image.open(path) as handle:
+            width, height = handle.size
+        if (width, height) != (3840, 2160):
+            print(f"warning {artwork.id}: image is {width}x{height}, expected 3840x2160")
+        image.update(width=width, height=height, bytes=path.stat().st_size, sha256=digest)
+        artwork.data["colors"] = colors.analyze(path)
+        catalog.save(artwork)
+        updated += 1
+        print(f"updated {artwork.id}")
+    print(f"{updated} updated, {missing} images missing")
+    return 1 if missing else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="fom", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    validate = sub.add_parser("validate", help="check catalogue files against the schema")
+    validate.add_argument("--images", action="store_true", help="also require every image file")
+    validate.set_defaults(func=cmd_validate)
+
+    analyze = sub.add_parser("analyze", help="record image size, checksum and colours")
+    analyze.add_argument("only", nargs="*", help="limit to these artwork ids")
+    analyze.add_argument("--force", action="store_true", help="recompute even when unchanged")
+    analyze.set_defaults(func=cmd_analyze)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

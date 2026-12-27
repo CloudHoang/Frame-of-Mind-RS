@@ -1,0 +1,57 @@
+schema_version: 1
+id: homer-portage
+title: The Portage
+artist:
+  name: Winslow Homer
+  born: 1836
+  died: 1910
+  nationality: American
+date:
+  display: '1874'
+  year: 1874
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1910; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: homer-portage.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2137509
+  sha256: 6cfcba2d37177f4ba0dab90afe2085a98e1fbc86a2bedab77ab13baee8cc46e9
+colors:
+  dominant:
+    - hex: '#2b2e32'
+      share: 0.249
+    - hex: '#9f9d96'
+      share: 0.218
+    - hex: '#e6e3d6'
+      share: 0.205
+    - hex: '#636869'
+      share: 0.166
+    - hex: '#52453a'
+      share: 0.086
+  brightness: 0.528
+  warmth: 0.144
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

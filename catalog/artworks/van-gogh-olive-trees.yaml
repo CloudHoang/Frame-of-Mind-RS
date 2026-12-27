@@ -1,0 +1,59 @@
+schema_version: 1
+id: van-gogh-olive-trees
+title: Olive Trees
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1889'
+  year: 1889
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-olive-trees.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2734586
+  sha256: 6578e27ff57aac2ae3c95211c54e7ade1ea5f72429db0e15aeb4cfdd91ea369f
+colors:
+  dominant:
+    - hex: '#4a6958'
+      share: 0.258
+    - hex: '#29393d'
+      share: 0.243
+    - hex: '#26345e'
+      share: 0.177
+    - hex: '#57759c'
+      share: 0.172
+    - hex: '#9aa475'
+      share: 0.098
+  brightness: 0.389
+  warmth: -0.24
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Van Gogh painted several olive groves in 1889; exact version not yet confirmed. Source
+    of this reproduction not recorded.

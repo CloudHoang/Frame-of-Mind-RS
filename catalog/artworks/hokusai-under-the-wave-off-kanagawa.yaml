@@ -1,0 +1,66 @@
+schema_version: 1
+id: hokusai-under-the-wave-off-kanagawa
+title: Under the Wave off Kanagawa (The Great Wave)
+artist:
+  name: Katsushika Hokusai
+  born: 1760
+  died: 1849
+  nationality: Japanese
+date:
+  display: c. 1830-1832
+  year: 1831
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: JP1847
+  url: https://www.metmuseum.org/art/collection/search/45434
+source:
+  provider: met
+  page_url: https://www.metmuseum.org/art/collection/search/45434
+  file_url: null
+  width: null
+  height: null
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1849; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: null
+image:
+  file: hokusai-under-the-wave-off-kanagawa.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2659279
+  sha256: 4ec10fae2341c7490a086f0f6554836f717d62ff56a2160eabdc6a4690dbe2cb
+colors:
+  dominant:
+    - hex: '#f4e9d0'
+      share: 0.573
+    - hex: '#d4ddd0'
+      share: 0.115
+    - hex: '#294565'
+      share: 0.086
+    - hex: '#aeb2ab'
+      share: 0.084
+    - hex: '#81898b'
+      share: 0.082
+  brightness: 0.788
+  warmth: 0.204
+tags:
+  seasons: []
+  weather:
+    - storm
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: Woodblock print; this impression is The Met's (image DP130155).

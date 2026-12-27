@@ -1,0 +1,23 @@
+[project]
+name = "fom-tools"
+version = "0.1.0"
+description = "Catalogue and image tools for the Frame of Mind Home Assistant integration"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema>=4.18",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+fom = "fom_tools.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fom_tools*"]

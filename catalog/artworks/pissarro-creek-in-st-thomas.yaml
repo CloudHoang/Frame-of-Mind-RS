@@ -1,0 +1,71 @@
+schema_version: 1
+id: pissarro-creek-in-st-thomas
+title: A Creek in St. Thomas (Virgin Islands)
+artist:
+  name: Camille Pissarro
+  born: 1830
+  died: 1903
+  nationality: French
+date:
+  display: '1856'
+  year: 1856
+medium: oil on academy board
+dimensions_cm:
+  height: 24.5
+  width: 32.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1985.64.29
+  url: https://www.nga.gov/collection/art-object-page.66427.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.66427.html
+  file_url: >-
+    https://api.nga.gov/iiif/b1461d28-88d4-4aee-88dd-a78d368308ff/full/max/0/default.jpg
+  width: 8363
+  height: 6261
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: pissarro-creek-in-st-thomas.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3076837
+  sha256: 1b30517d3915be160298085485d2e2b357832f9100c02c509e9df443c393f918
+colors:
+  dominant:
+    - hex: '#8e7b68'
+      share: 0.232
+    - hex: '#bdb393'
+      share: 0.202
+    - hex: '#abb098'
+      share: 0.194
+    - hex: '#b09478'
+      share: 0.137
+    - hex: '#694c34'
+      share: 0.119
+  brightness: 0.561
+  warmth: 0.539
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

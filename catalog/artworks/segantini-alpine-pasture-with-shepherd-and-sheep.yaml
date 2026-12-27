@@ -1,0 +1,58 @@
+schema_version: 1
+id: segantini-alpine-pasture-with-shepherd-and-sheep
+title: Alpine Pasture with Shepherd and Sheep
+artist:
+  name: Giovanni Segantini
+  born: 1858
+  died: 1899
+  nationality: Italian
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: segantini-alpine-pasture-with-shepherd-and-sheep.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3774708
+  sha256: 5e56b4f17bb66073dae19a0a27f3dde8d0ad0ff7be10ca9652a0522e3a7840b0
+colors:
+  dominant:
+    - hex: '#9ebbd5'
+      share: 0.243
+    - hex: '#626433'
+      share: 0.237
+    - hex: '#aea56e'
+      share: 0.165
+    - hex: '#9d9140'
+      share: 0.134
+    - hex: '#c3c0a6'
+      share: 0.118
+  brightness: 0.616
+  warmth: 0.574
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Attribution by style; title not yet confirmed. Source of this reproduction not recorded.

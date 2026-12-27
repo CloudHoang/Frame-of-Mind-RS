@@ -1,0 +1,70 @@
+schema_version: 1
+id: avercamp-ice-scene
+title: Ice Scene
+artist:
+  name: Hendrick Avercamp
+  born: 1585
+  died: 1634
+  nationality: Dutch
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_Ice_Scene_-_785_-_Rijksmuseum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/c/cb/Hendrick_Avercamp_-_Ice_Scene_-_785_-_Rijksmuseum.jpg
+  width: 6000
+  height: 3010
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1634; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: avercamp-ice-scene.jpg
+  crop:
+    x: 404
+    y: 45
+    width: 5191
+    height: 2920
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2706368
+  sha256: 071f043bf1b6f7028339a03e1ecafd9a0b71ea3df396bda332177a6a78feaee5
+colors:
+  dominant:
+    - hex: '#b2aa97'
+      share: 0.257
+    - hex: '#9d947f'
+      share: 0.239
+    - hex: '#847962'
+      share: 0.188
+    - hex: '#6d614c'
+      share: 0.164
+    - hex: '#57442d'
+      share: 0.078
+  brightness: 0.528
+  warmth: 0.464
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: verified
+  notes: Collection not yet confirmed (Commons file lists inventory number 785).

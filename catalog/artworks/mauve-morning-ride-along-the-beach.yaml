@@ -1,0 +1,74 @@
+schema_version: 1
+id: mauve-morning-ride-along-the-beach
+title: Morning Ride along the Beach
+artist:
+  name: Anton Mauve
+  born: 1838
+  died: 1888
+  nationality: Dutch
+date:
+  display: '1876'
+  year: 1876
+medium: null
+dimensions_cm: null
+collection:
+  institution: Rijksmuseum, Amsterdam
+  accession_number: SK-A-3602
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Morgenrit_langs_het_strand_Rijksmuseum_SK-A-3602.jpeg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/5/59/Morgenrit_langs_het_strand_Rijksmuseum_SK-A-3602.jpeg
+  width: 5700
+  height: 3648
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1888; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: null
+image:
+  file: mauve-morning-ride-along-the-beach.jpg
+  crop:
+    x: 85
+    y: 311
+    width: 5530
+    height: 3111
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2621070
+  sha256: fadc8c0c70ecfd57918f35bdf33339268a809f945cfa829028eca22d036aa121
+colors:
+  dominant:
+    - hex: '#d2c2a9'
+      share: 0.4
+    - hex: '#bdae96'
+      share: 0.198
+    - hex: '#969ea0'
+      share: 0.166
+    - hex: '#908161'
+      share: 0.113
+    - hex: '#312a23'
+      share: 0.07
+  brightness: 0.658
+  warmth: 0.435
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

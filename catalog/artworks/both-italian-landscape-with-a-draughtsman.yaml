@@ -1,0 +1,66 @@
+schema_version: 1
+id: both-italian-landscape-with-a-draughtsman
+title: Italian Landscape with a Draughtsman
+artist:
+  name: Jan Both
+  born: 1610
+  died: 1652
+  nationality: Dutch
+date:
+  display: c. 1650-1652
+  year: 1651
+medium: null
+dimensions_cm: null
+collection:
+  institution: Rijksmuseum, Amsterdam (on loan from the City of Amsterdam)
+  accession_number: SK-C-109
+  url: https://www.rijksmuseum.nl/en/collection/SK-C-109
+source:
+  provider: rijksmuseum
+  page_url: https://www.rijksmuseum.nl/en/collection/SK-C-109
+  file_url: null
+  width: null
+  height: null
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1652; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: null
+image:
+  file: both-italian-landscape-with-a-draughtsman.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2087327
+  sha256: 389173c34c32ff1d85e595f9427d479bc1865b53a6704e4f29efe720d23855d8
+colors:
+  dominant:
+    - hex: '#261e15'
+      share: 0.374
+    - hex: '#3d2f1c'
+      share: 0.217
+    - hex: '#6a532f'
+      share: 0.12
+    - hex: '#9d855e'
+      share: 0.117
+    - hex: '#b1aa8c'
+      share: 0.093
+  brightness: 0.32
+  warmth: 0.581
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

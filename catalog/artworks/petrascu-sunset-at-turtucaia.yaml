@@ -1,0 +1,59 @@
+schema_version: 1
+id: petrascu-sunset-at-turtucaia
+title: Sunset at Turtucaia
+artist:
+  name: Gheorghe Petrașcu
+  born: 1872
+  died: 1949
+  nationality: Romanian
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1949; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: petrascu-sunset-at-turtucaia.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2843556
+  sha256: c42dc75d72e330bc687cbc5523cb8ed86e16f713e9e7e2ab66afc7ae6acc4b4d
+colors:
+  dominant:
+    - hex: '#72796c'
+      share: 0.262
+    - hex: '#979577'
+      share: 0.184
+    - hex: '#686756'
+      share: 0.17
+    - hex: '#7f7657'
+      share: 0.154
+    - hex: '#5c4f39'
+      share: 0.128
+  brightness: 0.458
+  warmth: 0.43
+tags:
+  seasons:
+    - autumn
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

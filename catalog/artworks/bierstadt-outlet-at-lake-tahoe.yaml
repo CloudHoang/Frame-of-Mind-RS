@@ -1,0 +1,58 @@
+schema_version: 1
+id: bierstadt-outlet-at-lake-tahoe
+title: Outlet at Lake Tahoe
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bierstadt-outlet-at-lake-tahoe.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2008804
+  sha256: c1490a829e3dc671b67257fb0b6a11d3ac3223812cfb2343fb17401e2c0d9c73
+colors:
+  dominant:
+    - hex: '#7a7a5e'
+      share: 0.365
+    - hex: '#251d13'
+      share: 0.231
+    - hex: '#41341a'
+      share: 0.146
+    - hex: '#5a573f'
+      share: 0.101
+    - hex: '#5b695f'
+      share: 0.083
+  brightness: 0.346
+  warmth: 0.526
+tags:
+  seasons:
+    - autumn
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

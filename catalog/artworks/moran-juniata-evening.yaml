@@ -1,0 +1,72 @@
+schema_version: 1
+id: moran-juniata-evening
+title: The Juniata, Evening
+artist:
+  name: Thomas Moran
+  born: 1837
+  died: 1926
+  nationality: American
+date:
+  display: '1864'
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 50.8
+  width: 76.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2010.107.1
+  url: https://www.nga.gov/collection/art-object-page.153202.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.153202.html
+  file_url: >-
+    https://api.nga.gov/iiif/f7429296-9105-4a8f-ad67-3388e4974ad6/full/max/0/default.jpg
+  width: 18278
+  height: 12123
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Max and Heidi Berry and Ann and
+    Mark Kington/The Kington Foundation
+image:
+  file: moran-juniata-evening.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2674932
+  sha256: e74e6b4a7f7bb658274543792a19e2ab1007151b7a67c33edd69b411ab060398
+colors:
+  dominant:
+    - hex: '#a4c5c5'
+      share: 0.312
+    - hex: '#a09476'
+      share: 0.151
+    - hex: '#615a41'
+      share: 0.144
+    - hex: '#4d331c'
+      share: 0.134
+    - hex: '#5a4a1b'
+      share: 0.133
+  brightness: 0.517
+  warmth: 0.541
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

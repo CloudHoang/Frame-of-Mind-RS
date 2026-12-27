@@ -1,0 +1,72 @@
+schema_version: 1
+id: cropsey-warwick-castle-england
+title: Warwick Castle, England
+artist:
+  name: Jasper Francis Cropsey
+  born: 1823
+  died: 1900
+  nationality: American
+date:
+  display: '1857'
+  year: 1857
+medium: oil on canvas
+dimensions_cm:
+  height: 81.1
+  width: 132.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1991.142.1
+  url: https://www.nga.gov/collection/art-object-page.73436.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.73436.html
+  file_url: >-
+    https://api.nga.gov/iiif/cdd32fb4-89be-4332-81e3-88a06d4ad91b/full/max/0/default.jpg
+  width: 31771
+  height: 19416
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Mr. and Mrs. Norman Hirschl, in
+    Honor of the 50th Anniversary of the National Gallery of Art
+image:
+  file: cropsey-warwick-castle-england.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3182773
+  sha256: 9823143d5cd53ca43b8dff1d4873c26a256b26d011c219b11b34eae21e46cfd6
+colors:
+  dominant:
+    - hex: '#a7a4a0'
+      share: 0.31
+    - hex: '#53420d'
+      share: 0.16
+    - hex: '#785c12'
+      share: 0.15
+    - hex: '#362a0a'
+      share: 0.14
+    - hex: '#1b1506'
+      share: 0.128
+  brightness: 0.413
+  warmth: 0.716
+tags:
+  seasons:
+    - autumn
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

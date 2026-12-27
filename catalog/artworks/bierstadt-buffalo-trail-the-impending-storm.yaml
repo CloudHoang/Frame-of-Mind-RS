@@ -1,0 +1,72 @@
+schema_version: 1
+id: bierstadt-buffalo-trail-the-impending-storm
+title: 'Buffalo Trail: The Impending Storm'
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: '1869'
+  year: 1869
+medium: oil on canvas
+dimensions_cm:
+  height: 74.9
+  width: 125.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.3
+  url: https://www.nga.gov/collection/art-object-page.166427.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166427.html
+  file_url: >-
+    https://api.nga.gov/iiif/8681fef5-68c8-4449-9a71-4722f0bc2899/full/max/0/default.jpg
+  width: 22191
+  height: 13222
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, through
+    the gift of Mr. and Mrs. Lansdell K. Christie, 1960)
+image:
+  file: bierstadt-buffalo-trail-the-impending-storm.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2374372
+  sha256: ee915e1060cee50191d490b15cd971643b71e0e5b84fe700c80b45048f2312cf
+colors:
+  dominant:
+    - hex: '#292224'
+      share: 0.252
+    - hex: '#888e80'
+      share: 0.201
+    - hex: '#42382a'
+      share: 0.168
+    - hex: '#5d5337'
+      share: 0.142
+    - hex: '#3c5158'
+      share: 0.134
+  brightness: 0.37
+  warmth: 0.244
+tags:
+  seasons:
+    - summer
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

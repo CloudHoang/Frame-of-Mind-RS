@@ -1,0 +1,70 @@
+schema_version: 1
+id: monet-palazzo-da-mula-venice
+title: Palazzo da Mula, Venice
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1908'
+  year: 1908
+medium: oil on canvas
+dimensions_cm:
+  height: 61.4
+  width: 80.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.182
+  url: https://www.nga.gov/collection/art-object-page.46657.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46657.html
+  file_url: >-
+    https://api.nga.gov/iiif/f339a180-c87a-446b-8605-060f7b53f1a3/full/max/0/default.jpg
+  width: 17104
+  height: 12985
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: monet-palazzo-da-mula-venice.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3302050
+  sha256: 137075690cee66826a128a192055aa943f6b38d5bf6b0a1ac9786197e160d506
+colors:
+  dominant:
+    - hex: '#518085'
+      share: 0.235
+    - hex: '#517c91'
+      share: 0.195
+    - hex: '#657e89'
+      share: 0.184
+    - hex: '#3b5e6e'
+      share: 0.18
+    - hex: '#7c8e8d'
+      share: 0.125
+  brightness: 0.493
+  warmth: -0.332
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

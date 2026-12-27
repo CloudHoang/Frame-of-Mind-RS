@@ -1,0 +1,71 @@
+schema_version: 1
+id: gauguin-haystacks-in-brittany
+title: Haystacks in Brittany
+artist:
+  name: Paul Gauguin
+  born: 1848
+  died: 1903
+  nationality: French
+date:
+  display: '1890'
+  year: 1890
+medium: oil on canvas
+dimensions_cm:
+  height: 74.3
+  width: 93.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1972.9.11
+  url: https://www.nga.gov/collection/art-object-page.53129.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.53129.html
+  file_url: >-
+    https://api.nga.gov/iiif/9f7943f8-f2c8-4e4e-9c46-78fff42696d8/full/max/0/default.jpg
+  width: 25643
+  height: 20436
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of the W. Averell Harriman Foundation
+    in memory of Marie N. Harriman
+image:
+  file: gauguin-haystacks-in-brittany.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2719871
+  sha256: 349256ba28641048402767ffe6e4ced945c8184543e7bad31c6ee7340cd94c2e
+colors:
+  dominant:
+    - hex: '#84a6ab'
+      share: 0.259
+    - hex: '#698265'
+      share: 0.187
+    - hex: '#2a4841'
+      share: 0.162
+    - hex: '#cec8a3'
+      share: 0.157
+    - hex: '#6f5340'
+      share: 0.145
+  brightness: 0.541
+  warmth: 0.341
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

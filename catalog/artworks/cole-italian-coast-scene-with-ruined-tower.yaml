@@ -1,0 +1,72 @@
+schema_version: 1
+id: cole-italian-coast-scene-with-ruined-tower
+title: Italian Coast Scene with Ruined Tower
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1838'
+  year: 1838
+medium: oil on canvas
+dimensions_cm:
+  height: 86.4
+  width: 116.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1993.55.1
+  url: https://www.nga.gov/collection/art-object-page.82649.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.82649.html
+  file_url: >-
+    https://api.nga.gov/iiif/f93ecc14-9d5e-40db-937a-cd477eb0ca2c/full/max/0/default.jpg
+  width: 5103
+  height: 3751
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of The Circle of the National Gallery
+    of Art
+image:
+  file: cole-italian-coast-scene-with-ruined-tower.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2656845
+  sha256: 459d94cde907ff797443fb177a372c2ea882882a75253d6bca7b7ecacebc1015
+colors:
+  dominant:
+    - hex: '#adabac'
+      share: 0.387
+    - hex: '#d1c5ac'
+      share: 0.191
+    - hex: '#614826'
+      share: 0.152
+    - hex: '#3d2e1f'
+      share: 0.144
+    - hex: '#8e6932'
+      share: 0.07
+  brightness: 0.563
+  warmth: 0.412
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

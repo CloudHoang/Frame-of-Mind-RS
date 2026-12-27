@@ -1,0 +1,70 @@
+schema_version: 1
+id: tanner-seine
+title: The Seine
+artist:
+  name: Henry Ossawa Tanner
+  born: 1859
+  died: 1937
+  nationality: American
+date:
+  display: c. 1902
+  year: 1902
+medium: oil on canvas
+dimensions_cm:
+  height: 22.8
+  width: 33.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1971.57.1
+  url: https://www.nga.gov/collection/art-object-page.52624.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52624.html
+  file_url: >-
+    https://api.nga.gov/iiif/ed0b70d3-a43b-4a00-89ac-657b7e396689/full/max/0/default.jpg
+  width: 8096
+  height: 5760
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1937; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of the Avalon Foundation
+image:
+  file: tanner-seine.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2486715
+  sha256: 5dc67e4f8627d5267264668ac7d001c32f59e22885415cc6b8a9c7953b668bfb
+colors:
+  dominant:
+    - hex: '#edc1a0'
+      share: 0.295
+    - hex: '#cfa588'
+      share: 0.267
+    - hex: '#3b3a35'
+      share: 0.176
+    - hex: '#685d63'
+      share: 0.105
+    - hex: '#544736'
+      share: 0.084
+  brightness: 0.582
+  warmth: 0.53
+tags:
+  seasons:
+    - autumn
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

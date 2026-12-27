@@ -1,0 +1,57 @@
+schema_version: 1
+id: van-gogh-enclosed-field-with-peasant
+title: Enclosed Field with Peasant
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1889'
+  year: 1889
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-enclosed-field-with-peasant.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 4017232
+  sha256: 0490f9e9caf9003c973f8284fe3b849cf6df4ab606d11b01ee6973c627ed89d4
+colors:
+  dominant:
+    - hex: '#c3bb99'
+      share: 0.249
+    - hex: '#9e916a'
+      share: 0.228
+    - hex: '#95a7a4'
+      share: 0.226
+    - hex: '#626b61'
+      share: 0.117
+    - hex: '#6c9ac7'
+      share: 0.094
+  brightness: 0.644
+  warmth: 0.42
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Exact title and version not yet confirmed. Source of this reproduction not recorded.

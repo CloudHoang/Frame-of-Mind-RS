@@ -1,0 +1,59 @@
+schema_version: 1
+id: bierstadt-lake-tahoe-in-winter
+title: Lake Tahoe in Winter
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bierstadt-lake-tahoe-in-winter.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3189917
+  sha256: 9968b82e89517c64b9b63c31b9980306d84546dab5ee46444747f2c521485716
+colors:
+  dominant:
+    - hex: '#4d5973'
+      share: 0.305
+    - hex: '#90a8b9'
+      share: 0.226
+    - hex: '#cbcac6'
+      share: 0.197
+    - hex: '#211518'
+      share: 0.096
+    - hex: '#5f4435'
+      share: 0.094
+  brightness: 0.51
+  warmth: -0.186
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

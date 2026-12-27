@@ -1,0 +1,72 @@
+schema_version: 1
+id: sargent-simplon-pass
+title: Simplon Pass
+artist:
+  name: John Singer Sargent
+  born: 1856
+  died: 1925
+  nationality: American
+date:
+  display: '1911'
+  year: 1911
+medium: oil on canvas
+dimensions_cm:
+  height: 71.8
+  width: 92.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.31
+  url: https://www.nga.gov/collection/art-object-page.166471.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166471.html
+  file_url: >-
+    https://api.nga.gov/iiif/482e9978-5e15-4947-bf8b-67275347b13d/full/max/0/default.jpg
+  width: 17592
+  height: 13635
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1925; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Bequest of James Parmelee,
+    1941)
+image:
+  file: sargent-simplon-pass.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3116462
+  sha256: c3ecd04e11a5cb4da2eefcb83721b9affc28c6f5d338434d0552e1635d569721
+colors:
+  dominant:
+    - hex: '#504438'
+      share: 0.248
+    - hex: '#52575c'
+      share: 0.246
+    - hex: '#827869'
+      share: 0.15
+    - hex: '#77633d'
+      share: 0.128
+    - hex: '#5e8db3'
+      share: 0.117
+  brightness: 0.452
+  warmth: 0.169
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

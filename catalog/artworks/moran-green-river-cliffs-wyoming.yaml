@@ -1,0 +1,70 @@
+schema_version: 1
+id: moran-green-river-cliffs-wyoming
+title: Green River Cliffs, Wyoming
+artist:
+  name: Thomas Moran
+  born: 1837
+  died: 1926
+  nationality: American
+date:
+  display: '1881'
+  year: 1881
+medium: oil on canvas
+dimensions_cm:
+  height: 63.5
+  width: 157.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2011.2.1
+  url: https://www.nga.gov/collection/art-object-page.82648.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.82648.html
+  file_url: >-
+    https://api.nga.gov/iiif/d03eb796-1bff-4221-99a7-58d139d3ec96/full/max/0/default.jpg
+  width: 15175
+  height: 6037
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of the Milligan and Thomson Families
+image:
+  file: moran-green-river-cliffs-wyoming.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2199846
+  sha256: 9afeae311cc95940e4c8dd68bfe9610278f58bda6b6b05b61cef440d995bbccf
+colors:
+  dominant:
+    - hex: '#868f83'
+      share: 0.242
+    - hex: '#654e3a'
+      share: 0.225
+    - hex: '#362a1a'
+      share: 0.193
+    - hex: '#a49079'
+      share: 0.164
+    - hex: '#b36834'
+      share: 0.093
+  brightness: 0.464
+  warmth: 0.599
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

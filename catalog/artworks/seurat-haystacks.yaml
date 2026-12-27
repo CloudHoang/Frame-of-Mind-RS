@@ -1,0 +1,71 @@
+schema_version: 1
+id: seurat-haystacks
+title: Haystacks
+artist:
+  name: Georges Seurat
+  born: 1859
+  died: 1891
+  nationality: French
+date:
+  display: c. 1882
+  year: 1882
+medium: oil on wood
+dimensions_cm:
+  height: 15.88
+  width: 24.77
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.18.58
+  url: https://www.nga.gov/collection/art-object-page.164968.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.164968.html
+  file_url: >-
+    https://api.nga.gov/iiif/0531b959-f183-41ac-b321-e5a3f28c28f1/full/max/0/default.jpg
+  width: 7634
+  height: 4787
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1891; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: seurat-haystacks.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3594724
+  sha256: 11fd0511bb164cd7e25b14c7c16b48efc17288031290471e67a1fa2a5de4c4ac
+colors:
+  dominant:
+    - hex: '#96794a'
+      share: 0.252
+    - hex: '#c2baa1'
+      share: 0.177
+    - hex: '#627451'
+      share: 0.174
+    - hex: '#7e6e52'
+      share: 0.173
+    - hex: '#8c9d9f'
+      share: 0.137
+  brightness: 0.557
+  warmth: 0.555
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

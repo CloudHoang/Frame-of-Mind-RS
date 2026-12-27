@@ -1,0 +1,73 @@
+schema_version: 1
+id: avercamp-scene-on-the-ice
+title: A Scene on the Ice
+artist:
+  name: Hendrick Avercamp
+  born: 1585
+  died: 1634
+  nationality: Dutch
+date:
+  display: c. 1625
+  year: 1625
+medium: null
+dimensions_cm: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1967.3.1
+  url: https://www.nga.gov/collection/art-object-page.50721.html
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_A_Scene_on_the_Ice_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/b/b9/Hendrick_Avercamp_-_A_Scene_on_the_Ice_-_Google_Art_Project.jpg
+  width: 10718
+  height: 5438
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1634; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Courtesy National Gallery of Art, Washington
+image:
+  file: avercamp-scene-on-the-ice.jpg
+  crop:
+    x: 669
+    y: 81
+    width: 9380
+    height: 5276
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2700135
+  sha256: 00cb6ea0b06354016dd22a8389c7036881257a0151bc15a08fc67d246ba342be
+colors:
+  dominant:
+    - hex: '#d6c08b'
+      share: 0.457
+    - hex: '#bead77'
+      share: 0.35
+    - hex: '#a6915b'
+      share: 0.106
+    - hex: '#77653d'
+      share: 0.037
+    - hex: '#453822'
+      share: 0.034
+  brightness: 0.703
+  warmth: 0.828
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

@@ -1,0 +1,57 @@
+schema_version: 1
+id: bierstadt-jungfrau
+title: The Jungfrau
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bierstadt-jungfrau.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2708462
+  sha256: 078d6253e1ad3f52f2537954f942360dd84bea0cfea739b978f34a6823e70113
+colors:
+  dominant:
+    - hex: '#a7aba3'
+      share: 0.324
+    - hex: '#2b271f'
+      share: 0.204
+    - hex: '#433e30'
+      share: 0.169
+    - hex: '#4e4f2c'
+      share: 0.115
+    - hex: '#737267'
+      share: 0.11
+  brightness: 0.433
+  warmth: 0.226
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

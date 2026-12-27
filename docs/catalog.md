@@ -1,0 +1,114 @@
+# The catalogue
+
+Each artwork is described by one YAML file, `catalog/artworks/<id>.yaml`, that
+must validate against [`catalog/schema/artwork.schema.json`](../catalog/schema/artwork.schema.json).
+Run `uv run --project tools fom validate` to check.
+
+## Ids
+
+The id is `<artist surname>-<title>` in lowercase ASCII with hyphens, at most
+seven words of the title, without a leading article: `monet-ice-floes`,
+`van-gogh-almond-blossom`. Add `-2`, `-3` for a second work with the same id.
+The file name, the id and `image.file` must match.
+
+## Fields
+
+```yaml
+schema_version: 1
+id: avercamp-scene-on-the-ice
+title: A Scene on the Ice
+artist:
+  name: Hendrick Avercamp      # as the collection gives it, first name first
+  born: 1585
+  died: 1634                   # needed to show the work is out of copyright
+  nationality: Dutch
+date:
+  display: c. 1625             # as the collection writes it
+  year: 1625                   # for sorting; null when unknown
+medium: oil on panel           # optional
+dimensions_cm: {height: 39.2, width: 77}   # optional
+collection:                    # where the original hangs; optional
+  institution: National Gallery of Art, Washington
+  accession_number: 1967.3.1
+  url: https://www.nga.gov/collection/art-object-page.50721.html
+source:                        # the file the image was made from
+  provider: wikimedia_commons  # nga, wikimedia_commons, rijksmuseum, met, getty, cleveland, artic, other
+  page_url: https://commons.wikimedia.org/wiki/File:...
+  file_url: https://upload.wikimedia.org/...
+  width: 10718
+  height: 5438
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: The artist died in 1634; ...
+  reproduction: pd_art         # cc0, public_domain_mark, pd_art, cc_by, cc_by_sa, unknown
+  license_url: https://...
+  credit: Courtesy National Gallery of Art, Washington
+image:
+  file: avercamp-scene-on-the-ice.jpg
+  width: 3840                  # filled in by `fom analyze`
+  height: 2160
+  bytes: 3141592
+  sha256: ...
+  crop: {x: 669, y: 81, width: 9380, height: 5276}   # in source pixels; null if not recorded
+  upscaled: false              # true when the crop was smaller than 3840 wide
+colors:                        # filled in by `fom analyze`
+  dominant:
+    - {hex: '#9aa3a1', share: 0.31}
+  brightness: 0.62             # mean lightness, 0 dark to 1 light
+  warmth: -0.08                # -1 cool (blue) to 1 warm (yellow/orange)
+tags:
+  seasons: [winter]            # empty: suits any season
+  weather: [freezing]          # empty: neutral
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:                   # optional; one short paragraph per language
+  en: ...
+review:
+  identity: verified           # verified, probable, unverified
+  source: verified             # verified, unverified
+  notes: null
+```
+
+`image.width`, `height`, `bytes`, `sha256` and `colors` are computed from the
+image by `fom analyze`; do not edit them by hand.
+
+## Tagging
+
+Tags decide when a work is likely to be shown (see
+[architecture.md](architecture.md#choosing-the-days-work)), so tag what the
+painting *looks like*, not when it was painted.
+
+**Seasons.** Tag the season you can see: snow or bare trees is winter, blossom
+is spring, harvest or ripe fields is summer, coloured leaves is autumn. A work
+can have two seasons (late summer fields: summer and autumn). Leave it empty
+when the season does not show, as in many harbour and city scenes.
+
+**Weather.** Tag only weather that clearly shows:
+
+| Tag | Use for |
+|---|---|
+| sunny | bright sun, strong shadows |
+| calm | still water, no wind |
+| wind | bending trees, rough water, full sails |
+| storm | thunderclouds, lightning, gales at sea |
+| rain | visible rain, wet streets, umbrellas |
+| fog | mist, haze |
+| snow | falling or lying snow |
+| freezing | ice, skaters, frozen rivers |
+| hot | glaring midday heat |
+| clear_night | moonlight, starry skies, dusk after sunset |
+
+**Content.** Set `nudity` or `violence` to true when the work shows them, even
+in small figures. Such works are left out by default.
+
+## Review status
+
+`review.identity` records how sure we are of the title, artist and date:
+*verified* when matched to a collection record, *probable* when matched by
+title or composition but not checked against the record, *unverified* when not
+yet identified. `review.source` is *verified* when the source file is
+recorded. Works migrated from an earlier collection carry notes about what is
+still to be checked.

@@ -1,0 +1,57 @@
+schema_version: 1
+id: bierstadt-evening-on-the-prairie
+title: Evening on the Prairie
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: c. 1870
+  year: 1870
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bierstadt-evening-on-the-prairie.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2358868
+  sha256: b10d4ec80b43fd85181b0c2be647e8592356ff78a2bf41017712b8e58027b965
+colors:
+  dominant:
+    - hex: '#2e2b30'
+      share: 0.255
+    - hex: '#19181d'
+      share: 0.254
+    - hex: '#382924'
+      share: 0.247
+    - hex: '#56412f'
+      share: 0.154
+    - hex: '#7b6035'
+      share: 0.057
+  brightness: 0.204
+  warmth: 0.21
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

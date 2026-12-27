@@ -1,0 +1,73 @@
+schema_version: 1
+id: church-twilight-in-the-wilderness
+title: Twilight in the Wilderness
+artist:
+  name: Frederic Edwin Church
+  born: 1826
+  died: 1900
+  nationality: American
+date:
+  display: '1860'
+  year: 1860
+medium: null
+dimensions_cm: null
+collection:
+  institution: Cleveland Museum of Art
+  accession_number: '1965.233'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_Twilight_in_the_Wilderness.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/9/91/Frederic_Edwin_Church_-_Twilight_in_the_Wilderness.jpg
+  width: 5000
+  height: 3115
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: church-twilight-in-the-wilderness.jpg
+  crop:
+    x: 75
+    y: 223
+    width: 4850
+    height: 2728
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 1280098
+  sha256: af015d015d425323a2a827cb40135362ffd68b89a6ee8e1ceb8535d591e0683b
+colors:
+  dominant:
+    - hex: '#3e3029'
+      share: 0.36
+    - hex: '#231f17'
+      share: 0.325
+    - hex: '#5e382d'
+      share: 0.143
+    - hex: '#525450'
+      share: 0.074
+    - hex: '#936d4f'
+      share: 0.054
+  brightness: 0.239
+  warmth: 0.363
+tags:
+  seasons:
+    - autumn
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

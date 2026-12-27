@@ -1,0 +1,70 @@
+schema_version: 1
+id: rousseau-landscape-with-boatman
+title: Landscape with Boatman
+artist:
+  name: Théodore Rousseau
+  born: 1812
+  died: 1867
+  nationality: French
+date:
+  display: c. 1860
+  year: 1860
+medium: oil on wood
+dimensions_cm:
+  height: 19.4
+  width: 26.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1949.1.10
+  url: https://www.nga.gov/collection/art-object-page.35094.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.35094.html
+  file_url: >-
+    https://api.nga.gov/iiif/c0279003-c6f3-4eed-a8f9-56d841c45d85/full/max/0/default.jpg
+  width: 8305
+  height: 6107
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1867; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of R. Horace Gallatin
+image:
+  file: rousseau-landscape-with-boatman.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3230432
+  sha256: 3213b746289b1279edfb36a8db3dbd6502c9b63447ab8a4eefc8ed44543baad0
+colors:
+  dominant:
+    - hex: '#38291c'
+      share: 0.231
+    - hex: '#cbc1a0'
+      share: 0.208
+    - hex: '#a7a48f'
+      share: 0.206
+    - hex: '#644f2b'
+      share: 0.141
+    - hex: '#c7cbb9'
+      share: 0.116
+  brightness: 0.539
+  warmth: 0.562
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

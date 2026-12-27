@@ -1,0 +1,61 @@
+schema_version: 1
+id: bruegel-winter-landscape-with-skaters-and-a-bird
+title: Winter Landscape with Skaters and a Bird Trap
+artist:
+  name: Pieter Bruegel the Elder
+  born: 1525
+  died: 1569
+  nationality: Flemish
+date:
+  display: '1565'
+  year: 1565
+medium: null
+dimensions_cm: null
+collection:
+  institution: Royal Museums of Fine Arts of Belgium, Brussels
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1569; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bruegel-winter-landscape-with-skaters-and-a-bird.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3626373
+  sha256: 0d8269327d0ceff1bc2d415ab036d437aa37bf7195cc53b47df6aa89f4f57270
+colors:
+  dominant:
+    - hex: '#d0b378'
+      share: 0.356
+    - hex: '#b09766'
+      share: 0.185
+    - hex: '#8a7249'
+      share: 0.146
+    - hex: '#d4bf93'
+      share: 0.125
+    - hex: '#634d2e'
+      share: 0.117
+  brightness: 0.604
+  warmth: 0.805
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+    - snow
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

@@ -1,0 +1,70 @@
+schema_version: 1
+id: libert-view-of-sommerspiret-the-cliffs-of-mon
+title: View of Sommerspiret, the Cliffs of Møn
+artist:
+  name: Georg Emil Libert
+  born: 1820
+  died: 1908
+  nationality: Danish
+date:
+  display: '1846'
+  year: 1846
+medium: oil on canvas, mounted on board
+dimensions_cm:
+  height: 50.0
+  width: 68.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.21.1
+  url: https://www.nga.gov/collection/art-object-page.199285.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.199285.html
+  file_url: >-
+    https://api.nga.gov/iiif/5ce7eea6-3075-4e79-9af3-c08d6631db07/full/max/0/default.jpg
+  width: 17672
+  height: 12766
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1908; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Pepita Milmore Memorial Fund
+image:
+  file: libert-view-of-sommerspiret-the-cliffs-of-mon.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2501514
+  sha256: 28b976dd52836b9167c889d14565911bf7434a184f8f6d9d8d60c79242223c58
+colors:
+  dominant:
+    - hex: '#6297a3'
+      share: 0.348
+    - hex: '#797b67'
+      share: 0.192
+    - hex: '#d1b986'
+      share: 0.149
+    - hex: '#413a1f'
+      share: 0.121
+    - hex: '#9db3a6'
+      share: 0.112
+  brightness: 0.56
+  warmth: 0.291
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

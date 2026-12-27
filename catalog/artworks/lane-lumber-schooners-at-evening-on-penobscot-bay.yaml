@@ -1,0 +1,71 @@
+schema_version: 1
+id: lane-lumber-schooners-at-evening-on-penobscot-bay
+title: Lumber Schooners at Evening on Penobscot Bay
+artist:
+  name: Fitz Henry Lane
+  born: 1804
+  died: 1865
+  nationality: American
+date:
+  display: '1863'
+  year: 1863
+medium: oil on canvas
+dimensions_cm:
+  height: 62.5
+  width: 96.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1980.29.1
+  url: https://www.nga.gov/collection/art-object-page.57611.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.57611.html
+  file_url: >-
+    https://api.nga.gov/iiif/bb495b04-4887-4089-973c-c8ee58f8aad4/full/max/0/default.jpg
+  width: 37124
+  height: 23750
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1865; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Mr. and Mrs. Francis W. Hatch, Sr.
+image:
+  file: lane-lumber-schooners-at-evening-on-penobscot-bay.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2615122
+  sha256: 5d3f301ae07beb18475ac4a93cc49f33461b3e0b8ef753ef73b5dec9fa58481c
+colors:
+  dominant:
+    - hex: '#98969e'
+      share: 0.343
+    - hex: '#bba7b5'
+      share: 0.167
+    - hex: '#7a7d84'
+      share: 0.161
+    - hex: '#242a23'
+      share: 0.132
+    - hex: '#495055'
+      share: 0.105
+  brightness: 0.54
+  warmth: -0.11
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

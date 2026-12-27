@@ -1,0 +1,72 @@
+schema_version: 1
+id: eakins-biglin-brothers-racing
+title: The Biglin Brothers Racing
+artist:
+  name: Thomas Eakins
+  born: 1844
+  died: 1916
+  nationality: American
+date:
+  display: '1872'
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 61.2
+  width: 91.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1953.7.1
+  url: https://www.nga.gov/collection/art-object-page.42848.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.42848.html
+  file_url: >-
+    https://api.nga.gov/iiif/d3fd7cec-c658-469c-9db4-69522a38afcd/full/max/0/default.jpg
+  width: 19180
+  height: 12711
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1916; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Mr. and Mrs. Cornelius Vanderbilt
+    Whitney
+image:
+  file: eakins-biglin-brothers-racing.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3157445
+  sha256: 1dd06f8628266179e48167d0daf8f85795a14ca9f25486d4eece76529f2dac7a
+colors:
+  dominant:
+    - hex: '#3f3829'
+      share: 0.324
+    - hex: '#544b33'
+      share: 0.227
+    - hex: '#4a483c'
+      share: 0.184
+    - hex: '#6b6c63'
+      share: 0.162
+    - hex: '#5f3526'
+      share: 0.068
+  brightness: 0.316
+  warmth: 0.431
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

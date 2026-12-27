@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fjwillemsen/ha_frame_of_mind/catalog/schema/artwork.schema.json",
+  "title": "Frame of Mind artwork",
+  "description": "One artwork in the Frame of Mind catalogue. See docs/catalog.md for the meaning of each field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "artist", "date", "rights", "image", "tags", "content", "review"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "description": "Stable identifier; also the image file name without extension.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "alternative_titles": { "type": "array", "items": { "type": "string" } },
+    "artist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "born": { "type": ["integer", "null"] },
+        "died": { "type": ["integer", "null"] },
+        "nationality": { "type": ["string", "null"] }
+      }
+    },
+    "date": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display"],
+      "properties": {
+        "display": { "type": "string", "description": "Date as the collection writes it, e.g. 'c. 1872/1875'." },
+        "year": { "type": ["integer", "null"], "description": "Best single year, for sorting." }
+      }
+    },
+    "medium": { "type": ["string", "null"] },
+    "dimensions_cm": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["height", "width"],
+      "properties": {
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "collection": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["institution"],
+      "properties": {
+        "institution": { "type": "string" },
+        "accession_number": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "source": {
+      "description": "Where the full-resolution reproduction comes from.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["provider"],
+      "properties": {
+        "provider": { "enum": ["nga", "wikimedia_commons", "rijksmuseum", "met", "getty", "cleveland", "artic", "other"] },
+        "page_url": { "type": ["string", "null"], "format": "uri" },
+        "file_url": { "type": ["string", "null"], "format": "uri" },
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "retrieved": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artwork", "reproduction"],
+      "properties": {
+        "artwork": {
+          "description": "Copyright status of the artwork itself.",
+          "enum": ["public_domain", "unknown"]
+        },
+        "artwork_basis": { "type": ["string", "null"], "description": "Why the artwork is public domain." },
+        "reproduction": {
+          "description": "Licence of the photographic reproduction used.",
+          "enum": ["cc0", "public_domain_mark", "pd_art", "cc_by", "cc_by_sa", "unknown"]
+        },
+        "license_url": { "type": ["string", "null"], "format": "uri" },
+        "credit": { "type": ["string", "null"], "description": "Credit line the provider asks for, if any." }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^[a-z0-9-]+\\.jpg$" },
+        "width": { "const": 3840 },
+        "height": { "const": 2160 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "crop": {
+          "description": "Crop applied to the source image, in source pixels. Null when it was not recorded.",
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": { "type": "integer", "minimum": 0 },
+            "y": { "type": "integer", "minimum": 0 },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "upscaled": { "type": "boolean", "description": "True when the crop is narrower than 3840 px and was enlarged." }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dominant", "brightness", "warmth"],
+      "properties": {
+        "dominant": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["hex", "share"],
+            "properties": {
+              "hex": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+              "share": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "brightness": { "type": "number", "minimum": 0, "maximum": 1, "description": "Mean CIELAB lightness, 0 = black, 1 = white." },
+        "warmth": { "type": "number", "minimum": -1, "maximum": 1, "description": "-1 = cool/blue, +1 = warm/yellow-red." }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seasons", "weather"],
+      "properties": {
+        "seasons": {
+          "description": "Seasons the work suits. Empty = any season.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["spring", "summer", "autumn", "winter"] }
+        },
+        "weather": {
+          "description": "Weather the work depicts or suits. Empty = neutral.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["sunny", "calm", "wind", "storm", "rain", "fog", "snow", "freezing", "hot", "clear_night"] }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nudity", "violence"],
+      "properties": {
+        "nudity": { "type": "boolean" },
+        "violence": { "type": "boolean" },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "description": {
+      "description": "Short descriptions keyed by language code (e.g. en, nl).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]{2}$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "source"],
+      "properties": {
+        "identity": {
+          "description": "How sure we are of title and artist.",
+          "enum": ["verified", "probable", "unverified"]
+        },
+        "source": {
+          "description": "Whether the reproduction's origin and licence are recorded.",
+          "enum": ["verified", "unverified"]
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

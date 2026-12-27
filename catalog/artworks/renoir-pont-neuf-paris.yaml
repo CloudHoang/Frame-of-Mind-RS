@@ -1,0 +1,70 @@
+schema_version: 1
+id: renoir-pont-neuf-paris
+title: Pont Neuf, Paris
+artist:
+  name: Auguste Renoir
+  born: 1841
+  died: 1919
+  nationality: French
+date:
+  display: '1872'
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 75.3
+  width: 93.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.58
+  url: https://www.nga.gov/collection/art-object-page.52202.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52202.html
+  file_url: >-
+    https://api.nga.gov/iiif/56303f18-6101-4d5d-9b03-20b58d657afa/full/max/0/default.jpg
+  width: 7691
+  height: 6124
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1919; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: renoir-pont-neuf-paris.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3204723
+  sha256: de1d3cfaba8b12a309951bff6f483d31866ee379fa23583837e4e67ae378b1bc
+colors:
+  dominant:
+    - hex: '#576b69'
+      share: 0.217
+    - hex: '#364953'
+      share: 0.184
+    - hex: '#dbd3ac'
+      share: 0.182
+    - hex: '#848a76'
+      share: 0.158
+    - hex: '#b7c0b6'
+      share: 0.136
+  brightness: 0.58
+  warmth: 0.072
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

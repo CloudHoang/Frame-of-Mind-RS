@@ -1,0 +1,71 @@
+schema_version: 1
+id: boudin-on-the-beach-trouville
+title: On the Beach, Trouville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1887'
+  year: 1887
+medium: oil on wood
+dimensions_cm:
+  height: 18.4
+  width: 32.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.5
+  url: https://www.nga.gov/collection/art-object-page.46480.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46480.html
+  file_url: >-
+    https://api.nga.gov/iiif/647b0ec9-3894-4e13-b0ae-a263b4898abe/full/max/0/default.jpg
+  width: 4939
+  height: 2766
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: boudin-on-the-beach-trouville.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2543080
+  sha256: 79cb3c76787e73171281379afc3e985ac52477efade1f19aeb197c78935a4423
+colors:
+  dominant:
+    - hex: '#bfbdaf'
+      share: 0.293
+    - hex: '#9b9c9a'
+      share: 0.267
+    - hex: '#a4906a'
+      share: 0.193
+    - hex: '#69635a'
+      share: 0.115
+    - hex: '#342e28'
+      share: 0.09
+  brightness: 0.595
+  warmth: 0.333
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Matched to the NGA record by title; confirm the image. Image predates the catalogue; regenerate
+    it from the NGA scan to record the crop.

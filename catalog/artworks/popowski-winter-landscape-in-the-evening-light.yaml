@@ -1,0 +1,59 @@
+schema_version: 1
+id: popowski-winter-landscape-in-the-evening-light
+title: Winter Landscape in the Evening Light
+artist:
+  name: Stefan Popowski
+  born: 1866
+  died: 1937
+  nationality: Polish
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1937; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: popowski-winter-landscape-in-the-evening-light.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2952701
+  sha256: d1230ed49f26d3d115d64c419b2111d3cc96ad0daa4e2e8a6c688eb1e299f66a
+colors:
+  dominant:
+    - hex: '#b7c4c9'
+      share: 0.246
+    - hex: '#3a3f3e'
+      share: 0.205
+    - hex: '#534931'
+      share: 0.185
+    - hex: '#ddd8cd'
+      share: 0.154
+    - hex: '#6b726c'
+      share: 0.111
+  brightness: 0.53
+  warmth: 0.268
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

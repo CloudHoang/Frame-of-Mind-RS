@@ -1,0 +1,71 @@
+schema_version: 1
+id: church-el-rio-de-luz
+title: El Rio de Luz (The River of Light)
+artist:
+  name: Frederic Edwin Church
+  born: 1826
+  died: 1900
+  nationality: American
+date:
+  display: '1877'
+  year: 1877
+medium: oil on canvas
+dimensions_cm:
+  height: 138.1
+  width: 213.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1965.14.1
+  url: https://www.nga.gov/collection/art-object-page.50299.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50299.html
+  file_url: >-
+    https://api.nga.gov/iiif/9d96691b-10b2-44c9-8670-a642e0cd9ce2/full/max/0/default.jpg
+  width: 36733
+  height: 23743
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of the Avalon Foundation
+image:
+  file: church-el-rio-de-luz.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2542582
+  sha256: d69abbcf3a6c104cac343646c9ff8ff7898ebcca5a7ea6a87e017ad46bd0797c
+colors:
+  dominant:
+    - hex: '#8e796d'
+      share: 0.19
+    - hex: '#1d1426'
+      share: 0.188
+    - hex: '#4f3d2d'
+      share: 0.18
+    - hex: '#c1ada0'
+      share: 0.173
+    - hex: '#715739'
+      share: 0.151
+  brightness: 0.366
+  warmth: 0.285
+tags:
+  seasons:
+    - summer
+  weather:
+    - fog
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

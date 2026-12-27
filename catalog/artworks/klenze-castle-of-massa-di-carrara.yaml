@@ -1,0 +1,59 @@
+schema_version: 1
+id: klenze-castle-of-massa-di-carrara
+title: Landscape with the Castle of Massa di Carrara
+artist:
+  name: Leo von Klenze
+  born: 1784
+  died: 1864
+  nationality: German
+date:
+  display: '1827'
+  year: 1827
+medium: oil on canvas
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1864; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: klenze-castle-of-massa-di-carrara.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2659988
+  sha256: bcb59e329c25e566f40a3792188a6a2247ebbeadd67ac404b86c71bef5419e38
+colors:
+  dominant:
+    - hex: '#331f0c'
+      share: 0.224
+    - hex: '#443924'
+      share: 0.203
+    - hex: '#583f16'
+      share: 0.191
+    - hex: '#b4b4aa'
+      share: 0.182
+    - hex: '#796546'
+      share: 0.127
+  brightness: 0.361
+  warmth: 0.544
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

@@ -1,0 +1,72 @@
+schema_version: 1
+id: monet-bridge-at-argenteuil
+title: The Bridge at Argenteuil
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1874'
+  year: 1874
+medium: oil on canvas
+dimensions_cm:
+  height: 60.0
+  width: 79.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.24
+  url: https://www.nga.gov/collection/art-object-page.61374.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61374.html
+  file_url: >-
+    https://api.nga.gov/iiif/7372b15a-3830-43bf-8c41-4836619312b7/full/max/0/default.jpg
+  width: 7999
+  height: 5998
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: monet-bridge-at-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3496176
+  sha256: 0b00d5e0eef58cfe29b038100b38ea74a8652db646a15811fe583b7392fd5d03
+colors:
+  dominant:
+    - hex: '#c3c0b0'
+      share: 0.225
+    - hex: '#74a8b7'
+      share: 0.209
+    - hex: '#5e6e68'
+      share: 0.204
+    - hex: '#3f423f'
+      share: 0.173
+    - hex: '#7f7f5f'
+      share: 0.168
+  brightness: 0.554
+  warmth: 0.14
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

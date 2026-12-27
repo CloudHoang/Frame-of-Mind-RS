@@ -1,0 +1,71 @@
+schema_version: 1
+id: van-gogh-green-wheat-fields-auvers
+title: Green Wheat Fields, Auvers
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1890'
+  year: 1890
+medium: oil on canvas
+dimensions_cm:
+  height: 72.39
+  width: 91.44
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2013.122.1
+  url: https://www.nga.gov/collection/art-object-page.163323.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.163323.html
+  file_url: >-
+    https://api.nga.gov/iiif/b479275a-4f8a-4702-83c2-9dcc4cbe60ce/full/max/0/default.jpg
+  width: 16266
+  height: 12766
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: van-gogh-green-wheat-fields-auvers.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3716889
+  sha256: cac6eaeff6f12d08bc40abc9145e4747abb30d838f165c05baf2315df11db334
+colors:
+  dominant:
+    - hex: '#accebb'
+      share: 0.235
+    - hex: '#dee1d3'
+      share: 0.223
+    - hex: '#66a066'
+      share: 0.199
+    - hex: '#8db35a'
+      share: 0.157
+    - hex: '#b8c8d0'
+      share: 0.097
+  brightness: 0.731
+  warmth: 0.523
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

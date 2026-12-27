@@ -1,0 +1,71 @@
+schema_version: 1
+id: bannister-palmer-river
+title: Palmer River
+artist:
+  name: Edward Mitchell Bannister
+  born: 1828
+  died: 1901
+  nationality: American
+date:
+  display: '1885'
+  year: 1885
+medium: oil on canvas
+dimensions_cm:
+  height: 61.6
+  width: 86.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2021.11.1
+  url: https://www.nga.gov/collection/art-object-page.204911.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.204911.html
+  file_url: >-
+    https://api.nga.gov/iiif/4213b1a0-1c20-48e6-add3-63973d82c62f/full/max/0/default.jpg
+  width: 33389
+  height: 23260
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1901; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Purchased as the Gift of Gerald Spears
+image:
+  file: bannister-palmer-river.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2543979
+  sha256: 0b8da41fa2693661f3d6492d5978da4af9a01b94c324bced8e1d0dde29a3a802
+colors:
+  dominant:
+    - hex: '#9c9f8d'
+      share: 0.253
+    - hex: '#bfbda2'
+      share: 0.213
+    - hex: '#4c4016'
+      share: 0.197
+    - hex: '#312a15'
+      share: 0.144
+    - hex: '#715f32'
+      share: 0.108
+  brightness: 0.481
+  warmth: 0.579
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

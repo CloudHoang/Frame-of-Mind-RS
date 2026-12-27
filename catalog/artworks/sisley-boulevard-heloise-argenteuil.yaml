@@ -1,0 +1,69 @@
+schema_version: 1
+id: sisley-boulevard-heloise-argenteuil
+title: Boulevard Héloïse, Argenteuil
+artist:
+  name: Alfred Sisley
+  born: 1839
+  died: 1899
+  nationality: French
+date:
+  display: '1872'
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 39.5
+  width: 59.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.82
+  url: https://www.nga.gov/collection/art-object-page.52226.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52226.html
+  file_url: >-
+    https://api.nga.gov/iiif/0408957a-17a2-49d8-96dd-f3ee2acb77b3/full/max/0/default.jpg
+  width: 8505
+  height: 5554
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: sisley-boulevard-heloise-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3212503
+  sha256: e3883715a36550d2617bb2b97329359d6f2f7c58ebe9f23ea3b712571dec770a
+colors:
+  dominant:
+    - hex: '#c7c3ba'
+      share: 0.238
+    - hex: '#a49888'
+      share: 0.236
+    - hex: '#84776c'
+      share: 0.184
+    - hex: '#625b54'
+      share: 0.146
+    - hex: '#c8aa8d'
+      share: 0.137
+  brightness: 0.625
+  warmth: 0.369
+tags:
+  seasons:
+    - winter
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

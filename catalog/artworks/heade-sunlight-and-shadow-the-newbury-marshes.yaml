@@ -1,0 +1,70 @@
+schema_version: 1
+id: heade-sunlight-and-shadow-the-newbury-marshes
+title: 'Sunlight and Shadow: The Newbury Marshes'
+artist:
+  name: Martin Johnson Heade
+  born: 1819
+  died: 1904
+  nationality: American
+date:
+  display: c. 1871/1875
+  year: 1871
+medium: oil on canvas
+dimensions_cm:
+  height: 30.5
+  width: 67.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2010.74.1
+  url: https://www.nga.gov/collection/art-object-page.126145.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.126145.html
+  file_url: >-
+    https://api.nga.gov/iiif/0a11bd7a-9993-4e27-939d-dc264bb2cba4/full/max/0/default.jpg
+  width: 38885
+  height: 17664
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1904; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, John Wilmerding Collection
+image:
+  file: heade-sunlight-and-shadow-the-newbury-marshes.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2351371
+  sha256: da3d203f7af6d06bcdc2394d84dec73869b4d00d03f5693f96df55f1024bb0fa
+colors:
+  dominant:
+    - hex: '#86957d'
+      share: 0.406
+    - hex: '#8c7d79'
+      share: 0.228
+    - hex: '#483526'
+      share: 0.113
+    - hex: '#684e27'
+      share: 0.096
+    - hex: '#a48f1e'
+      share: 0.089
+  brightness: 0.511
+  warmth: 0.603
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

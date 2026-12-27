@@ -1,0 +1,58 @@
+schema_version: 1
+id: hamilton-beach-scene
+title: Beach Scene
+artist:
+  name: James Hamilton
+  born: 1819
+  died: 1878
+  nationality: American
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: hamilton-beach-scene.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 1925991
+  sha256: 7512915db7adb0e5c74404e56268946f306bffecca50700d4d3a0200c13cddf1
+colors:
+  dominant:
+    - hex: '#b8bab9'
+      share: 0.274
+    - hex: '#e5dee0'
+      share: 0.27
+    - hex: '#8c91b1'
+      share: 0.145
+    - hex: '#907775'
+      share: 0.124
+    - hex: '#e6c6a9'
+      share: 0.107
+  brightness: 0.717
+  warmth: -0.037
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

@@ -1,0 +1,72 @@
+schema_version: 1
+id: van-gogh-rain
+title: Rain
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1889'
+  year: 1889
+medium: null
+dimensions_cm: null
+collection:
+  institution: Philadelphia Museum of Art
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh%2C_Dutch_-_Rain_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/dd/Vincent_Willem_van_Gogh%2C_Dutch_-_Rain_-_Google_Art_Project.jpg
+  width: 5025
+  height: 3908
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: van-gogh-rain.jpg
+  crop:
+    x: 75
+    y: 688
+    width: 4875
+    height: 2742
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3861246
+  sha256: dbd651aa24281d78a79685b519b78312a9f85639b99f784f0881397d92115729
+colors:
+  dominant:
+    - hex: '#646852'
+      share: 0.242
+    - hex: '#788e7c'
+      share: 0.21
+    - hex: '#afb0a2'
+      share: 0.154
+    - hex: '#7b8382'
+      share: 0.152
+    - hex: '#949173'
+      share: 0.145
+  brightness: 0.553
+  warmth: 0.352
+tags:
+  seasons: []
+  weather:
+    - rain
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

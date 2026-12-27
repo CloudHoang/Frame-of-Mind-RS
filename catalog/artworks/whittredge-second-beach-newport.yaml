@@ -1,0 +1,72 @@
+schema_version: 1
+id: whittredge-second-beach-newport
+title: Second Beach, Newport
+artist:
+  name: Worthington Whittredge
+  born: 1820
+  died: 1910
+  nationality: American
+date:
+  display: c. 1878/1880
+  year: 1878
+medium: oil on canvas
+dimensions_cm:
+  height: 76.8
+  width: 127.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.58.1
+  url: https://www.nga.gov/collection/art-object-page.130198.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.130198.html
+  file_url: >-
+    https://api.nga.gov/iiif/afd5c612-5852-49f1-9f10-2ce7a849e900/full/max/0/default.jpg
+  width: 8185
+  height: 4872
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1910; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Paul Mellon Fund and Gift of Juliana Terian
+    in memory of Peter G. Terian
+image:
+  file: whittredge-second-beach-newport.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2273108
+  sha256: bdab353c09d76ed9be2979670a0209fcde19880a5f79fcb87fddc92a7c7bd94e
+colors:
+  dominant:
+    - hex: '#d2bb9a'
+      share: 0.323
+    - hex: '#bbb5a0'
+      share: 0.255
+    - hex: '#a88e70'
+      share: 0.171
+    - hex: '#a37c4e'
+      share: 0.14
+    - hex: '#cfa56e'
+      share: 0.061
+  brightness: 0.673
+  warmth: 0.665
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

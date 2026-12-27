@@ -1,0 +1,70 @@
+schema_version: 1
+id: boudin-coast-of-brittany
+title: Coast of Brittany
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1870'
+  year: 1870
+medium: oil on canvas
+dimensions_cm:
+  height: 47.3
+  width: 66.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.11
+  url: https://www.nga.gov/collection/art-object-page.61361.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61361.html
+  file_url: >-
+    https://api.nga.gov/iiif/3aabc076-e658-48c9-b48c-d6ce8a868bde/full/max/0/default.jpg
+  width: 15292
+  height: 10821
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: boudin-coast-of-brittany.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2586742
+  sha256: de16ba9c7ab8538e13a554beffa7a9275a8ddcebc3f77cf3c6d2d93c8d135f41
+colors:
+  dominant:
+    - hex: '#aaac99'
+      share: 0.41
+    - hex: '#c1bea5'
+      share: 0.299
+    - hex: '#616d5b'
+      share: 0.128
+    - hex: '#474032'
+      share: 0.059
+    - hex: '#898c6d'
+      share: 0.056
+  brightness: 0.653
+  warmth: 0.399
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

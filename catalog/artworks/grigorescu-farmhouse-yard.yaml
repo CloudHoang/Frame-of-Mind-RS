@@ -1,0 +1,61 @@
+schema_version: 1
+id: grigorescu-farmhouse-yard
+title: Farmhouse Yard
+alternative_titles:
+  - Casă țărănească
+  - Peasant House
+artist:
+  name: Nicolae Grigorescu
+  born: 1838
+  died: 1907
+  nationality: Romanian
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1907; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: grigorescu-farmhouse-yard.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3008158
+  sha256: 70be877784f717b7ba3bd75b8aecbfc17b97810f3829ef601d043f98943cebfe
+colors:
+  dominant:
+    - hex: '#634b36'
+      share: 0.419
+    - hex: '#7f6346'
+      share: 0.168
+    - hex: '#f6f8e5'
+      share: 0.164
+    - hex: '#4c392c'
+      share: 0.121
+    - hex: '#a88c6a'
+      share: 0.079
+  brightness: 0.492
+  warmth: 0.563
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

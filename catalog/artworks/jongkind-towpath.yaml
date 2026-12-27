@@ -1,0 +1,71 @@
+schema_version: 1
+id: jongkind-towpath
+title: The Towpath
+artist:
+  name: Johan Barthold Jongkind
+  born: 1819
+  died: 1891
+  nationality: Dutch
+date:
+  display: '1864'
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 34.3
+  width: 47.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2006.128.22
+  url: https://www.nga.gov/collection/art-object-page.136018.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.136018.html
+  file_url: >-
+    https://api.nga.gov/iiif/1b205f03-ef58-4ce4-9980-ed4a777ff30b/full/max/0/default.jpg
+  width: 17928
+  height: 12924
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1891; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: jongkind-towpath.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3055460
+  sha256: 6fc142bf386dc318c8732eace28cfc271dcd8a8fe831342187ffcd5f83048504
+colors:
+  dominant:
+    - hex: '#b2b8a3'
+      share: 0.296
+    - hex: '#d4ccad'
+      share: 0.249
+    - hex: '#a79b66'
+      share: 0.138
+    - hex: '#75795b'
+      share: 0.114
+    - hex: '#3a4533'
+      share: 0.106
+  brightness: 0.641
+  warmth: 0.582
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

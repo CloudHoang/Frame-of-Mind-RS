@@ -1,0 +1,59 @@
+schema_version: 1
+id: daubigny-river-landscape-at-dusk
+title: River Landscape at Dusk
+artist:
+  name: Charles-François Daubigny
+  born: 1817
+  died: 1878
+  nationality: French
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: daubigny-river-landscape-at-dusk.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2743120
+  sha256: d877ac8dca2083157ed39c374be5cd6806e4138e1f20a4bd04d05bc65ad03662
+colors:
+  dominant:
+    - hex: '#99a19c'
+      share: 0.269
+    - hex: '#a59d8c'
+      share: 0.239
+    - hex: '#3c3d24'
+      share: 0.193
+    - hex: '#292a1f'
+      share: 0.135
+    - hex: '#5a5838'
+      share: 0.102
+  brightness: 0.469
+  warmth: 0.342
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Attribution by style; not yet matched to a collection record. Source of this reproduction
+    not recorded.

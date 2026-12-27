@@ -1,0 +1,72 @@
+schema_version: 1
+id: monet-japanese-footbridge
+title: The Japanese Footbridge
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1899'
+  year: 1899
+medium: oil on canvas
+dimensions_cm:
+  height: 81.3
+  width: 101.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1992.9.1
+  url: https://www.nga.gov/collection/art-object-page.74796.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.74796.html
+  file_url: >-
+    https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/max/0/default.jpg
+  width: 29700
+  height: 23942
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Victoria Nebeker Coberly, in memory
+    of her son John W. Mudd, and Walter H. and Leonore Annenberg
+image:
+  file: monet-japanese-footbridge.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3874368
+  sha256: d5d895b207521e640208820a2df6a280cb8c185868eb7f2e1361aab3edda785e
+colors:
+  dominant:
+    - hex: '#5b7453'
+      share: 0.255
+    - hex: '#5f614f'
+      share: 0.202
+    - hex: '#74915c'
+      share: 0.183
+    - hex: '#648889'
+      share: 0.143
+    - hex: '#7f987b'
+      share: 0.121
+  brightness: 0.519
+  warmth: 0.433
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,61 @@
+schema_version: 1
+id: van-gogh-noon-rest-from-work
+title: 'Noon: Rest from Work (after Millet)'
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1890'
+  year: 1890
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-noon-rest-from-work.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2469016
+  sha256: 2b0c5a4c622c80cceb1a2f17de2e172326f07932fcb2e34dac282f52f6596238
+colors:
+  dominant:
+    - hex: '#87713d'
+      share: 0.258
+    - hex: '#ac9659'
+      share: 0.196
+    - hex: '#d8c987'
+      share: 0.173
+    - hex: '#aaada2'
+      share: 0.142
+    - hex: '#92a3bf'
+      share: 0.124
+  brightness: 0.626
+  warmth: 0.665
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

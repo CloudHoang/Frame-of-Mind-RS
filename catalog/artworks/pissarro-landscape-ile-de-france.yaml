@@ -1,0 +1,72 @@
+schema_version: 1
+id: pissarro-landscape-ile-de-france
+title: Landscape, Ile-de-France
+artist:
+  name: Camille Pissarro
+  born: 1830
+  died: 1903
+  nationality: French
+date:
+  display: '1873'
+  year: 1873
+medium: oil on canvas
+dimensions_cm:
+  height: 36.83
+  width: 53.34
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.18.40
+  url: https://www.nga.gov/collection/art-object-page.164950.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.164950.html
+  file_url: >-
+    https://api.nga.gov/iiif/30176908-83b2-4f53-9e84-1af98c8db759/full/max/0/default.jpg
+  width: 14204
+  height: 9580
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: pissarro-landscape-ile-de-france.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3063204
+  sha256: 23335b27eb6c860e42ddb772b3f4015f36d5cf13b16a069147f7e3ed021877d2
+colors:
+  dominant:
+    - hex: '#c4d2cb'
+      share: 0.314
+    - hex: '#d2be8c'
+      share: 0.291
+    - hex: '#d2d2c2'
+      share: 0.261
+    - hex: '#a1a36c'
+      share: 0.063
+    - hex: '#9da58d'
+      share: 0.039
+  brightness: 0.788
+  warmth: 0.49
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

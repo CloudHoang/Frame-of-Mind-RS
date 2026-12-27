@@ -1,0 +1,60 @@
+schema_version: 1
+id: van-gogh-irises
+title: Irises
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1889'
+  year: 1889
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: 90.PA.20
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-irises.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 13171129
+  sha256: ebd16a8800fd3217343d2b0009beeaebbb1b08e1478dd7a95db56a4eed66e2b4
+colors:
+  dominant:
+    - hex: '#759f8b'
+      share: 0.299
+    - hex: '#3c5689'
+      share: 0.205
+    - hex: '#4b656e'
+      share: 0.16
+    - hex: '#849b54'
+      share: 0.154
+    - hex: '#52724b'
+      share: 0.141
+  brightness: 0.507
+  warmth: 0.159
+tags:
+  seasons:
+    - spring
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Copied from an earlier collection; source of this reproduction not recorded.

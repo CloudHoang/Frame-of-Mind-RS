@@ -1,0 +1,59 @@
+schema_version: 1
+id: vernet-coastal-view-with-a-tower
+title: Coastal View with a Tower
+artist:
+  name: Claude-Joseph Vernet
+  born: 1714
+  died: 1789
+  nationality: French
+date:
+  display: 18th century
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1789; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: vernet-coastal-view-with-a-tower.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2876902
+  sha256: f863ffcb60bb7db6b5d09f5c6ee8df550f7ffa28cd0a6ffb67ddb957564aba0e
+colors:
+  dominant:
+    - hex: '#cecaa9'
+      share: 0.336
+    - hex: '#25291c'
+      share: 0.225
+    - hex: '#413a1d'
+      share: 0.177
+    - hex: '#6a5c25'
+      share: 0.112
+    - hex: '#728a57'
+      share: 0.084
+  brightness: 0.48
+  warmth: 0.649
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Attribution by style; not yet matched to a collection record. Source of this reproduction
+    not recorded.

@@ -1,0 +1,70 @@
+schema_version: 1
+id: rembrandt-mill
+title: The Mill
+artist:
+  name: Rembrandt van Rijn
+  born: 1606
+  died: 1669
+  nationality: Dutch
+date:
+  display: 1645/1648
+  year: 1645
+medium: oil on canvas
+dimensions_cm:
+  height: 87.6
+  width: 105.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.62
+  url: https://www.nga.gov/collection/art-object-page.1201.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1201.html
+  file_url: >-
+    https://api.nga.gov/iiif/b9d543b3-e55a-490c-b72e-5b038071bc9c/full/max/0/default.jpg
+  width: 22180
+  height: 18526
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1669; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: rembrandt-mill.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2133666
+  sha256: 77e662d1b12b0f5703b7b11385fa40fe4d290103951d6502d8fd97eace970342
+colors:
+  dominant:
+    - hex: '#292521'
+      share: 0.248
+    - hex: '#cacbb9'
+      share: 0.181
+    - hex: '#4a483d'
+      share: 0.175
+    - hex: '#3c2a1e'
+      share: 0.141
+    - hex: '#70766c'
+      share: 0.136
+  brightness: 0.408
+  warmth: 0.269
+tags:
+  seasons:
+    - autumn
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

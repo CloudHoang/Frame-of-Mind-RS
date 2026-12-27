@@ -1,0 +1,70 @@
+schema_version: 1
+id: bertin-shepherd-with-his-flock
+title: Shepherd with His Flock
+artist:
+  name: Jean-Victor Bertin
+  born: 1767
+  died: 1842
+  nationality: French
+date:
+  display: c. 1820
+  year: 1820
+medium: oil on canvas
+dimensions_cm:
+  height: 21.0
+  width: 30.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.166.3
+  url: https://www.nga.gov/collection/art-object-page.130865.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.130865.html
+  file_url: >-
+    https://api.nga.gov/iiif/e55d5a64-1d05-4b3c-ae70-152de986652d/full/max/0/default.jpg
+  width: 4332
+  height: 2908
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1842; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Frank Anderson Trapp
+image:
+  file: bertin-shepherd-with-his-flock.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2795763
+  sha256: 380df06e1fa20a1a7b2fc238a3c92053456cd2d059ce5d14b3a90c7f8d0a0939
+colors:
+  dominant:
+    - hex: '#52431d'
+      share: 0.294
+    - hex: '#362d14'
+      share: 0.215
+    - hex: '#6d5d24'
+      share: 0.179
+    - hex: '#a6c3bb'
+      share: 0.148
+    - hex: '#c3c6a2'
+      share: 0.112
+  brightness: 0.428
+  warmth: 0.699
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

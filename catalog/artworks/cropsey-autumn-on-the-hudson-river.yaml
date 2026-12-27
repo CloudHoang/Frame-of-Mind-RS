@@ -1,0 +1,73 @@
+schema_version: 1
+id: cropsey-autumn-on-the-hudson-river
+title: Autumn - On the Hudson River
+artist:
+  name: Jasper Francis Cropsey
+  born: 1823
+  died: 1900
+  nationality: American
+date:
+  display: '1860'
+  year: 1860
+medium: null
+dimensions_cm: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.9.1
+  url: https://www.nga.gov/collection/art-object-page.46474.html
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/d7/Autumn--On_the_Hudson_River-1860-Jasper_Francis_Cropsey.jpg
+  width: 4000
+  height: 2201
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Courtesy National Gallery of Art, Washington
+image:
+  file: cropsey-autumn-on-the-hudson-river.jpg
+  crop:
+    x: 102
+    y: 33
+    width: 3796
+    height: 2135
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 4040641
+  sha256: 4409777cb9ca1f9e22a710fee0220aa42415211a402ec20da5ea07ab1e4b1cd9
+colors:
+  dominant:
+    - hex: '#5c381d'
+      share: 0.218
+    - hex: '#35241d'
+      share: 0.192
+    - hex: '#7b5e25'
+      share: 0.181
+    - hex: '#9f9ca3'
+      share: 0.169
+    - hex: '#716865'
+      share: 0.152
+  brightness: 0.416
+  warmth: 0.494
+tags:
+  seasons:
+    - autumn
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

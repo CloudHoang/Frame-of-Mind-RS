@@ -1,0 +1,62 @@
+schema_version: 1
+id: monet-snow-effect-at-argenteuil
+title: Snow Effect at Argenteuil
+alternative_titles:
+  - Effet de neige, Argenteuil
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: c. 1874-1875
+  year: 1874
+medium: oil on canvas
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-snow-effect-at-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3530876
+  sha256: 496c7c020ffb769d135fb9f973f970668eb4525337112b11eb6543974b8b70f7
+colors:
+  dominant:
+    - hex: '#afbeb9'
+      share: 0.27
+    - hex: '#5e5144'
+      share: 0.224
+    - hex: '#7a6f5f'
+      share: 0.188
+    - hex: '#43362a'
+      share: 0.123
+    - hex: '#a0977e'
+      share: 0.111
+  brightness: 0.52
+  warmth: 0.268
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

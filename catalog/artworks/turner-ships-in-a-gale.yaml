@@ -1,0 +1,60 @@
+schema_version: 1
+id: turner-ships-in-a-gale
+title: Ships in a Gale
+artist:
+  name: J. M. W. Turner
+  born: 1775
+  died: 1851
+  nationality: British
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1851; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: turner-ships-in-a-gale.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2378463
+  sha256: 7ad886f0a07ad8a63e98529cfc433b88e2567dc7e0e1fa4b62bdd5c666016df3
+colors:
+  dominant:
+    - hex: '#c4b68c'
+      share: 0.456
+    - hex: '#a38b59'
+      share: 0.147
+    - hex: '#92947e'
+      share: 0.137
+    - hex: '#c2a468'
+      share: 0.122
+    - hex: '#856c41'
+      share: 0.078
+  brightness: 0.649
+  warmth: 0.748
+tags:
+  seasons:
+    - autumn
+  weather:
+    - storm
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Possibly 'Van Tromp, Going About to Please His Masters' (Getty). Source of this reproduction
+    not recorded.

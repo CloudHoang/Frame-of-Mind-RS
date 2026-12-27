@@ -1,0 +1,59 @@
+schema_version: 1
+id: cole-garden-of-eden
+title: The Garden of Eden
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1828'
+  year: 1828
+medium: null
+dimensions_cm: null
+collection:
+  institution: Amon Carter Museum of American Art, Fort Worth
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: cole-garden-of-eden.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2868640
+  sha256: 96f22fbc711471b66555fecf3a12aa35263701adc664808cd5521485a776c800
+colors:
+  dominant:
+    - hex: '#22211a'
+      share: 0.327
+    - hex: '#312c20'
+      share: 0.241
+    - hex: '#c5bbad'
+      share: 0.181
+    - hex: '#4a3d28'
+      share: 0.118
+    - hex: '#685836'
+      share: 0.088
+  brightness: 0.313
+  warmth: 0.384
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: Identified by composition. Source of this reproduction not recorded.

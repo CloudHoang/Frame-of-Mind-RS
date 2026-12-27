@@ -1,0 +1,70 @@
+schema_version: 1
+id: courbet-beach-in-normandy
+title: Beach in Normandy
+artist:
+  name: Gustave Courbet
+  born: 1819
+  died: 1877
+  nationality: French
+date:
+  display: c. 1872/1875
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 61.3
+  width: 90.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.10
+  url: https://www.nga.gov/collection/art-object-page.46485.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46485.html
+  file_url: >-
+    https://api.nga.gov/iiif/388d34c4-2515-480f-8184-424ed1a758a7/full/max/0/default.jpg
+  width: 5993
+  height: 4014
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1877; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: courbet-beach-in-normandy.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2615711
+  sha256: 3b9581a99b879ad731bc7d768a494b06a1ca2260e714e6e7a1c2753c7cedef18
+colors:
+  dominant:
+    - hex: '#b7bcb2'
+      share: 0.314
+    - hex: '#685536'
+      share: 0.174
+    - hex: '#3a3124'
+      share: 0.168
+    - hex: '#d4be94'
+      share: 0.167
+    - hex: '#a08961'
+      share: 0.162
+  brightness: 0.568
+  warmth: 0.527
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

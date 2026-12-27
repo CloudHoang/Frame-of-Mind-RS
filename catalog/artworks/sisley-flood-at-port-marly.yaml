@@ -1,0 +1,60 @@
+schema_version: 1
+id: sisley-flood-at-port-marly
+title: The Flood at Port-Marly
+artist:
+  name: Alfred Sisley
+  born: 1839
+  died: 1899
+  nationality: French
+date:
+  display: '1876'
+  year: 1876
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: sisley-flood-at-port-marly.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3249463
+  sha256: 4178d6db0dbdc4dc0a37907d2009e435b83afeccad57a08fcd81db8bba5d1721
+colors:
+  dominant:
+    - hex: '#998f71'
+      share: 0.204
+    - hex: '#c6c4b4'
+      share: 0.187
+    - hex: '#969da3'
+      share: 0.178
+    - hex: '#726c56'
+      share: 0.177
+    - hex: '#a4a291'
+      share: 0.165
+  brightness: 0.601
+  warmth: 0.34
+tags:
+  seasons:
+    - winter
+  weather:
+    - rain
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

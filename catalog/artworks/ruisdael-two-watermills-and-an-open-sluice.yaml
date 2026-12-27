@@ -1,0 +1,59 @@
+schema_version: 1
+id: ruisdael-two-watermills-and-an-open-sluice
+title: Two Watermills and an Open Sluice
+artist:
+  name: Jacob van Ruisdael
+  born: 1629
+  died: 1682
+  nationality: Dutch
+date:
+  display: '1653'
+  year: 1653
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1682; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: ruisdael-two-watermills-and-an-open-sluice.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3213691
+  sha256: a9196f2380410ad2c694887cc7242b98067c33b6c5a035dafb626ca98426d717
+colors:
+  dominant:
+    - hex: '#29271b'
+      share: 0.289
+    - hex: '#403a27'
+      share: 0.249
+    - hex: '#5b543d'
+      share: 0.153
+    - hex: '#7a7d71'
+      share: 0.13
+    - hex: '#aaa890'
+      share: 0.129
+  brightness: 0.341
+  warmth: 0.426
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

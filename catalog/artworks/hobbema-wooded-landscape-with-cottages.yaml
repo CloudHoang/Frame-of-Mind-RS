@@ -1,0 +1,58 @@
+schema_version: 1
+id: hobbema-wooded-landscape-with-cottages
+title: Wooded Landscape with Cottages
+artist:
+  name: Meindert Hobbema
+  born: 1638
+  died: 1709
+  nationality: Dutch
+date:
+  display: c. 1660s
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1709; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: hobbema-wooded-landscape-with-cottages.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2784987
+  sha256: 1da9c0ba3990a6288fd025b243525edbf523087bfe1486367df669cf4cf4a237
+colors:
+  dominant:
+    - hex: '#2b241c'
+      share: 0.249
+    - hex: '#423627'
+      share: 0.203
+    - hex: '#a4a899'
+      share: 0.189
+    - hex: '#bbb69c'
+      share: 0.173
+    - hex: '#5c523b'
+      share: 0.11
+  brightness: 0.419
+  warmth: 0.408
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Attribution by style; possibly one of the National Gallery of Art's Hobbemas. Source of
+    this reproduction not recorded.

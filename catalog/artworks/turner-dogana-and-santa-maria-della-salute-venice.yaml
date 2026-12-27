@@ -1,0 +1,73 @@
+schema_version: 1
+id: turner-dogana-and-santa-maria-della-salute-venice
+title: The Dogana and Santa Maria della Salute, Venice
+artist:
+  name: Joseph Mallord William Turner
+  born: 1775
+  died: 1851
+  nationality: British
+date:
+  display: '1843'
+  year: 1843
+medium: oil on canvas
+dimensions_cm:
+  height: 62.0
+  width: 93.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.2.3
+  url: https://www.nga.gov/collection/art-object-page.46089.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46089.html
+  file_url: >-
+    https://api.nga.gov/iiif/132e789c-27da-4f54-a68d-3e2b691a9448/full/max/0/default.jpg
+  width: 26080
+  height: 17278
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1851; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Given in memory of Governor Alvan T. Fuller
+    by The Fuller Foundation, Inc.
+image:
+  file: turner-dogana-and-santa-maria-della-salute-venice.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2222354
+  sha256: bdfe93fbf3ec1bde0bb3b15495417cf5ffea6431077da979652f5c791da22b23
+colors:
+  dominant:
+    - hex: '#e2dbb7'
+      share: 0.537
+    - hex: '#d4c293'
+      share: 0.202
+    - hex: '#c8a96b'
+      share: 0.092
+    - hex: '#b5a989'
+      share: 0.082
+    - hex: '#a47f49'
+      share: 0.065
+  brightness: 0.794
+  warmth: 0.722
+tags:
+  seasons:
+    - summer
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Matched to the NGA record by title; confirm the image. Image predates the catalogue; regenerate
+    it from the NGA scan to record the crop.

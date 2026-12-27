@@ -1,0 +1,72 @@
+schema_version: 1
+id: bricher-quiet-day-near-manchester
+title: A Quiet Day near Manchester
+artist:
+  name: Alfred Thompson Bricher
+  born: 1837
+  died: 1908
+  nationality: American
+date:
+  display: '1873'
+  year: 1873
+medium: oil on canvas
+dimensions_cm:
+  height: 50.8
+  width: 97.16
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2008.66.1
+  url: https://www.nga.gov/collection/art-object-page.140908.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.140908.html
+  file_url: >-
+    https://api.nga.gov/iiif/d8f03e63-5d23-4db8-931b-35d82e8233f4/full/max/0/default.jpg
+  width: 5148
+  height: 2676
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1908; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Paul Mellon Fund, Avalon Fund, and Gift
+    of Jo Ann and Julian Ganz, Jr.
+image:
+  file: bricher-quiet-day-near-manchester.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2317745
+  sha256: 24aa9b80a9c6f7ebcd0de58c44030705fae17b91ab42bfa0dc722eaddbe35cd2
+colors:
+  dominant:
+    - hex: '#dfddca'
+      share: 0.424
+    - hex: '#6b4e32'
+      share: 0.133
+    - hex: '#b0a37f'
+      share: 0.125
+    - hex: '#75755e'
+      share: 0.123
+    - hex: '#997f5e'
+      share: 0.112
+  brightness: 0.645
+  warmth: 0.532
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

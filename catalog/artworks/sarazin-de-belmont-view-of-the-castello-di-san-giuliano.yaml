@@ -1,0 +1,70 @@
+schema_version: 1
+id: sarazin-de-belmont-view-of-the-castello-di-san-giuliano
+title: View of the Castello di San Giuliano, near Trapani, Sicily
+artist:
+  name: Louise-Joséphine Sarazin de Belmont
+  born: 1790
+  died: 1870
+  nationality: French
+date:
+  display: c. 1824/1826
+  year: 1824
+medium: oil on canvas
+dimensions_cm:
+  height: 22.9
+  width: 29.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.166.34
+  url: https://www.nga.gov/collection/art-object-page.130897.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.130897.html
+  file_url: >-
+    https://api.nga.gov/iiif/793cce4a-0b9c-4c18-96e4-8327c6475eee/full/max/0/default.jpg
+  width: 8418
+  height: 6307
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1870; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Frank Anderson Trapp
+image:
+  file: sarazin-de-belmont-view-of-the-castello-di-san-giuliano.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2881000
+  sha256: 3744688b23e88e8eb91cc7a82bf7c49da82772ae19e0cf381162c4952f03f83c
+colors:
+  dominant:
+    - hex: '#aebdbd'
+      share: 0.327
+    - hex: '#4f4535'
+      share: 0.201
+    - hex: '#3a291d'
+      share: 0.181
+    - hex: '#664d2d'
+      share: 0.123
+    - hex: '#a38e70'
+      share: 0.115
+  brightness: 0.477
+  warmth: 0.404
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

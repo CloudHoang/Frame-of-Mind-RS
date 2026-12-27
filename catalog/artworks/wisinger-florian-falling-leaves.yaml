@@ -1,0 +1,59 @@
+schema_version: 1
+id: wisinger-florian-falling-leaves
+title: Falling Leaves
+artist:
+  name: Olga Wisinger-Florian
+  born: 1844
+  died: 1926
+  nationality: Austrian
+date:
+  display: '1899'
+  year: 1899
+medium: null
+dimensions_cm: null
+collection:
+  institution: Österreichische Galerie Belvedere, Vienna
+  accession_number: '355'
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: wisinger-florian-falling-leaves.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 4353088
+  sha256: 203345246b2d139696fe48b502fd5328c607cdc0deb1d42db47327995c700328
+colors:
+  dominant:
+    - hex: '#502c13'
+      share: 0.224
+    - hex: '#2d1c12'
+      share: 0.187
+    - hex: '#5b492a'
+      share: 0.183
+    - hex: '#36311e'
+      share: 0.162
+    - hex: '#6d4c1c'
+      share: 0.157
+  brightness: 0.264
+  warmth: 0.697
+tags:
+  seasons:
+    - autumn
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

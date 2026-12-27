@@ -1,0 +1,72 @@
+schema_version: 1
+id: haseltine-natural-arch-at-capri
+title: Natural Arch at Capri
+artist:
+  name: William Stanley Haseltine
+  born: 1835
+  died: 1900
+  nationality: American
+date:
+  display: '1871'
+  year: 1871
+medium: oil on canvas
+dimensions_cm:
+  height: 86.4
+  width: 139.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1989.13.1
+  url: https://www.nga.gov/collection/art-object-page.70987.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.70987.html
+  file_url: >-
+    https://api.nga.gov/iiif/87b960fb-4699-4e53-9964-f5ce5808f936/full/max/0/default.jpg
+  width: 5221
+  height: 3253
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Guest Services, Inc., in Honor of
+    the 50th Anniversary of the National Gallery of Art
+image:
+  file: haseltine-natural-arch-at-capri.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3066340
+  sha256: 0582cb6f2093e9c1468473675836a5bb42af10efeb2b7ce2f6d79197e72d19c2
+colors:
+  dominant:
+    - hex: '#7b9ea0'
+      share: 0.26
+    - hex: '#302017'
+      share: 0.192
+    - hex: '#4e3e36'
+      share: 0.169
+    - hex: '#88663f'
+      share: 0.159
+    - hex: '#a6a695'
+      share: 0.147
+  brightness: 0.442
+  warmth: 0.258
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,72 @@
+schema_version: 1
+id: pissarro-louvre-afternoon-rainy-weather
+title: The Louvre, Afternoon, Rainy Weather
+artist:
+  name: Camille Pissarro
+  born: 1830
+  died: 1903
+  nationality: French
+date:
+  display: '1900'
+  year: 1900
+medium: oil on canvas
+dimensions_cm:
+  height: 66.68
+  width: 81.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.59
+  url: https://www.nga.gov/collection/art-object-page.195850.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195850.html
+  file_url: >-
+    https://api.nga.gov/iiif/f7896300-10dd-4eec-ae25-bf689ce99015/full/max/0/default.jpg
+  width: 16127
+  height: 12953
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1903; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Edward C. and Mary
+    Walker Collection, 1937)
+image:
+  file: pissarro-louvre-afternoon-rainy-weather.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3198226
+  sha256: 65289b267bc71af1dc9e09b570e1cb8756697d25e09c708225f23777b6994fa4
+colors:
+  dominant:
+    - hex: '#a8ad9b'
+      share: 0.271
+    - hex: '#8b9283'
+      share: 0.196
+    - hex: '#918770'
+      share: 0.166
+    - hex: '#afa484'
+      share: 0.129
+    - hex: '#cbc8ba'
+      share: 0.128
+  brightness: 0.639
+  warmth: 0.386
+tags:
+  seasons:
+    - winter
+  weather:
+    - rain
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

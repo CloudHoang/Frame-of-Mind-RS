@@ -1,0 +1,70 @@
+schema_version: 1
+id: gerome-view-of-medinet-el-fayoum
+title: View of Medinet El-Fayoum
+artist:
+  name: Jean-Léon Gérôme
+  born: 1824
+  died: 1904
+  nationality: French
+date:
+  display: c. 1868/1870
+  year: 1868
+medium: oil on wood
+dimensions_cm:
+  height: 38.0
+  width: 56.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2013.62.1
+  url: https://www.nga.gov/collection/art-object-page.162261.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.162261.html
+  file_url: >-
+    https://api.nga.gov/iiif/45927cd3-b962-4cf4-b1ae-e85120baf240/full/max/0/default.jpg
+  width: 13240
+  height: 9050
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1904; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Fund
+image:
+  file: gerome-view-of-medinet-el-fayoum.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2429716
+  sha256: 7bcad215561cb1b8229eb60143f66b43a5c5ac16193c9c1b7dbdf26b6048db96
+colors:
+  dominant:
+    - hex: '#6d8795'
+      share: 0.365
+    - hex: '#967456'
+      share: 0.2
+    - hex: '#624b33'
+      share: 0.173
+    - hex: '#bca07d'
+      share: 0.094
+    - hex: '#766656'
+      share: 0.091
+  brightness: 0.482
+  warmth: 0.289
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

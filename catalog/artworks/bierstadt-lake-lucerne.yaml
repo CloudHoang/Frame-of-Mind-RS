@@ -1,0 +1,72 @@
+schema_version: 1
+id: bierstadt-lake-lucerne
+title: Lake Lucerne
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: '1858'
+  year: 1858
+medium: oil on canvas
+dimensions_cm:
+  height: 182.9
+  width: 304.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1990.50.1
+  url: https://www.nga.gov/collection/art-object-page.71503.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.71503.html
+  file_url: >-
+    https://api.nga.gov/iiif/5f1692b3-d8ed-4a65-a4f5-281387550c8d/full/max/0/default.jpg
+  width: 7153
+  height: 4272
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Richard M. Scaife and Margaret R.
+    Battle, in Honor of the 50th Anniversary of the National Gallery of Art
+image:
+  file: bierstadt-lake-lucerne.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 1976611
+  sha256: 40b95c4c1e91c2c5df0b2cf2e131072151474e3d47c51dc8ec027d9aee486ed3
+colors:
+  dominant:
+    - hex: '#342b25'
+      share: 0.271
+    - hex: '#9aaf9f'
+      share: 0.248
+    - hex: '#524933'
+      share: 0.172
+    - hex: '#bacab2'
+      share: 0.144
+    - hex: '#797e68'
+      share: 0.11
+  brightness: 0.475
+  warmth: 0.369
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

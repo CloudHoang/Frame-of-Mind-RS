@@ -1,0 +1,69 @@
+schema_version: 1
+id: inness-lackawanna-valley
+title: The Lackawanna Valley
+artist:
+  name: George Inness
+  born: 1825
+  died: 1894
+  nationality: American
+date:
+  display: c. 1856
+  year: 1856
+medium: oil on canvas
+dimensions_cm:
+  height: 86.0
+  width: 127.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1945.4.1
+  url: https://www.nga.gov/collection/art-object-page.30776.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.30776.html
+  file_url: >-
+    https://api.nga.gov/iiif/41934d82-bfb0-447b-b36e-d06dca991243/full/max/0/default.jpg
+  width: 5132
+  height: 3443
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1894; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Mrs. Huttleston Rogers
+image:
+  file: inness-lackawanna-valley.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2544454
+  sha256: 55eb659f837ea9e228033937a8100eff98b21dd26864a59d95181f4e758899a5
+colors:
+  dominant:
+    - hex: '#ddcaa1'
+      share: 0.305
+    - hex: '#3f3d26'
+      share: 0.17
+    - hex: '#62542f'
+      share: 0.154
+    - hex: '#8b8b72'
+      share: 0.146
+    - hex: '#67642a'
+      share: 0.127
+  brightness: 0.533
+  warmth: 0.728
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

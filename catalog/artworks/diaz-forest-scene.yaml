@@ -1,0 +1,67 @@
+schema_version: 1
+id: diaz-forest-scene
+title: Forest Scene
+artist:
+  name: Narcisse Diaz de la Peña
+  born: 1807
+  died: 1876
+  nationality: French
+date:
+  display: '1874'
+  year: 1874
+medium: oil on wood
+dimensions_cm: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1949.1.4
+  url: https://www.nga.gov/collection/art-object-page.35088.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.35088.html
+  file_url: >-
+    https://api.nga.gov/iiif/240e0ed1-e565-4ad9-b695-0376d5c8d95e/full/max/0/default.jpg
+  width: 5131
+  height: 3693
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1876; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of R. Horace Gallatin
+image:
+  file: diaz-forest-scene.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2520907
+  sha256: 43e50ce7fcc69f97d4f1420eb098d1dd51c467c75db7ba7803168b19ff65a0f2
+colors:
+  dominant:
+    - hex: '#2f2308'
+      share: 0.311
+    - hex: '#402e0b'
+      share: 0.253
+    - hex: '#211805'
+      share: 0.202
+    - hex: '#553e0e'
+      share: 0.151
+    - hex: '#715714'
+      share: 0.067
+  brightness: 0.191
+  warmth: 0.707
+tags:
+  seasons:
+    - summer
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

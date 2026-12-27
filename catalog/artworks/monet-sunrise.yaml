@@ -1,0 +1,60 @@
+schema_version: 1
+id: monet-sunrise
+title: Sunrise (Marine)
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1873'
+  year: 1873
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-sunrise.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2563473
+  sha256: f18649e221b3ddb950cafc7ddcdd56d47d312f5bdcb7aa5f0884f5180d6dfdc3
+colors:
+  dominant:
+    - hex: '#808b7f'
+      share: 0.27
+    - hex: '#5d7375'
+      share: 0.215
+    - hex: '#687e77'
+      share: 0.205
+    - hex: '#476865'
+      share: 0.204
+    - hex: '#9d9881'
+      share: 0.079
+  brightness: 0.51
+  warmth: 0.091
+tags:
+  seasons:
+    - autumn
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: Source of this reproduction not recorded.

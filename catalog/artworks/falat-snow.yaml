@@ -1,0 +1,74 @@
+schema_version: 1
+id: falat-snow
+title: Snow
+artist:
+  name: Julian Fałat
+  born: 1853
+  died: 1929
+  nationality: Polish
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection:
+  institution: National Museum in Kraków
+  accession_number: MNK II-b-160
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Julian_Fa%C5%82at_-_Snow_-_MNK_II-b-160_-_National_Museum_Krak%C3%B3w.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/9/99/Julian_Fa%C5%82at_-_Snow_-_MNK_II-b-160_-_National_Museum_Krak%C3%B3w.jpg
+  width: 4000
+  height: 3203
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1929; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: falat-snow.jpg
+  crop:
+    x: 60
+    y: 695
+    width: 3880
+    height: 2182
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 1568616
+  sha256: a73169d44cf4c7c99e53697670c7270709d361a29d53452c4767b7ff42876faa
+colors:
+  dominant:
+    - hex: '#b5ae9b'
+      share: 0.277
+    - hex: '#7a858f'
+      share: 0.273
+    - hex: '#232c33'
+      share: 0.224
+    - hex: '#3b4b5d'
+      share: 0.135
+    - hex: '#4b4f4c'
+      share: 0.059
+  brightness: 0.466
+  warmth: -0.055
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

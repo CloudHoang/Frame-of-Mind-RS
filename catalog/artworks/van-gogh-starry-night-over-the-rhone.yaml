@@ -1,0 +1,59 @@
+schema_version: 1
+id: van-gogh-starry-night-over-the-rhone
+title: Starry Night over the Rhône
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1888'
+  year: 1888
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: van-gogh-starry-night-over-the-rhone.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2826515
+  sha256: 09fcdb166392a010524fb3de33ecb45d5ec954d263f881656768b9dfe9060ca5
+colors:
+  dominant:
+    - hex: '#2a3436'
+      share: 0.297
+    - hex: '#202625'
+      share: 0.232
+    - hex: '#33424b'
+      share: 0.216
+    - hex: '#464e3c'
+      share: 0.105
+    - hex: '#485c67'
+      share: 0.098
+  brightness: 0.25
+  warmth: -0.047
+tags:
+  seasons: []
+  weather:
+    - clear_night
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

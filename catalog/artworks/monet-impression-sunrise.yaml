@@ -1,0 +1,59 @@
+schema_version: 1
+id: monet-impression-sunrise
+title: Impression, Sunrise
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1872'
+  year: 1872
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée Marmottan Monet, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-impression-sunrise.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2261688
+  sha256: 76fdaae0e9db3d72372bdf4e3204cc0ddaecdbbc71854ead38b046d6a1fd4fd7
+colors:
+  dominant:
+    - hex: '#878f7e'
+      share: 0.264
+    - hex: '#677d75'
+      share: 0.259
+    - hex: '#818681'
+      share: 0.224
+    - hex: '#7a7a6a'
+      share: 0.219
+    - hex: '#3c5346'
+      share: 0.021
+  brightness: 0.533
+  warmth: 0.21
+tags:
+  seasons: []
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

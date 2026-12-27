@@ -1,0 +1,72 @@
+schema_version: 1
+id: church-niagara
+title: Niagara
+artist:
+  name: Frederic Edwin Church
+  born: 1826
+  died: 1900
+  nationality: American
+date:
+  display: '1857'
+  year: 1857
+medium: oil on canvas
+dimensions_cm:
+  height: 101.6
+  width: 229.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.10
+  url: https://www.nga.gov/collection/art-object-page.166436.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166436.html
+  file_url: >-
+    https://api.nga.gov/iiif/4d6a4fa1-db74-4586-a753-9951bc5945a3/full/max/0/default.jpg
+  width: 27911
+  height: 12955
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1876)
+image:
+  file: church-niagara.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2040020
+  sha256: f90d9466370dee4e827bf93c64d7205c12f92651ecf0e0a53e6010244e06cb59
+colors:
+  dominant:
+    - hex: '#6e645f'
+      share: 0.311
+    - hex: '#bbaa83'
+      share: 0.195
+    - hex: '#8b846a'
+      share: 0.161
+    - hex: '#5a5f42'
+      share: 0.136
+    - hex: '#373a29'
+      share: 0.113
+  brightness: 0.473
+  warmth: 0.485
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

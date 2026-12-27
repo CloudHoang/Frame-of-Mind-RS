@@ -1,0 +1,71 @@
+schema_version: 1
+id: haseltine-narragansett-bay
+title: Narragansett Bay
+artist:
+  name: William Stanley Haseltine
+  born: 1835
+  died: 1900
+  nationality: American
+date:
+  display: '1864'
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 51.44
+  width: 81.76
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2010.10.1
+  url: https://www.nga.gov/collection/art-object-page.150384.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.150384.html
+  file_url: >-
+    https://api.nga.gov/iiif/a40be973-8479-4dd8-a4b8-f878924ebf78/full/max/0/default.jpg
+  width: 7908
+  height: 4888
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Alexander M. and Judith W. Laughlin
+image:
+  file: haseltine-narragansett-bay.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2839780
+  sha256: 227dc20cac135ab567594352adab8961284ca65ad6de7316bba4d3cf83b39cfc
+colors:
+  dominant:
+    - hex: '#c3ccbd'
+      share: 0.31
+    - hex: '#a4c5c5'
+      share: 0.297
+    - hex: '#4a3018'
+      share: 0.118
+    - hex: '#b88a56'
+      share: 0.098
+    - hex: '#7a8d70'
+      share: 0.096
+  brightness: 0.655
+  warmth: 0.376
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

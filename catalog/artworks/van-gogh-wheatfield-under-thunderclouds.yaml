@@ -1,0 +1,73 @@
+schema_version: 1
+id: van-gogh-wheatfield-under-thunderclouds
+title: Wheatfield under Thunderclouds
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1890'
+  year: 1890
+medium: null
+dimensions_cm: null
+collection:
+  institution: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
+  accession_number: s0106V1962
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Korenveld_onder_onweerslucht_-_s0106V1962_-_Van_Gogh_Museum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/5/5c/Korenveld_onder_onweerslucht_-_s0106V1962_-_Van_Gogh_Museum.jpg
+  width: 7770
+  height: 3815
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
+image:
+  file: van-gogh-wheatfield-under-thunderclouds.jpg
+  crop:
+    x: 595
+    y: 57
+    width: 6580
+    height: 3701
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3779330
+  sha256: b6b844e8da265e4e893748a2940899c6d9a5c33b9e5f97022eb3867c2fcf8e22
+colors:
+  dominant:
+    - hex: '#6680b3'
+      share: 0.313
+    - hex: '#475fa3'
+      share: 0.275
+    - hex: '#90a78a'
+      share: 0.208
+    - hex: '#a7b87e'
+      share: 0.081
+    - hex: '#63855b'
+      share: 0.068
+  brightness: 0.552
+  warmth: -0.535
+tags:
+  seasons:
+    - summer
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

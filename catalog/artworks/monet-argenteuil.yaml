@@ -1,0 +1,71 @@
+schema_version: 1
+id: monet-argenteuil
+title: Argenteuil
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: c. 1872
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 50.4
+  width: 65.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.42
+  url: https://www.nga.gov/collection/art-object-page.52186.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52186.html
+  file_url: >-
+    https://api.nga.gov/iiif/c6780a7f-2720-433c-9562-552c996c6d04/full/max/0/default.jpg
+  width: 16980
+  height: 12978
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: monet-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2728757
+  sha256: 63025bb1105b8f64dd8a1f6099bb75afc669c79fac3f89d9f188f6cff41209d3
+colors:
+  dominant:
+    - hex: '#bac1b5'
+      share: 0.312
+    - hex: '#cdcab3'
+      share: 0.216
+    - hex: '#66613c'
+      share: 0.139
+    - hex: '#877e69'
+      share: 0.129
+    - hex: '#3e3829'
+      share: 0.128
+  brightness: 0.618
+  warmth: 0.451
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Matched to the NGA record by title; confirm the image. Image predates the catalogue; regenerate
+    it from the NGA scan to record the crop.

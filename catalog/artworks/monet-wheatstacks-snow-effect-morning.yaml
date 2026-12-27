@@ -1,0 +1,61 @@
+schema_version: 1
+id: monet-wheatstacks-snow-effect-morning
+title: Wheatstacks, Snow Effect, Morning
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1891'
+  year: 1891
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-wheatstacks-snow-effect-morning.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3042204
+  sha256: 7504ee73eced62cc3a4c84ecaeaf69122d6b82538518cc95b833d97271aa6b65
+colors:
+  dominant:
+    - hex: '#d2bba7'
+      share: 0.434
+    - hex: '#b8a99e'
+      share: 0.15
+    - hex: '#cac2bc'
+      share: 0.143
+    - hex: '#949fad'
+      share: 0.102
+    - hex: '#886348'
+      share: 0.086
+  brightness: 0.699
+  warmth: 0.322
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: Source of this reproduction not recorded.

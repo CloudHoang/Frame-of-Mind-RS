@@ -1,0 +1,71 @@
+schema_version: 1
+id: seurat-figures-in-a-landscape
+title: Figures in a Landscape
+artist:
+  name: Georges Seurat
+  born: 1859
+  died: 1891
+  nationality: French
+date:
+  display: c. 1883
+  year: 1883
+medium: oil on wood
+dimensions_cm:
+  height: 15.24
+  width: 24.77
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.18.53
+  url: https://www.nga.gov/collection/art-object-page.164963.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.164963.html
+  file_url: >-
+    https://api.nga.gov/iiif/e5c816b9-34e7-440c-9f09-04d09b4c4a85/full/max/0/default.jpg
+  width: 6436
+  height: 3951
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1891; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: seurat-figures-in-a-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3334599
+  sha256: 689e867cfa1ccb538171e0dbd09b3888862e9659d238565c6ec0d96fc8d88d31
+colors:
+  dominant:
+    - hex: '#8e9650'
+      share: 0.222
+    - hex: '#af9b51'
+      share: 0.187
+    - hex: '#a3a078'
+      share: 0.178
+    - hex: '#ae8d71'
+      share: 0.169
+    - hex: '#5f585b'
+      share: 0.125
+  brightness: 0.602
+  warmth: 0.73
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,72 @@
+schema_version: 1
+id: church-heart-of-the-andes
+title: Heart of the Andes
+artist:
+  name: Frederic Edwin Church
+  born: 1826
+  died: 1900
+  nationality: American
+date:
+  display: '1859'
+  year: 1859
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: '09.95'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Church_Heart_of_the_Andes.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/7/78/Church_Heart_of_the_Andes.jpg
+  width: 6400
+  height: 3503
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: church-heart-of-the-andes.jpg
+  crop:
+    x: 178
+    y: 52
+    width: 6043
+    height: 3399
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2917957
+  sha256: 681abcbe8803e023e025dc903bfaafddc948e556c6bc0fe6ba98151ee64609c0
+colors:
+  dominant:
+    - hex: '#b5b7b9'
+      share: 0.256
+    - hex: '#4e421d'
+      share: 0.243
+    - hex: '#695720'
+      share: 0.17
+    - hex: '#32290d'
+      share: 0.138
+    - hex: '#776a58'
+      share: 0.115
+  brightness: 0.44
+  warmth: 0.627
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

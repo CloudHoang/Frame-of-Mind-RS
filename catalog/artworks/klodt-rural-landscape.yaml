@@ -1,0 +1,61 @@
+schema_version: 1
+id: klodt-rural-landscape
+title: Rural Landscape
+alternative_titles:
+  - Сельский пейзаж
+artist:
+  name: Nikolai Alexandrovich Klodt
+  born: 1865
+  died: 1918
+  nationality: Russian
+date:
+  display: c. 1890-1900
+  year: 1890
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1918; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: klodt-rural-landscape.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3231332
+  sha256: f0cfefc2e97b15e2adab55b5b27878fde6823d717d3b439a1114cc02eef2945c
+colors:
+  dominant:
+    - hex: '#777231'
+      share: 0.213
+    - hex: '#aab0a1'
+      share: 0.199
+    - hex: '#433d20'
+      share: 0.186
+    - hex: '#615b30'
+      share: 0.177
+    - hex: '#282416'
+      share: 0.127
+  brightness: 0.439
+  warmth: 0.686
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Identified by image search; collection not yet recorded. Source of this reproduction not
+    recorded.

@@ -1,0 +1,71 @@
+schema_version: 1
+id: kensett-beacon-rock-newport-harbor
+title: Beacon Rock, Newport Harbor
+artist:
+  name: John Frederick Kensett
+  born: 1816
+  died: 1872
+  nationality: American
+date:
+  display: '1857'
+  year: 1857
+medium: oil on canvas
+dimensions_cm:
+  height: 57.2
+  width: 91.4
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1953.1.1
+  url: https://www.nga.gov/collection/art-object-page.42389.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.42389.html
+  file_url: >-
+    https://api.nga.gov/iiif/c31769b8-f5f8-41bd-b204-1e838690c219/full/max/0/default.jpg
+  width: 34977
+  height: 21588
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1872; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Frederick Sturges, Jr.
+image:
+  file: kensett-beacon-rock-newport-harbor.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2068717
+  sha256: 136438fb54d45714f02adab3a101331323fc632adadff99d7ccd9b90b555abe5
+colors:
+  dominant:
+    - hex: '#759f9d'
+      share: 0.194
+    - hex: '#373531'
+      share: 0.189
+    - hex: '#92b1a7'
+      share: 0.173
+    - hex: '#395450'
+      share: 0.159
+    - hex: '#adbba3'
+      share: 0.154
+  brightness: 0.513
+  warmth: 0.182
+tags:
+  seasons:
+    - summer
+  weather:
+    - calm
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

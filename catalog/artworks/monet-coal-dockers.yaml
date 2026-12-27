@@ -1,0 +1,60 @@
+schema_version: 1
+id: monet-coal-dockers
+title: The Coal Dockers
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1875'
+  year: 1875
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-coal-dockers.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3474052
+  sha256: 18d624117ba1d65ffdd356ad30133c16d73f4e69dbf864df3b77e17335d2d869
+colors:
+  dominant:
+    - hex: '#b0ab94'
+      share: 0.207
+    - hex: '#615b4b'
+      share: 0.177
+    - hex: '#47423a'
+      share: 0.177
+    - hex: '#7c755f'
+      share: 0.173
+    - hex: '#958e75'
+      share: 0.151
+  brightness: 0.457
+  warmth: 0.383
+tags:
+  seasons:
+    - winter
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.

@@ -1,0 +1,70 @@
+schema_version: 1
+id: diaz-edge-of-the-forest-at-les-monts
+title: The Edge of the Forest at Les Monts-Girard, Fontainebleau
+artist:
+  name: Narcisse Diaz de la Peña
+  born: 1807
+  died: 1876
+  nationality: French
+date:
+  display: '1868'
+  year: 1868
+medium: oil on canvas
+dimensions_cm:
+  height: 97.8
+  width: 125.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2000.37.1
+  url: https://www.nga.gov/collection/art-object-page.111573.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.111573.html
+  file_url: >-
+    https://api.nga.gov/iiif/d5be76c8-e3f6-41a9-8977-888849e1b20f/full/max/0/default.jpg
+  width: 17959
+  height: 13354
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1876; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Fund
+image:
+  file: diaz-edge-of-the-forest-at-les-monts.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3191277
+  sha256: e1e547840a8c15a2121420015b5b396a9e6b33efb676913d87b0d812217256d7
+colors:
+  dominant:
+    - hex: '#332b1e'
+      share: 0.375
+    - hex: '#4a3420'
+      share: 0.19
+    - hex: '#594725'
+      share: 0.173
+    - hex: '#b7b79d'
+      share: 0.099
+    - hex: '#806530'
+      share: 0.095
+  brightness: 0.309
+  warmth: 0.558
+tags:
+  seasons:
+    - autumn
+  weather:
+    - storm
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

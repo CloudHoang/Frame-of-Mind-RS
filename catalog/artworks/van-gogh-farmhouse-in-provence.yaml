@@ -1,0 +1,71 @@
+schema_version: 1
+id: van-gogh-farmhouse-in-provence
+title: Farmhouse in Provence
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1888'
+  year: 1888
+medium: oil on canvas
+dimensions_cm:
+  height: 46.1
+  width: 60.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.34
+  url: https://www.nga.gov/collection/art-object-page.52178.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52178.html
+  file_url: >-
+    https://api.nga.gov/iiif/51c369a2-cc20-43f6-8262-25877c4377eb/full/max/0/default.jpg
+  width: 31183
+  height: 23388
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: van-gogh-farmhouse-in-provence.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3835516
+  sha256: 2e633b0159dde0f549db3d26fabf3ca13350aae85b6334e2f5e39b0f13ebe313
+colors:
+  dominant:
+    - hex: '#c69b2f'
+      share: 0.267
+    - hex: '#b0e1d4'
+      share: 0.23
+    - hex: '#a09b3f'
+      share: 0.203
+    - hex: '#8496a6'
+      share: 0.137
+    - hex: '#506e4d'
+      share: 0.089
+  brightness: 0.67
+  warmth: 0.799
+tags:
+  seasons:
+    - summer
+  weather:
+    - hot
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

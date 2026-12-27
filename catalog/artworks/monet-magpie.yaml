@@ -1,0 +1,74 @@
+schema_version: 1
+id: monet-magpie
+title: The Magpie
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: 1868-1869
+  year: 1868
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: RF 1984 164
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/7/78/Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg
+  width: 4289
+  height: 2909
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: monet-magpie.jpg
+  crop:
+    x: 0
+    y: 300
+    width: 4289
+    height: 2413
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 1910362
+  sha256: 1f0a2a90b548c65723fa5701e0cf999115af73bd914b3815a96b5c2d1ea28fdb
+colors:
+  dominant:
+    - hex: '#aeb5b1'
+      share: 0.234
+    - hex: '#c8ccc4'
+      share: 0.22
+    - hex: '#979ea1'
+      share: 0.206
+    - hex: '#818ea1'
+      share: 0.172
+    - hex: '#74766e'
+      share: 0.092
+  brightness: 0.65
+  warmth: -0.042
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

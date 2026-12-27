@@ -1,0 +1,58 @@
+schema_version: 1
+id: bierstadt-mont-blanc
+title: Mont Blanc
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: bierstadt-mont-blanc.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 1709288
+  sha256: ff6ae8211684c4d6d3b6acf276bfca0300a8190533ad51f13d91b3e55a6faee3
+colors:
+  dominant:
+    - hex: '#c5c6b7'
+      share: 0.253
+    - hex: '#87837c'
+      share: 0.197
+    - hex: '#b1b1a3'
+      share: 0.193
+    - hex: '#9a968b'
+      share: 0.136
+    - hex: '#d2d0b1'
+      share: 0.13
+  brightness: 0.721
+  warmth: 0.356
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

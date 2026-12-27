@@ -1,0 +1,70 @@
+schema_version: 1
+id: sisley-meadow
+title: Meadow
+artist:
+  name: Alfred Sisley
+  born: 1839
+  died: 1899
+  nationality: French
+date:
+  display: '1875'
+  year: 1875
+medium: oil on canvas
+dimensions_cm:
+  height: 54.9
+  width: 73.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.83
+  url: https://www.nga.gov/collection/art-object-page.52227.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52227.html
+  file_url: >-
+    https://api.nga.gov/iiif/1c2440bb-63a8-434b-8cd9-8307226aa917/full/max/0/default.jpg
+  width: 14045
+  height: 10447
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: sisley-meadow.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2837167
+  sha256: cc1ea1fbe85a6500d0dd707a840b49c7d2a0552f58ed5d4bacb50f7d751c2688
+colors:
+  dominant:
+    - hex: '#98b59e'
+      share: 0.285
+    - hex: '#909468'
+      share: 0.187
+    - hex: '#647249'
+      share: 0.17
+    - hex: '#7eb0a1'
+      share: 0.151
+    - hex: '#b2bca1'
+      share: 0.122
+  brightness: 0.615
+  warmth: 0.476
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

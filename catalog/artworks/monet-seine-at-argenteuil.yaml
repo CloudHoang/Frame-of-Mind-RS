@@ -1,0 +1,58 @@
+schema_version: 1
+id: monet-seine-at-argenteuil
+title: The Seine at Argenteuil
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-seine-at-argenteuil.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3334613
+  sha256: cb684de6dffa8510939bd25570977d3f84d084d2f917a1ac55f578046ad8050c
+colors:
+  dominant:
+    - hex: '#a3a5a2'
+      share: 0.352
+    - hex: '#888b8c'
+      share: 0.142
+    - hex: '#8c855d'
+      share: 0.139
+    - hex: '#696b67'
+      share: 0.13
+    - hex: '#837f6c'
+      share: 0.121
+  brightness: 0.586
+  warmth: 0.337
+tags:
+  seasons:
+    - spring
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: unverified
+  source: unverified
+  notes: >-
+    Signed by Monet; exact title not yet confirmed. Source of this reproduction not recorded.

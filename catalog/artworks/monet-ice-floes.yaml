@@ -1,0 +1,71 @@
+schema_version: 1
+id: monet-ice-floes
+title: Ice Floes
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1893'
+  year: 1893
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: 29.100.108
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Ice_Floes_MET_DT2158.jpg
+  file_url: https://upload.wikimedia.org/wikipedia/commons/5/51/Ice_Floes_MET_DT2158.jpg
+  width: 3811
+  height: 2522
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: null
+image:
+  file: monet-ice-floes.jpg
+  crop:
+    x: 76
+    y: 232
+    width: 3659
+    height: 2058
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 3201389
+  sha256: 771bf557fd750336b1623bd53744a4e94b66a1d883b81ffe35fb165080d464d3
+colors:
+  dominant:
+    - hex: '#c9c5c2'
+      share: 0.208
+    - hex: '#d2cbc4'
+      share: 0.191
+    - hex: '#c5beb8'
+      share: 0.188
+    - hex: '#bebcbe'
+      share: 0.177
+    - hex: '#b9b5b2'
+      share: 0.132
+  brightness: 0.776
+  warmth: 0.071
+tags:
+  seasons:
+    - winter
+  weather:
+    - freezing
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: null

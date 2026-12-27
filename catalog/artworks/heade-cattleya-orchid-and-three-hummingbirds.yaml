@@ -1,0 +1,71 @@
+schema_version: 1
+id: heade-cattleya-orchid-and-three-hummingbirds
+title: Cattleya Orchid and Three Hummingbirds
+artist:
+  name: Martin Johnson Heade
+  born: 1819
+  died: 1904
+  nationality: American
+date:
+  display: '1871'
+  year: 1871
+medium: oil on wood
+dimensions_cm:
+  height: 34.8
+  width: 45.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1982.73.1
+  url: https://www.nga.gov/collection/art-object-page.61244.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61244.html
+  file_url: >-
+    https://api.nga.gov/iiif/0dde1c3c-6c08-431d-85e2-7288c2c93f26/full/max/0/default.jpg
+  width: 21932
+  height: 16651
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1904; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of The Morris and Gwendolyn Cafritz
+    Foundation
+image:
+  file: heade-cattleya-orchid-and-three-hummingbirds.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2470750
+  sha256: 6db8e5a7869ba17a0bd8f6e85c9f948038fdad048dcca4628aac1c0efe42a86d
+colors:
+  dominant:
+    - hex: '#5e5443'
+      share: 0.29
+    - hex: '#918d80'
+      share: 0.247
+    - hex: '#3b2c21'
+      share: 0.213
+    - hex: '#bc868c'
+      share: 0.096
+    - hex: '#694431'
+      share: 0.082
+  brightness: 0.414
+  warmth: 0.418
+tags:
+  seasons:
+    - spring
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

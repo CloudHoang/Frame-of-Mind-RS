@@ -1,0 +1,71 @@
+schema_version: 1
+id: redon-breton-village
+title: Breton Village
+artist:
+  name: Odilon Redon
+  born: 1840
+  died: 1916
+  nationality: French
+date:
+  display: c. 1890
+  year: 1890
+medium: oil on canvas
+dimensions_cm:
+  height: 22.5
+  width: 32.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1994.59.11
+  url: https://www.nga.gov/collection/art-object-page.89684.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.89684.html
+  file_url: >-
+    https://api.nga.gov/iiif/17707775-8562-416f-a470-3761a4ba0414/full/max/0/default.jpg
+  width: 10543
+  height: 7197
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1916; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: redon-breton-village.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 3415878
+  sha256: 6460bf08de82f1b07997f157f7c6101e2f2927f74c0077601fb5a6013bf0d2b5
+colors:
+  dominant:
+    - hex: '#4e99af'
+      share: 0.25
+    - hex: '#aa9350'
+      share: 0.246
+    - hex: '#888858'
+      share: 0.186
+    - hex: '#6c5b43'
+      share: 0.131
+    - hex: '#d1bc9e'
+      share: 0.121
+  brightness: 0.587
+  warmth: 0.505
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

@@ -1,0 +1,71 @@
+schema_version: 1
+id: boudin-festival-in-the-harbor-of-honfleur
+title: Festival in the Harbor of Honfleur
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1858'
+  year: 1858
+medium: oil on wood
+dimensions_cm:
+  height: 41.0
+  width: 59.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.10
+  url: https://www.nga.gov/collection/art-object-page.61360.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61360.html
+  file_url: >-
+    https://api.nga.gov/iiif/d6f248cf-a24b-4053-9d2a-b22c2276836d/full/max/0/default.jpg
+  width: 28952
+  height: 19752
+  retrieved: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: boudin-festival-in-the-harbor-of-honfleur.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2470841
+  sha256: c37106fc6b0209c094c0df49289616efe787d8b08a1e785b1395d85c129206ed
+colors:
+  dominant:
+    - hex: '#aaa795'
+      share: 0.569
+    - hex: '#5e452c'
+      share: 0.117
+    - hex: '#80735f'
+      share: 0.107
+    - hex: '#946446'
+      share: 0.085
+    - hex: '#b89c74'
+      share: 0.074
+  brightness: 0.574
+  warmth: 0.496
+tags:
+  seasons:
+    - summer
+  weather:
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Image predates the catalogue; regenerate it from the NGA scan to record the crop.

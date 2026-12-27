@@ -1,0 +1,58 @@
+schema_version: 1
+id: brett-kynance
+title: Kynance
+artist:
+  name: John Brett
+  born: 1831
+  died: 1902
+  nationality: British
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: brett-kynance.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2231978
+  sha256: 86f4f525e6402ff14bc90bf98c27ccab62c22ff5cf8b4f24a2bc85d3bfac5457
+colors:
+  dominant:
+    - hex: '#dbccba'
+      share: 0.319
+    - hex: '#484240'
+      share: 0.203
+    - hex: '#6b5a52'
+      share: 0.154
+    - hex: '#d7bd92'
+      share: 0.124
+    - hex: '#a58e6f'
+      share: 0.123
+  brightness: 0.601
+  warmth: 0.407
+tags:
+  seasons:
+    - summer
+  weather:
+    - sunny
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: probable
+  source: unverified
+  notes: >-
+    Title and artist from the source file name. Source of this reproduction not recorded.

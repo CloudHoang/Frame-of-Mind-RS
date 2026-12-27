@@ -1,0 +1,58 @@
+schema_version: 1
+id: hokusai-fuji-from-gotenyama-at-shinagawa-on-the
+title: >-
+  Fuji from Gotenyama at Shinagawa on the Tōkaidō, from Thirty-six Views of Mount Fuji
+artist:
+  name: Katsushika Hokusai
+  born: 1760
+  died: 1849
+  nationality: Japanese
+date:
+  display: c. 1830-1832
+  year: 1831
+medium: null
+dimensions_cm: null
+collection: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1849; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: hokusai-fuji-from-gotenyama-at-shinagawa-on-the.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2484142
+  sha256: 812c528b7e783d7ab20de86ff753a41c33584d00628190188689d8b3901b376c
+colors:
+  dominant:
+    - hex: '#a7b09e'
+      share: 0.294
+    - hex: '#d9bd95'
+      share: 0.25
+    - hex: '#737d6e'
+      share: 0.207
+    - hex: '#aa987d'
+      share: 0.164
+    - hex: '#596166'
+      share: 0.067
+  brightness: 0.657
+  warmth: 0.455
+tags:
+  seasons:
+    - spring
+  weather: []
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: >-
+    Woodblock print; many impressions exist. Source of this reproduction not recorded.

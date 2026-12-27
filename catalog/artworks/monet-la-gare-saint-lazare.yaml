@@ -1,0 +1,60 @@
+schema_version: 1
+id: monet-la-gare-saint-lazare
+title: La Gare Saint-Lazare
+artist:
+  name: Claude Monet
+  born: 1840
+  died: 1926
+  nationality: French
+date:
+  display: '1877'
+  year: 1877
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée d'Orsay, Paris
+  accession_number: null
+  url: null
+source: null
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: unknown
+  license_url: null
+  credit: null
+image:
+  file: monet-la-gare-saint-lazare.jpg
+  crop: null
+  width: 3840
+  height: 2160
+  bytes: 2598230
+  sha256: 7f5defa18fe79363090a14c250f742f5600b596182c83742dcb9f66e785de290
+colors:
+  dominant:
+    - hex: '#aaa49e'
+      share: 0.251
+    - hex: '#89888f'
+      share: 0.185
+    - hex: '#6a6869'
+      share: 0.158
+    - hex: '#716759'
+      share: 0.157
+    - hex: '#52504e'
+      share: 0.13
+  brightness: 0.526
+  warmth: 0.124
+tags:
+  seasons:
+    - winter
+  weather:
+    - fog
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: unverified
+  notes: Source of this reproduction not recorded.
