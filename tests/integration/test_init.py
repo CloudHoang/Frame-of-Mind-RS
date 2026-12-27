@@ -189,3 +189,14 @@ async def test_failed_upload_is_retried(hass, catalog, tv, forecast):
     await entry.runtime_data._retry(dt_util.utcnow())
     assert not entry.runtime_data.state.pending
     assert sensor(hass, entry).attributes["error"] is None
+
+
+async def test_artist_and_description_sensors(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    await entry.runtime_data.async_show("monet-harbour")
+    registry = er.async_get(hass)
+    artist = hass.states.get(registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_artist"))
+    description = hass.states.get(registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_description"))
+    assert artist.state == "Monet"
+    assert artist.attributes["life"] == "1800–1880"
+    assert description.state == "About monet-harbour."

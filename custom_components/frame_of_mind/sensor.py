@@ -1,4 +1,4 @@
-"""The current-artwork sensor."""
+"""Sensors for the work on screen: title, artist and description."""
 
 from __future__ import annotations
 
@@ -12,11 +12,14 @@ from . import FrameOfMindConfigEntry
 from .const import DOMAIN
 from .entity import FrameOfMindEntity
 
+MAX_STATE = 255
+
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: FrameOfMindConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    async_add_entities([ArtworkSensor(entry.runtime_data)])
+    manager = entry.runtime_data
+    async_add_entities([ArtworkSensor(manager), ArtistSensor(manager), DescriptionSensor(manager)])
 
 
 class ArtworkSensor(FrameOfMindEntity, SensorEntity):
@@ -28,7 +31,7 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
     @property
     def native_value(self) -> str | None:
         artwork = self.manager.current
-        return artwork.title[:255] if artwork else None
+        return artwork.title[:MAX_STATE] if artwork else None
 
     @property
     def entity_picture(self) -> str | None:
@@ -70,6 +73,42 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
             }
         )
         return attrs
+
+
+class ArtistSensor(FrameOfMindEntity, SensorEntity):
+    """The artist of the work on screen."""
+
+    def __init__(self, manager) -> None:
+        super().__init__(manager, "artist")
+
+    @property
+    def native_value(self) -> str | None:
+        artwork = self.manager.current
+        return artwork.artist[:MAX_STATE] if artwork else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        artwork = self.manager.current
+        if artwork is None:
+            return {}
+        artist = artwork.data["artist"]
+        return {"life": _life(artist), "nationality": artist.get("nationality")}
+
+
+class DescriptionSensor(FrameOfMindEntity, SensorEntity):
+    """A short description of the work on screen."""
+
+    def __init__(self, manager) -> None:
+        super().__init__(manager, "description")
+
+    @property
+    def native_value(self) -> str | None:
+        artwork = self.manager.current
+        text = artwork.description(self.hass.config.language) if artwork else None
+        if not text:
+            return None
+        # A state holds at most 255 characters; the full text stays on the Artwork sensor.
+        return text if len(text) <= MAX_STATE else text[: MAX_STATE - 1].rstrip() + "…"
 
 
 def _life(artist: dict[str, Any]) -> str | None:

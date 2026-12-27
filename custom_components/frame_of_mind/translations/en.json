@@ -55,6 +55,12 @@
     "sensor": {
       "artwork": {
         "name": "Artwork"
+      },
+      "artist": {
+        "name": "Artist"
+      },
+      "description": {
+        "name": "Description"
       }
     },
     "button": {

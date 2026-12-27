@@ -3,6 +3,12 @@
     "sensor": {
       "artwork": {
         "default": "mdi:image-frame"
+      },
+      "artist": {
+        "default": "mdi:palette-outline"
+      },
+      "description": {
+        "default": "mdi:text-box-outline"
       }
     },
     "button": {

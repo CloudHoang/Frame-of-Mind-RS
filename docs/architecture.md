@@ -92,6 +92,7 @@ evening) is mapped as follows:
 | Entity | What it does |
 |---|---|
 | Sensor *Artwork* | The title of the work on screen. Attributes hold the artist, date, collection, credit, description, colours, tags, the forecast used and why the work was chosen. Its picture is the work itself. |
+| Sensors *Artist*, *Description* | The artist (with life dates as attributes) and a short description of the work on screen, for dashboards. |
 | Button *Next artwork* | Choose another work now, by the same rules. |
 | Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
 | Select *Artwork* | Show a work of your choice until the next daily change. |
