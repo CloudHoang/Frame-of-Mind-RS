@@ -40,11 +40,14 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
 
 ## Installation
 
-1. Go to **Settings → Marketplace**, choose **Add from link**, paste
-   `https://github.com/fjwillemsen/ha_frame_of_mind` and install
-   **Frame of Mind**. (Before Home Assistant 2026.11, the Marketplace was the
-   separate HACS add-on.)
-2. Set it up when asked, or go to
+[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=fjwillemsen&repository=ha_frame_of_mind&category=integration)
+[![Set up Frame of Mind](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=frame_of_mind)
+
+1. Click the first button to open Frame of Mind in your Home Assistant's
+   Marketplace, and install it. Or go to **Settings → Marketplace**, choose
+   **Add from link** and paste `https://github.com/fjwillemsen/ha_frame_of_mind`.
+   (Before Home Assistant 2026.11, the Marketplace was the separate HACS add-on.)
+2. Set it up when asked, or click the second button, or go to
    **Settings → Devices & services → Add integration → Frame of Mind**.
 3. Choose your Frame TV, a weather entity with a daily forecast and the time
    of the daily change. The catalogue address is filled in for you.
