@@ -1,0 +1,54 @@
+name: Suggest an art source
+description: Point to a museum collection, archive or other source of high-resolution public-domain art.
+title: "[Source] "
+labels: ["art source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sources of high-resolution, openly licensed art are very welcome. The best ones publish images at 4K or more, with a clear licence and good metadata, ideally through an API or a bulk download.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the source
+      placeholder: "Rijksmuseum open data"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence of the images
+      options:
+        - CC0 / public domain dedication
+        - Public domain mark
+        - CC BY (attribution required)
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: resolution
+    attributes:
+      label: Typical image size
+      options:
+        - 4000 pixels wide or more
+        - 2000–4000 pixels wide
+        - Smaller, or not sure
+  - type: checkboxes
+    id: access
+    attributes:
+      label: How can the images be reached?
+      options:
+        - label: An API
+        - label: A bulk download or open data dump (CSV, JSON, IIIF)
+        - label: Only through the website
+  - type: textarea
+    id: notes
+    attributes:
+      label: What makes it a good fit?
+      description: For example, a strong landscape collection, good metadata, or works not yet in the catalogue.

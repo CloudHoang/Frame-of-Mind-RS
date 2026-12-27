@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in Frame of Mind does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The more of the form you fill in, the faster it can be fixed.
+
+        **Art does not change on the TV?** Frame of Mind sends the artwork through the SamsungTV Smart integration. If that integration's log shows timeouts on the Art API, the TV's Art Mode app may have stopped answering. What fixed it before: disable the SamsungTV Smart integration, unplug the TV for a minute, and enable the integration again. If that helps, the problem was on the TV's side.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be reproduced?
+      placeholder: |
+        1. Press "Next artwork"
+        2. ...
+  - type: input
+    id: fom-version
+    attributes:
+      label: Frame of Mind version
+      description: Settings → Devices & services → Frame of Mind, or in HACS.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      description: Settings → About.
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+  - type: input
+    id: tv-model
+    attributes:
+      label: TV model and firmware
+      description: The model number (for example QE55LS03BGUXXN) and the software version under Settings → Support → Software Update.
+    validations:
+      required: true
+  - type: input
+    id: samsung-version
+    attributes:
+      label: SamsungTV Smart integration version
+      placeholder: "9.20.4"
+  - type: textarea
+    id: sensor
+    attributes:
+      label: Artwork sensor attributes
+      description: In Developer Tools → States, find `sensor.frame_of_mind_artwork` and copy its attributes, especially `error`, `waiting_for_tv` and `reason`.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from Settings → System → Logs for `frame_of_mind` and `samsungtv_smart`. Remove anything private.
+      render: text
