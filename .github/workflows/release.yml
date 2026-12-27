@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Tag, manifest and changelog agree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare versions
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          manifest=$(python3 -c "import json; print(json.load(open('custom_components/frame_of_mind/manifest.json'))['version'])")
+          echo "Tag: $TAG, manifest: $manifest"
+          if [ "$version" != "$manifest" ]; then
+            echo "::error::The tag $TAG does not match version $manifest in manifest.json"
+            exit 1
+          fi
+          if ! grep -q "^## \[$version\]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+
+  validate:
+    name: Validate
+    uses: ./.github/workflows/validate.yml
