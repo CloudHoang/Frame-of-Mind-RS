@@ -42,9 +42,7 @@ def rgb_to_lab(rgb: np.ndarray) -> np.ndarray:
     """Convert an (N, 3) array of sRGB values in 0..1 to CIELAB."""
     xyz = _srgb_to_linear(rgb) @ _RGB_TO_XYZ.T / _WHITE
     f = np.where(xyz > (6 / 29) ** 3, np.cbrt(xyz), xyz / (3 * (6 / 29) ** 2) + 4 / 29)
-    return np.stack(
-        [116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], axis=1
-    )
+    return np.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], axis=1)
 
 
 def lab_to_rgb(lab: np.ndarray) -> np.ndarray:
@@ -63,9 +61,7 @@ def _kmeans(points: np.ndarray, k: int, rng: np.random.Generator, rounds: int = 
     centers = np.array(centers)
     for _ in range(rounds):
         labels = np.argmin(((points[:, None, :] - centers[None]) ** 2).sum(-1), axis=1)
-        moved = np.array(
-            [points[labels == i].mean(0) if np.any(labels == i) else centers[i] for i in range(k)]
-        )
+        moved = np.array([points[labels == i].mean(0) if np.any(labels == i) else centers[i] for i in range(k)])
         if np.allclose(moved, centers, atol=0.05):
             break
         centers = moved
@@ -84,14 +80,9 @@ def analyze(path: Path) -> dict:
     centers, labels = _kmeans(lab, CLUSTERS, np.random.default_rng(SEED))
     shares = np.bincount(labels, minlength=CLUSTERS) / len(labels)
     order = np.argsort(-shares)[:KEEP]
-    hexes = [
-        "#" + "".join(f"{round(v * 255):02x}" for v in lab_to_rgb(centers[i : i + 1])[0])
-        for i in order
-    ]
+    hexes = ["#" + "".join(f"{round(v * 255):02x}" for v in lab_to_rgb(centers[i : i + 1])[0]) for i in order]
     return {
-        "dominant": [
-            {"hex": hexes[n], "share": round(float(shares[i]), 3)} for n, i in enumerate(order)
-        ],
+        "dominant": [{"hex": hexes[n], "share": round(float(shares[i]), 3)} for n, i in enumerate(order)],
         "brightness": round(float(lab[:, 0].mean() / 100), 3),
         # b* is the yellow-blue axis, the main signal for warm versus cool.
         "warmth": round(float(np.tanh(lab[:, 2].mean() / 25)), 3),

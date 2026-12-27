@@ -1,0 +1,13 @@
+{
+  "domain": "frame_of_mind",
+  "name": "Frame of Mind",
+  "after_dependencies": ["samsungtv_smart", "weather"],
+  "codeowners": ["@fjwillemsen"],
+  "config_flow": true,
+  "documentation": "https://github.com/fjwillemsen/ha_frame_of_mind",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/fjwillemsen/ha_frame_of_mind/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

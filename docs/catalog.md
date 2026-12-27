@@ -4,6 +4,10 @@ Each artwork is described by one YAML file, `catalog/artworks/<id>.yaml`, that
 must validate against [`catalog/schema/artwork.schema.json`](../catalog/schema/artwork.schema.json).
 Run `uv run --project tools fom validate` to check.
 
+Works whose image source or rights are not yet recorded live in
+`catalog/pending/` instead. They follow the same format but are never
+published; move a file to `catalog/artworks/` once its source is known.
+
 ## Ids
 
 The id is `<artist surname>-<title>` in lowercase ASCII with hyphens, at most

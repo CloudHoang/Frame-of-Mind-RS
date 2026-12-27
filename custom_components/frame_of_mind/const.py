@@ -1,0 +1,28 @@
+"""Constants for Frame of Mind."""
+
+from __future__ import annotations
+
+from typing import Final
+
+DOMAIN: Final = "frame_of_mind"
+
+CONF_TV: Final = "tv"
+CONF_WEATHER: Final = "weather"
+CONF_CATALOG_URL: Final = "catalog_url"
+CONF_CHANGE_TIME: Final = "change_time"
+CONF_FREEZING: Final = "freezing_threshold"
+CONF_HOT: Final = "hot_threshold"
+
+DEFAULT_CHANGE_TIME: Final = "07:00:00"
+DEFAULT_FREEZING: Final = 0.0
+DEFAULT_HOT: Final = 25.0
+DEFAULT_REPEAT_DAYS: Final = 60
+
+SAMSUNG_DOMAIN: Final = "samsungtv_smart"
+
+# How many of our own uploads to keep on the TV, and images to keep cached.
+TV_KEEP: Final = 8
+CACHE_KEEP: Final = 24
+
+CATALOG_REFRESH_HOURS: Final = 24
+STORAGE_VERSION: Final = 1

@@ -1,0 +1,169 @@
+"""Set up the integration against a fake TV, a fake forecast and a local catalogue."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.helpers import entity_registry as er
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.frame_of_mind.const import CONF_CATALOG_URL, CONF_CHANGE_TIME, CONF_TV, CONF_WEATHER, DOMAIN
+
+TV = "media_player.frame"
+WEATHER = "weather.home"
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations):
+    return
+
+
+@pytest.fixture
+def catalog(tmp_path: Path) -> Path:
+    (tmp_path / "images").mkdir()
+    works = []
+    for wid, seasons, weather in [
+        ("avercamp-skaters", ["winter"], ["freezing"]),
+        ("monet-harbour", [], []),
+        ("van-gogh-wheat", ["summer"], ["sunny", "hot"]),
+    ]:
+        body = wid.encode() * 100
+        (tmp_path / "images" / f"{wid}.jpg").write_bytes(body)
+        works.append(
+            {
+                "id": wid,
+                "title": wid.split("-", 1)[1].title(),
+                "artist": {"name": wid.split("-")[0].title(), "born": 1800, "died": 1880},
+                "date": {"display": "1870"},
+                "image": {"file": f"{wid}.jpg", "sha256": hashlib.sha256(body).hexdigest()},
+                "tags": {"seasons": seasons, "weather": weather},
+                "content": {"nudity": False, "violence": False},
+                "description": {"en": f"About {wid}."},
+            }
+        )
+    (tmp_path / "catalog.json").write_text(json.dumps({"schema_version": 1, "works": works}))
+    return tmp_path
+
+
+@pytest.fixture
+def tv(hass: HomeAssistant) -> list[ServiceCall]:
+    calls: list[ServiceCall] = []
+    counter = iter(range(1, 1000))
+
+    async def handle(call: ServiceCall):
+        calls.append(call)
+        if call.service == "art_upload":
+            return {TV: {"content_id": f"MY_F{next(counter):04d}"}}
+        return {TV: {}}
+
+    for service in ("art_upload", "art_select_image", "art_delete"):
+        hass.services.async_register("samsungtv_smart", service, handle, supports_response=SupportsResponse.OPTIONAL)
+    hass.states.async_set(TV, "on")
+    return calls
+
+
+@pytest.fixture
+def forecast(hass: HomeAssistant) -> dict:
+    today = {"condition": "sunny", "temperature": 30, "templow": 18, "wind_speed": 5}
+
+    async def handle(call: ServiceCall):
+        return {WEATHER: {"forecast": [today]}}
+
+    hass.services.async_register("weather", "get_forecasts", handle, supports_response=SupportsResponse.ONLY)
+    hass.states.async_set(WEATHER, "sunny", {"temperature_unit": "°C", "wind_speed_unit": "km/h"})
+    return today
+
+
+async def setup(hass: HomeAssistant, catalog: Path) -> MockConfigEntry:
+    hass.config.latitude = 52.0
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Frame of Mind",
+        data={CONF_TV: TV, CONF_WEATHER: WEATHER, CONF_CATALOG_URL: str(catalog), CONF_CHANGE_TIME: "07:00:00"},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    return entry
+
+
+def sensor(hass: HomeAssistant, entry: MockConfigEntry):
+    entity_id = er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_artwork")
+    return hass.states.get(entity_id)
+
+
+async def test_setup_shows_a_work(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    state = sensor(hass, entry)
+    assert state.attributes["artwork_id"] in {"avercamp-skaters", "monet-harbour", "van-gogh-wheat"}
+    assert state.attributes["description"].startswith("About")
+    assert "hot" in state.attributes["forecast"]
+    upload = next(c for c in tv if c.service == "art_upload")
+    assert upload.data["matte_id"] == "none"
+    assert Path(upload.data["file_path"]).exists()
+
+
+async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    await manager.async_update_settings(season_mode=False, repeat_days=0)
+    for _ in range(10):
+        await manager.async_next()
+        assert manager.state.current != "avercamp-skaters"
+
+
+async def test_manual_pick_and_reselect(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    await manager.async_show("monet-harbour")
+    await manager.async_show("van-gogh-wheat")
+    tv.clear()
+    await manager.async_show("monet-harbour")
+    assert [c.service for c in tv] == ["art_select_image"]
+    assert sensor(hass, entry).attributes["manual"] is True
+
+
+async def test_hide(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    await manager.async_show("monet-harbour")
+    await hass.services.async_call(DOMAIN, "hide", {"artwork_id": "monet-harbour"}, blocking=True)
+    assert manager.state.current != "monet-harbour"
+    assert "monet-harbour" in manager.state.hidden
+
+
+async def test_tv_off_waits_then_retries(hass, catalog, tv, forecast):
+    hass.states.async_set(TV, "unavailable")
+    entry = await setup(hass, catalog)
+    assert entry.runtime_data.state.pending
+    assert not tv
+    hass.states.async_set(TV, "on")
+    await hass.async_block_till_done()
+    assert not entry.runtime_data.state.pending
+    assert any(c.service == "art_upload" for c in tv)
+
+
+async def test_settings_entities(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    registry = er.async_get(hass)
+    select = registry.async_get_entity_id("select", DOMAIN, f"{entry.entry_id}_season_winter")
+    await hass.services.async_call("select", "select_option", {"entity_id": select, "option": "never"}, blocking=True)
+    assert entry.runtime_data.settings.seasons["winter"].value == "never"
+    switch = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_weather_mode")
+    await hass.services.async_call("switch", "turn_off", {"entity_id": switch}, blocking=True)
+    assert entry.runtime_data.settings.weather_mode is False
+    button = registry.async_get_entity_id("button", DOMAIN, f"{entry.entry_id}_next")
+    before = entry.runtime_data.state.current
+    await hass.services.async_call("button", "press", {"entity_id": button}, blocking=True)
+    assert entry.runtime_data.state.current != before
+
+
+async def test_bad_catalog_retries(hass, tmp_path, tv, forecast):
+    entry = MockConfigEntry(domain=DOMAIN, data={CONF_TV: TV, CONF_CATALOG_URL: str(tmp_path / "missing")})
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.state.name == "SETUP_RETRY"

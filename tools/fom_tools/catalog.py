@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import datetime
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 ARTWORKS_DIR = Path("catalog/artworks")
+# Works kept for private use while their source or rights are being checked;
+# they are validated and analyzed but never published.
+PENDING_DIR = Path("catalog/pending")
 SCHEMA_PATH = Path("catalog/schema/artwork.schema.json")
 IMAGES_DIR = Path("library/images")
 
@@ -91,9 +95,12 @@ def save(artwork: Artwork) -> None:
     artwork.path.write_text(text, encoding="utf-8")
 
 
-def iter_artworks(root: Path = ARTWORKS_DIR) -> Iterator[Artwork]:
-    for path in sorted(root.glob("*.yaml")):
-        yield load(path)
+def iter_artworks(pending: bool = True) -> Iterator[Artwork]:
+    """Yield every catalogue work, including pending ones unless ``pending`` is false."""
+    roots = [ARTWORKS_DIR, PENDING_DIR] if pending else [ARTWORKS_DIR]
+    for root in roots:
+        for path in sorted(root.glob("*.yaml")):
+            yield load(path)
 
 
 def validator() -> Draft202012Validator:

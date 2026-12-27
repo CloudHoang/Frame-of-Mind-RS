@@ -3,8 +3,7 @@
 A Home Assistant integration that puts a new public-domain painting on a
 Samsung The Frame TV every day, chosen to suit the season and the weather.
 
-> **Status:** early development. The catalogue and its tools are in place; the
-> Home Assistant integration itself is being built. Not ready for general use yet.
+> **Status:** early development. Not ready for general use yet.
 
 ## What it does
 
@@ -29,6 +28,21 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
   integration (`samsungtv_smart`) that provides the Art Mode services
 - A weather entity with a daily forecast, for weather mode
 
+## Installation
+
+1. In HACS, add this repository as a custom repository (type *Integration*)
+   and install **Frame of Mind**. Restart Home Assistant.
+2. Go to **Settings → Devices & services → Add integration → Frame of Mind**.
+3. Choose your Frame TV, a weather entity with a daily forecast, the
+   catalogue address and the time of the daily change.
+
+To get a notification with each new work, import the blueprint:
+
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Ffjwillemsen%2Fha_frame_of_mind%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fframe_of_mind%2Fdaily_notification.yaml)
+
+See [docs/architecture.md](docs/architecture.md#controls-in-home-assistant)
+for the entities it creates.
+
 ## The catalogue
 
 The catalogue lives in [`catalog/artworks`](catalog/artworks): one YAML file per
@@ -42,6 +56,13 @@ public bucket and downloaded by the integration as needed.
 - [Catalogue format and tagging guide](docs/catalog.md)
 - [Licensing and sources](docs/licensing.md)
 - [Architecture and selection rules](docs/architecture.md)
+
+## Development
+
+```sh
+uv venv && uv pip install -r requirements_test.txt
+uv run pytest
+```
 
 ## Contributing a work
 

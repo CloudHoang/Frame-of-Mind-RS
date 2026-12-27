@@ -1,0 +1,386 @@
+"""The Frame of Mind manager: chooses, fetches and shows the day's work."""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import datetime as dt
+import logging
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import STATE_OFF, STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.event import (
+    async_track_state_change_event,
+    async_track_time_change,
+    async_track_time_interval,
+)
+from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
+
+from .catalog import Artwork, CatalogError, CatalogSource
+from .const import (
+    CACHE_KEEP,
+    CATALOG_REFRESH_HOURS,
+    CONF_CATALOG_URL,
+    CONF_CHANGE_TIME,
+    CONF_FREEZING,
+    CONF_HOT,
+    CONF_TV,
+    CONF_WEATHER,
+    DEFAULT_CHANGE_TIME,
+    DEFAULT_FREEZING,
+    DEFAULT_HOT,
+    DEFAULT_REPEAT_DAYS,
+    DOMAIN,
+    SAMSUNG_DOMAIN,
+    STORAGE_VERSION,
+    TV_KEEP,
+)
+from .forecast import weather_types
+from .selection import SEASONS, WEATHER_TYPES, Preference, Settings, Work, choose, season_for
+
+_LOGGER = logging.getLogger(__name__)
+
+
+@dataclass
+class State:
+    """What the manager remembers between restarts."""
+
+    current: str | None = None
+    shown_on: str | None = None  # ISO date of the last change
+    manual: bool = False
+    reason: str | None = None
+    forecast: list[str] = field(default_factory=list)
+    rotation: bool = True
+    pending: bool = False  # a change is waiting for the TV to come on
+    history: dict[str, str] = field(default_factory=dict)  # id -> ISO date last shown
+    uploads: dict[str, str] = field(default_factory=dict)  # id -> TV content id, oldest first
+    hidden: list[str] = field(default_factory=list)
+    settings: dict[str, Any] = field(default_factory=dict)
+
+
+class FrameManager:
+    """Owns the catalogue, the settings and the TV for one config entry."""
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
+        self.hass = hass
+        self.entry = entry
+        self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}")
+        self._source = CatalogSource(async_get_clientsession(hass), self._option(CONF_CATALOG_URL))
+        self._cache = Path(hass.config.path("www", DOMAIN))
+        self._lock = asyncio.Lock()
+        self._listeners: list[Callable[[], None]] = []
+        self._unsubscribe: list[CALLBACK_TYPE] = []
+        self.state = State()
+        self.settings = Settings()
+        self.works: dict[str, Artwork] = {}
+        self.last_error: str | None = None
+
+    # ----- set-up ---------------------------------------------------------
+
+    def _option(self, key: str, default: Any = None) -> Any:
+        return self.entry.options.get(key, self.entry.data.get(key, default))
+
+    async def async_setup(self) -> None:
+        stored = await self._store.async_load()
+        if stored:
+            self.state = State(**{k: v for k, v in stored.items() if k in State.__dataclass_fields__})
+        self._load_settings()
+        await self.async_refresh_catalog()
+
+        hour, minute, second = (int(part) for part in self._option(CONF_CHANGE_TIME, DEFAULT_CHANGE_TIME).split(":"))
+        self._unsubscribe += [
+            async_track_time_change(self.hass, self._scheduled_change, hour=hour, minute=minute, second=second),
+            async_track_time_interval(self.hass, self._scheduled_refresh, dt.timedelta(hours=CATALOG_REFRESH_HOURS)),
+            async_track_state_change_event(self.hass, [self._option(CONF_TV)], self._tv_changed),
+        ]
+        # Catch up on a change missed while Home Assistant was down.
+        if self.state.rotation and self._change_due():
+            self.entry.async_create_task(self.hass, self.async_next(), f"{DOMAIN} catch-up")
+
+    async def async_unload(self) -> None:
+        for unsubscribe in self._unsubscribe:
+            unsubscribe()
+        self._unsubscribe.clear()
+
+    def _change_due(self) -> bool:
+        now = dt_util.now()
+        hour, minute, second = (int(part) for part in self._option(CONF_CHANGE_TIME, DEFAULT_CHANGE_TIME).split(":"))
+        change_today = now.replace(hour=hour, minute=minute, second=second, microsecond=0)
+        last = dt.date.fromisoformat(self.state.shown_on) if self.state.shown_on else None
+        return self.state.current is None or (now >= change_today and last != now.date())
+
+    # ----- listeners --------------------------------------------------------
+
+    @callback
+    def add_listener(self, listener: Callable[[], None]) -> CALLBACK_TYPE:
+        self._listeners.append(listener)
+        return lambda: self._listeners.remove(listener)
+
+    @callback
+    def _notify(self) -> None:
+        for listener in list(self._listeners):
+            listener()
+
+    # ----- settings ---------------------------------------------------------
+
+    def _load_settings(self) -> None:
+        raw = self.state.settings
+        self.settings = Settings(
+            season_mode=raw.get("season_mode", True),
+            weather_mode=raw.get("weather_mode", True),
+            seasons={s: Preference(raw.get("seasons", {}).get(s, "auto")) for s in SEASONS},
+            weather={w: Preference(raw.get("weather", {}).get(w, "auto")) for w in WEATHER_TYPES},
+            repeat_days=raw.get("repeat_days", DEFAULT_REPEAT_DAYS),
+        )
+
+    async def async_update_settings(self, **changes: Any) -> None:
+        """Change settings: season_mode, weather_mode, repeat_days, season=(name, pref), weather=(name, pref)."""
+        if "season" in changes:
+            name, pref = changes.pop("season")
+            self.settings.seasons[name] = Preference(pref)
+        if "weather" in changes:
+            name, pref = changes.pop("weather")
+            self.settings.weather[name] = Preference(pref)
+        for key, value in changes.items():
+            setattr(self.settings, key, value)
+        self.state.settings = {
+            "season_mode": self.settings.season_mode,
+            "weather_mode": self.settings.weather_mode,
+            "repeat_days": self.settings.repeat_days,
+            "seasons": {k: v.value for k, v in self.settings.seasons.items()},
+            "weather": {k: v.value for k, v in self.settings.weather.items()},
+        }
+        await self._save()
+
+    async def async_set_rotation(self, on: bool) -> None:
+        self.state.rotation = on
+        await self._save()
+
+    async def _save(self) -> None:
+        await self._store.async_save(self.state.__dict__)
+        self._notify()
+
+    # ----- catalogue ----------------------------------------------------------
+
+    async def async_refresh_catalog(self) -> None:
+        try:
+            works = await self._source.load()
+        except CatalogError as err:
+            self.last_error = str(err)
+            _LOGGER.warning("Could not load the Frame of Mind catalogue: %s", err)
+            if not self.works:
+                raise
+            return
+        self.works = {w.id: w for w in works}
+        self.last_error = None
+        self._notify()
+
+    async def _scheduled_refresh(self, _now: dt.datetime) -> None:
+        with contextlib.suppress(CatalogError):
+            await self.async_refresh_catalog()
+
+    @property
+    def current(self) -> Artwork | None:
+        return self.works.get(self.state.current) if self.state.current else None
+
+    # ----- choosing -----------------------------------------------------------
+
+    async def _forecast(self) -> frozenset[str]:
+        entity_id = self._option(CONF_WEATHER)
+        if not entity_id or not self.settings.weather_mode:
+            return frozenset()
+        try:
+            response = await self.hass.services.async_call(
+                "weather",
+                "get_forecasts",
+                {"type": "daily"},
+                target={"entity_id": entity_id},
+                blocking=True,
+                return_response=True,
+            )
+        except HomeAssistantError as err:
+            _LOGGER.warning("Could not read the forecast from %s: %s", entity_id, err)
+            return frozenset()
+        days = (response or {}).get(entity_id, {}).get("forecast") or []
+        if not days:
+            return frozenset()
+        today = dt_util.now().date()
+        day = next(
+            (
+                d
+                for d in days
+                if dt_util.parse_datetime(d.get("datetime", ""))
+                and dt_util.as_local(dt_util.parse_datetime(d["datetime"])).date() == today
+            ),
+            days[0],
+        )
+        state = self.hass.states.get(entity_id)
+        attrs = state.attributes if state else {}
+        return weather_types(
+            day,
+            temperature_unit=attrs.get("temperature_unit"),
+            wind_speed_unit=attrs.get("wind_speed_unit"),
+            freezing_c=float(self._option(CONF_FREEZING, DEFAULT_FREEZING)),
+            hot_c=float(self._option(CONF_HOT, DEFAULT_HOT)),
+        )
+
+    async def async_next(self) -> None:
+        """Choose a new work by the rules and show it."""
+        if not self.works:
+            raise HomeAssistantError("The Frame of Mind catalogue is not loaded")
+        today = dt_util.now().date()
+        forecast = await self._forecast()
+        history = {k: dt.date.fromisoformat(v) for k, v in self.state.history.items()}
+        exclude = set(self.state.hidden)
+        if self.state.current:
+            exclude.add(self.state.current)
+        choice = choose(
+            [Work.from_catalog(w.data) for w in self.works.values()],
+            self.settings,
+            today=today,
+            season=season_for(today, southern=self.hass.config.latitude < 0),
+            forecast=forecast,
+            history=history,
+            exclude=exclude,
+        )
+        if choice is None:
+            raise HomeAssistantError("No artwork is allowed by the current settings")
+        self.state.forecast = sorted(forecast)
+        await self.async_show(choice.id, manual=False, reason=choice.reason)
+
+    async def async_hide(self, artwork_id: str) -> None:
+        """Never choose this work again, and move on if it is on screen."""
+        if artwork_id not in self.state.hidden:
+            self.state.hidden.append(artwork_id)
+        if self.state.current == artwork_id:
+            await self.async_next()
+        else:
+            await self._save()
+
+    # ----- showing --------------------------------------------------------------
+
+    async def async_show(self, artwork_id: str, *, manual: bool = True, reason: str | None = None) -> None:
+        artwork = self.works.get(artwork_id)
+        if artwork is None:
+            raise HomeAssistantError(f"Unknown artwork {artwork_id}")
+        today = dt_util.now().date().isoformat()
+        self.state.current = artwork_id
+        self.state.shown_on = today
+        self.state.manual = manual
+        self.state.reason = "chosen by hand" if manual else reason
+        self.state.history[artwork_id] = today
+        await self._save()
+        await self._push()
+
+    async def _push(self) -> None:
+        """Put the current work on the TV, or wait until the TV is on."""
+        artwork = self.current
+        if artwork is None:
+            return
+        tv = self.hass.states.get(self._option(CONF_TV))
+        if tv is None or tv.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+            self.state.pending = True
+            await self._save()
+            return
+        async with self._lock:
+            try:
+                await self._display(artwork)
+            except (HomeAssistantError, CatalogError) as err:
+                self.last_error = str(err)
+                self.state.pending = True
+                _LOGGER.warning("Could not show %s on the TV: %s", artwork.id, err)
+            else:
+                self.last_error = None
+                self.state.pending = False
+            await self._save()
+
+    async def _display(self, artwork: Artwork) -> None:
+        content_id = self.state.uploads.get(artwork.id)
+        if content_id:
+            try:
+                await self._tv("art_select_image", content_id=content_id, show=True, wake=False)
+                return
+            except HomeAssistantError:
+                self.state.uploads.pop(artwork.id, None)  # gone from the TV; upload again
+        path = await self._source.fetch_image(artwork, self._cache)
+        response = await self._tv("art_upload", file_path=str(path), matte_id="none", file_type="jpg", show=True)
+        content_id = _find(response, "content_id")
+        if not content_id:
+            raise HomeAssistantError(f"The TV did not return a content id for {artwork.id}")
+        self.state.uploads[artwork.id] = content_id
+        await self._tidy()
+
+    async def _tv(self, service: str, **data: Any) -> Any:
+        return await self.hass.services.async_call(
+            SAMSUNG_DOMAIN,
+            service,
+            data,
+            target={"entity_id": self._option(CONF_TV)},
+            blocking=True,
+            return_response=True,
+        )
+
+    async def _tidy(self) -> None:
+        """Remove our older uploads from the TV and older images from the cache."""
+        while len(self.state.uploads) > TV_KEEP:
+            old_id = next(iter(self.state.uploads))
+            if old_id == self.state.current:
+                break
+            content_id = self.state.uploads.pop(old_id)
+            try:
+                await self._tv("art_delete", content_id=content_id)
+            except HomeAssistantError as err:
+                _LOGGER.debug("Could not delete %s from the TV: %s", content_id, err)
+        await asyncio.to_thread(_prune_cache, self._cache, CACHE_KEEP, self.current.file if self.current else None)
+
+    # ----- events ---------------------------------------------------------------
+
+    async def _scheduled_change(self, _now: dt.datetime) -> None:
+        if not self.state.rotation:
+            return
+        try:
+            await self.async_next()
+        except HomeAssistantError as err:
+            self.last_error = str(err)
+            _LOGGER.warning("Daily change failed: %s", err)
+            self._notify()
+
+    @callback
+    def _tv_changed(self, event: Event[EventStateChangedData]) -> None:
+        new = event.data["new_state"]
+        if self.state.pending and new is not None and new.state not in (STATE_UNAVAILABLE, STATE_UNKNOWN, STATE_OFF):
+            self.entry.async_create_task(self.hass, self._push(), f"{DOMAIN} retry")
+
+
+def _find(data: Any, key: str) -> Any:
+    """Find a key anywhere in a nested service response."""
+    if isinstance(data, dict):
+        if key in data:
+            return data[key]
+        for value in data.values():
+            found = _find(value, key)
+            if found:
+                return found
+    elif isinstance(data, list):
+        for value in data:
+            found = _find(value, key)
+            if found:
+                return found
+    return None
+
+
+def _prune_cache(folder: Path, keep: int, current: str | None) -> None:
+    if not folder.exists():
+        return
+    files = sorted(folder.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for path in files[keep:]:
+        if path.name != current:
+            path.unlink(missing_ok=True)

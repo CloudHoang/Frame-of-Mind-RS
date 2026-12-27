@@ -1,0 +1,91 @@
+blueprint:
+  name: Frame of Mind – daily artwork notification
+  description: >-
+    Sends a notification with the title, artist and description of each new
+    artwork, with buttons to skip it or never show it again.
+  domain: automation
+  source_url: https://github.com/fjwillemsen/ha_frame_of_mind/blob/main/blueprints/automation/frame_of_mind/daily_notification.yaml
+  input:
+    artwork_sensor:
+      name: Artwork sensor
+      selector:
+        entity:
+          filter:
+            - integration: frame_of_mind
+              domain: sensor
+    next_button:
+      name: Next artwork button
+      selector:
+        entity:
+          filter:
+            - integration: frame_of_mind
+              domain: button
+    notify_device:
+      name: Phone
+      description: A device with the Home Assistant Companion app.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: queued
+
+variables:
+  artwork_sensor: !input artwork_sensor
+  notify_device: !input notify_device
+  tag: frame_of_mind
+
+triggers:
+  - trigger: state
+    entity_id: !input artwork_sensor
+    attribute: artwork_id
+    id: changed
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: FRAME_OF_MIND_SKIP
+    id: skip
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: FRAME_OF_MIND_HIDE
+    id: hide
+
+conditions:
+  - condition: template
+    value_template: "{{ trigger.id != 'changed' or trigger.to_state.attributes.artwork_id is not none }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: skip
+        sequence:
+          - action: button.press
+            target:
+              entity_id: !input next_button
+      - conditions:
+          - condition: trigger
+            id: hide
+        sequence:
+          - action: frame_of_mind.hide
+            data:
+              artwork_id: "{{ state_attr(artwork_sensor, 'artwork_id') }}"
+    default:
+      - action: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+        data:
+          title: >-
+            {{ state_attr(artwork_sensor, 'title') }}
+          message: >-
+            {%- set a = trigger.to_state.attributes -%}
+            {{ a.artist }}{% if a.artist_life %} ({{ a.artist_life }}){% endif %}, {{ a.date }}.
+            {%- if a.collection %} {{ a.collection }}.{% endif %}
+            {%- if a.description %} {{ a.description }}{% endif %}
+          data:
+            tag: "{{ tag }}"
+            image: "{{ trigger.to_state.attributes.entity_picture }}"
+            actions:
+              - action: FRAME_OF_MIND_SKIP
+                title: Skip
+              - action: FRAME_OF_MIND_HIDE
+                title: Never show again

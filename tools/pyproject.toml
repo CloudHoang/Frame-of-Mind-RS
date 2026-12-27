@@ -12,6 +12,9 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.optional-dependencies]
+publish = ["boto3>=1.34"]
+
 [project.scripts]
 fom = "fom_tools.cli:main"
 

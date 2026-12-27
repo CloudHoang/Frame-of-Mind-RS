@@ -69,6 +69,22 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     return 1 if missing else 0
 
 
+def cmd_publish(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from . import publish
+
+    if args.include_pending and not args.folder:
+        print("pending works can only be written to a local folder")
+        return 2
+    index = publish.build(include_pending=args.include_pending)
+    if args.folder:
+        publish.to_folder(index, Path(args.folder))
+    else:
+        publish.to_r2(index, dry_run=args.dry_run)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="fom", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -81,6 +97,12 @@ def main(argv: list[str] | None = None) -> int:
     analyze.add_argument("only", nargs="*", help="limit to these artwork ids")
     analyze.add_argument("--force", action="store_true", help="recompute even when unchanged")
     analyze.set_defaults(func=cmd_analyze)
+
+    publish = sub.add_parser("publish", help="upload the catalogue and images to R2, or write them to a folder")
+    publish.add_argument("--folder", help="write to this local folder instead of R2")
+    publish.add_argument("--include-pending", action="store_true", help="also include pending works (folder only)")
+    publish.add_argument("--dry-run", action="store_true", help="show what would be uploaded")
+    publish.set_defaults(func=cmd_publish)
 
     args = parser.parse_args(argv)
     return args.func(args)

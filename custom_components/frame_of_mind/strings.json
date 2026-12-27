@@ -1,0 +1,232 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Frame of Mind",
+        "description": "Show a new public-domain painting on your Frame every day.",
+        "data": {
+          "tv": "TV",
+          "weather": "Weather forecast",
+          "catalog_url": "Catalogue address",
+          "change_time": "Daily change at"
+        },
+        "data_description": {
+          "tv": "Your Samsung The Frame TV, from the SamsungTV Smart integration.",
+          "weather": "A weather entity with a daily forecast. Leave empty to ignore the weather.",
+          "catalog_url": "Web address (or local folder) holding catalog.json and the images folder.",
+          "change_time": "When the new artwork appears each day."
+        }
+      }
+    },
+    "error": {
+      "cannot_load": "The catalogue could not be loaded from this address.",
+      "empty": "The catalogue holds no artworks."
+    },
+    "abort": {
+      "already_configured": "This TV is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Frame of Mind options",
+        "data": {
+          "weather": "Weather forecast",
+          "catalog_url": "Catalogue address",
+          "change_time": "Daily change at",
+          "freezing_threshold": "Freezing at or below",
+          "hot_threshold": "Hot at or above"
+        },
+        "data_description": {
+          "weather": "A weather entity with a daily forecast. Leave empty to ignore the weather.",
+          "catalog_url": "Web address (or local folder) holding catalog.json and the images folder.",
+          "change_time": "When the new artwork appears each day.",
+          "freezing_threshold": "A day counts as freezing when the lowest temperature is at or below this.",
+          "hot_threshold": "A day counts as hot when the highest temperature is at or above this."
+        }
+      }
+    },
+    "error": {
+      "cannot_load": "The catalogue could not be loaded from this address.",
+      "empty": "The catalogue holds no artworks."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "artwork": {
+        "name": "Artwork"
+      }
+    },
+    "button": {
+      "next": {
+        "name": "Next artwork"
+      },
+      "hide": {
+        "name": "Never show this artwork"
+      }
+    },
+    "switch": {
+      "rotation": {
+        "name": "Daily change"
+      },
+      "season_mode": {
+        "name": "Season mode"
+      },
+      "weather_mode": {
+        "name": "Weather mode"
+      }
+    },
+    "number": {
+      "repeat_days": {
+        "name": "Do not repeat within"
+      }
+    },
+    "select": {
+      "artwork_select": {
+        "name": "Artwork"
+      },
+      "season_spring": {
+        "name": "Season: Spring",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "season_summer": {
+        "name": "Season: Summer",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "season_autumn": {
+        "name": "Season: Autumn",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "season_winter": {
+        "name": "Season: Winter",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_sunny": {
+        "name": "Weather: Sunny",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_calm": {
+        "name": "Weather: Calm",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_wind": {
+        "name": "Weather: Wind",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_storm": {
+        "name": "Weather: Storm",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_rain": {
+        "name": "Weather: Rain",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_fog": {
+        "name": "Weather: Fog",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_snow": {
+        "name": "Weather: Snow",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_freezing": {
+        "name": "Weather: Freezing",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_hot": {
+        "name": "Weather: Hot",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      },
+      "weather_clear_night": {
+        "name": "Weather: Clear night",
+        "state": {
+          "auto": "Auto",
+          "always": "Always",
+          "never": "Never"
+        }
+      }
+    }
+  },
+  "services": {
+    "show": {
+      "name": "Show artwork",
+      "description": "Show a work from the catalogue until the next daily change.",
+      "fields": {
+        "artwork_id": {
+          "name": "Artwork ID",
+          "description": "The id of the work, as in the Artwork sensor's artwork_id attribute."
+        },
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
+    },
+    "hide": {
+      "name": "Never show artwork",
+      "description": "Leave a work out of the rotation from now on.",
+      "fields": {
+        "artwork_id": {
+          "name": "Artwork ID",
+          "description": "The id of the work."
+        },
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
+    }
+  }
+}

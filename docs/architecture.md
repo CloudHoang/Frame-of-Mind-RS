@@ -7,7 +7,7 @@ Frame of Mind has three parts:
 2. **The image library**: 3840×2160 JPEGs named `<id>.jpg`, published on a
    public bucket together with a generated `catalog.json` index. They are not
    tracked in git.
-3. **The integration** (`custom_components/frame_of_mind/`, planned): a Home
+3. **The integration** (`custom_components/frame_of_mind/`): a Home
    Assistant integration installed through HACS that picks the day's work,
    uploads it to the TV and exposes controls.
 
@@ -87,19 +87,48 @@ evening) is mapped as follows:
 | minimum temperature ≤ freezing threshold | freezing |
 | maximum temperature ≥ hot threshold | hot |
 
-## Controls in Home Assistant (planned)
+## Controls in Home Assistant
 
-- **Sensor** *Current artwork*: the title, with artist, date, description,
-  collection, credit and colours as attributes.
-- **Button** *Next artwork*: skip to another work now.
-- **Select** *Artwork*: choose a work by hand.
-- **Switch** *Rotation*: pause and resume the daily change.
-- **Switch** and **select** entities for the settings above.
-- A **blueprint** that sends a morning notification with the description and a
-  *Skip* action.
+| Entity | What it does |
+|---|---|
+| Sensor *Artwork* | The title of the work on screen. Attributes hold the artist, date, collection, credit, description, colours, tags, the forecast used and why the work was chosen. Its picture is the work itself. |
+| Button *Next artwork* | Choose another work now, by the same rules. |
+| Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
+| Select *Artwork* | Show a work of your choice until the next daily change. |
+| Switch *Daily change* | Pause or resume the daily change. |
+| Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
+| Selects *Season: …*, *Weather: …* | Auto, Always or Never for each season and weather type. |
+| Number *Do not repeat within* | Days before a work may come back. |
 
-## Images
+Two actions do the same from scripts: `frame_of_mind.show` and
+`frame_of_mind.hide`, each taking an `artwork_id`.
 
-Images are fetched from the bucket on first use and kept in Home Assistant's
-storage, checked against the `sha256` in the catalogue. The catalogue index is
-refreshed once a day, so new works appear without updating the integration.
+The blueprint in `blueprints/automation/frame_of_mind/` sends a notification
+with the title and description of each new work, with *Skip* and *Never show
+again* buttons.
+
+The daily change time, weather entity, catalogue address and the freezing and
+hot thresholds are set in the integration's options.
+
+## Images and the TV
+
+Images are fetched from the catalogue when a work is first shown and kept in
+`/config/www/frame_of_mind/`, checked against the `sha256` in the catalogue;
+the most recent 24 are kept. Each is uploaded to the TV without a matte and
+shown. Frame of Mind remembers the TV's content id for its last 8 uploads, so
+a work shown again is selected rather than uploaded again, and deletes older
+uploads of its own. It never deletes anything it did not upload.
+
+If the TV is unreachable at the daily change, the work is chosen anyway and
+shown as soon as the TV comes back.
+
+The catalogue index is refreshed once a day, so new works appear without
+updating the integration.
+
+## Publishing
+
+`fom publish` builds `catalog.json` from `catalog/artworks` (never from
+`catalog/pending`) and uploads it with any new or changed images to a
+Cloudflare R2 bucket. `fom publish --folder <path>` writes the same to a
+local folder instead; with `--include-pending` that folder also holds the
+pending works, for private use.

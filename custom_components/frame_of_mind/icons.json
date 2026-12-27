@@ -1,0 +1,46 @@
+{
+  "entity": {
+    "sensor": {
+      "artwork": {
+        "default": "mdi:image-frame"
+      }
+    },
+    "button": {
+      "next": {
+        "default": "mdi:skip-next"
+      },
+      "hide": {
+        "default": "mdi:eye-off"
+      }
+    },
+    "switch": {
+      "rotation": {
+        "default": "mdi:calendar-sync"
+      },
+      "season_mode": {
+        "default": "mdi:leaf"
+      },
+      "weather_mode": {
+        "default": "mdi:weather-partly-snowy-rainy"
+      }
+    },
+    "number": {
+      "repeat_days": {
+        "default": "mdi:repeat-off"
+      }
+    },
+    "select": {
+      "artwork_select": {
+        "default": "mdi:palette"
+      }
+    }
+  },
+  "services": {
+    "show": {
+      "service": "mdi:image"
+    },
+    "hide": {
+      "service": "mdi:eye-off"
+    }
+  }
+}

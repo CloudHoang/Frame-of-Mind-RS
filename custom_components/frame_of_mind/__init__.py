@@ -1,0 +1,67 @@
+"""Frame of Mind: a daily public-domain painting for Samsung The Frame."""
+
+from __future__ import annotations
+
+import voluptuous as vol
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.exceptions import ConfigEntryNotReady, ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+
+from .catalog import CatalogError
+from .const import DOMAIN
+from .manager import FrameManager
+
+PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
+
+type FrameOfMindConfigEntry = ConfigEntry[FrameManager]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+SERVICE_SCHEMA = vol.Schema({vol.Optional("config_entry_id"): cv.string, vol.Required("artwork_id"): cv.string})
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    @callback
+    def manager_for(call: ServiceCall) -> FrameManager:
+        entries = [e for e in hass.config_entries.async_loaded_entries(DOMAIN)]
+        wanted = call.data.get("config_entry_id")
+        for entry in entries:
+            if wanted in (None, entry.entry_id):
+                return entry.runtime_data
+        raise ServiceValidationError("No Frame of Mind entry is loaded")
+
+    async def show(call: ServiceCall) -> None:
+        await manager_for(call).async_show(call.data["artwork_id"])
+
+    async def hide(call: ServiceCall) -> None:
+        await manager_for(call).async_hide(call.data["artwork_id"])
+
+    hass.services.async_register(DOMAIN, "show", show, schema=SERVICE_SCHEMA)
+    hass.services.async_register(DOMAIN, "hide", hide, schema=SERVICE_SCHEMA)
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> bool:
+    manager = FrameManager(hass, entry)
+    try:
+        await manager.async_setup()
+    except CatalogError as err:
+        await manager.async_unload()
+        raise ConfigEntryNotReady(str(err)) from err
+    entry.runtime_data = manager
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_reload))
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> bool:
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded:
+        await entry.runtime_data.async_unload()
+    return unloaded
+
+
+async def _reload(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
