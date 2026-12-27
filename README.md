@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/frame_of_mind/brand/dark_logo@2x.png">
+    <img alt="Frame of Mind" src="custom_components/frame_of_mind/brand/logo@2x.png" width="460">
+  </picture>
+</p>
+
 # Frame of Mind
 
 A Home Assistant integration that puts a new public-domain painting on a
