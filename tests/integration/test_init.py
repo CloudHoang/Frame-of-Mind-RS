@@ -167,3 +167,25 @@ async def test_bad_catalog_retries(hass, tmp_path, tv, forecast):
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state.name == "SETUP_RETRY"
+
+
+async def test_failed_upload_is_retried(hass, catalog, tv, forecast):
+    from homeassistant.util import dt as dt_util
+
+    async def no_answer(call: ServiceCall):
+        return {TV: {}}
+
+    hass.services.async_register(
+        "samsungtv_smart", "art_upload", no_answer, supports_response=SupportsResponse.OPTIONAL
+    )
+    entry = await setup(hass, catalog)
+    assert entry.runtime_data.state.pending
+    assert "may not be answering" in sensor(hass, entry).attributes["error"]
+
+    async def answer(call: ServiceCall):
+        return {TV: {"content_id": "MY_F0042"}}
+
+    hass.services.async_register("samsungtv_smart", "art_upload", answer, supports_response=SupportsResponse.OPTIONAL)
+    await entry.runtime_data._retry(dt_util.utcnow())
+    assert not entry.runtime_data.state.pending
+    assert sensor(hass, entry).attributes["error"] is None

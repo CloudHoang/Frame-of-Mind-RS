@@ -39,6 +39,7 @@ from .const import (
     DEFAULT_HOT,
     DEFAULT_REPEAT_DAYS,
     DOMAIN,
+    RETRY_INTERVAL,
     SAMSUNG_DOMAIN,
     STORAGE_VERSION,
     TV_KEEP,
@@ -100,6 +101,7 @@ class FrameManager:
             async_track_time_change(self.hass, self._scheduled_change, hour=hour, minute=minute, second=second),
             async_track_time_interval(self.hass, self._scheduled_refresh, dt.timedelta(hours=CATALOG_REFRESH_HOURS)),
             async_track_state_change_event(self.hass, [self._option(CONF_TV)], self._tv_changed),
+            async_track_time_interval(self.hass, self._retry, RETRY_INTERVAL),
         ]
         # Catch up on a change missed while Home Assistant was down.
         if self.state.rotation and self._change_due():
@@ -314,7 +316,10 @@ class FrameManager:
         response = await self._tv("art_upload", file_path=str(path), matte_id="none", file_type="jpg", show=True)
         content_id = _find(response, "content_id")
         if not content_id:
-            raise HomeAssistantError(f"The TV did not return a content id for {artwork.id}")
+            raise HomeAssistantError(
+                f"The TV did not accept {artwork.id}; its Art Mode may not be answering. "
+                "Frame of Mind will try again when the TV comes back, and every 15 minutes."
+            )
         self.state.uploads[artwork.id] = content_id
         await self._tidy()
 
@@ -352,6 +357,11 @@ class FrameManager:
             self.last_error = str(err)
             _LOGGER.warning("Daily change failed: %s", err)
             self._notify()
+
+    async def _retry(self, _now: dt.datetime) -> None:
+        """Try again to show a work that could not be shown earlier."""
+        if self.state.pending:
+            await self._push()
 
     @callback
     def _tv_changed(self, event: Event[EventStateChangedData]) -> None:

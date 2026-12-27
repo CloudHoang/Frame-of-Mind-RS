@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from typing import Final
 
 DOMAIN: Final = "frame_of_mind"
@@ -26,4 +27,5 @@ TV_KEEP: Final = 8
 CACHE_KEEP: Final = 24
 
 CATALOG_REFRESH_HOURS: Final = 24
+RETRY_INTERVAL: Final = dt.timedelta(minutes=15)
 STORAGE_VERSION: Final = 1
