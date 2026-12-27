@@ -15,22 +15,35 @@ collection:
   institution: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
   accession_number: s0176V1962
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/80/Amandelbloesem_-_s0176V1962_-_Van_Gogh_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 7149
+  height: 5649
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)
 image:
   file: van-gogh-almond-blossom.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 1626
+    width: 7149
+    height: 4023
   width: 3840
   height: 2160
   bytes: 8948413
   sha256: 8fd0abafabbe0a369b648ede19041a2e749785d64485e770fba56934f357b872
+  upscaled: false
 colors:
   dominant:
     - hex: '#79a6a8'
@@ -55,5 +68,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Copied from an earlier collection; source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q1432536; the original download may have
+    been another copy of the same scan.

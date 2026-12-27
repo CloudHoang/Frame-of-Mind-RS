@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 2324
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Poplars_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/4b/Paul_C%C3%A9zanne_-_Poplars_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3531
+  height: 2801
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1906; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: cezanne-poplars.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 286
+    width: 3531
+    height: 1987
   width: 3840
   height: 2160
   bytes: 2096188
   sha256: f8f7286a03a3f7dc9b541e9a747fdf670c155c3df3fce7d40f94f3ccd5a4c4df
+  upscaled: true
 colors:
   dominant:
     - hex: '#31352b'
@@ -54,6 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  identity: verified
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q3791135; the original download may have
+    been another copy of the same scan.

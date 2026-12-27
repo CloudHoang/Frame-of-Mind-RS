@@ -11,23 +11,39 @@ date:
   year: 1888
 medium: oil on canvas
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Statens Museum for Kunst, Copenhagen
+  accession_number: KMS3334
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Theodor_Philipsen,_Lange_skygger_Kv%C3%A6g_p%C3%A5_Saltholm,_,_KMS3334,_Statens_Museum_for_Kunst.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/a/ab/Theodor_Philipsen%2C_Lange_skygger_Kv%C3%A6g_p%C3%A5_Saltholm%2C_%2C_KMS3334%2C_Statens_Museum_for_Kunst.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4134
+  height: 3094
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1920; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Statens Museum for Kunst, Copenhagen
 image:
   file: philipsen-long-shadows-cattle-on-saltholm.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 499
+    width: 4134
+    height: 2324
   width: 3840
   height: 2160
   bytes: 2761697
   sha256: 1447d08413c56a1bb1bdf64d4af559af357c2f6c14b2b475b68c7e15bd806a72
+  upscaled: false
 colors:
   dominant:
     - hex: '#6d644c'
@@ -51,8 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Identified by image search; collection not yet recorded. Source of this reproduction not
-    recorded.
+    Source found by image matching against Wikidata Q20469601; the original download may have
+    been another copy of the same scan.

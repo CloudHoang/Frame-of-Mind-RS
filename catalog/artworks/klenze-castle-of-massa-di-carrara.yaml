@@ -11,23 +11,39 @@ date:
   year: 1827
 medium: oil on canvas
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: 86.PA.540
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Leo_von_Klenze_-_Landscape_with_the_Castle_of_Massa_di_Carrara_-_86.PA.540_-_J._Paul_Getty_Museum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/f/f6/Leo_von_Klenze_-_Landscape_with_the_Castle_of_Massa_di_Carrara_-_86.PA.540_-_J._Paul_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 11728
+  height: 8896
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1864; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: klenze-castle-of-massa-di-carrara.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 2032
+    width: 11728
+    height: 6596
   width: 3840
   height: 2160
   bytes: 2659988
   sha256: bcb59e329c25e566f40a3792188a6a2247ebbeadd67ac404b86c71bef5419e38
+  upscaled: false
 colors:
   dominant:
     - hex: '#331f0c'
@@ -52,8 +68,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Identified by image search; collection not yet recorded. Source of this reproduction not
-    recorded.
+    Source found by image matching against Wikidata Q20183676; the original download may have
+    been another copy of the same scan.

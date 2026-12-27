@@ -11,23 +11,39 @@ date:
   year: null
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Kunsthaus Zürich
+  accession_number: 1985/0028
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Giovanni_Segantini_-_Pascoli_alpini_-_1985-0028_-_Kunsthaus_Z%C3%BCrich.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/7/7f/Giovanni_Segantini_-_Pascoli_alpini_-_1985-0028_-_Kunsthaus_Z%C3%BCrich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 1200
+  height: 726
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Kunsthaus Zürich
 image:
   file: segantini-alpine-pasture-with-shepherd-and-sheep.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 20
+    width: 1200
+    height: 689
   width: 3840
   height: 2160
   bytes: 3774708
   sha256: 5e56b4f17bb66073dae19a0a27f3dde8d0ad0ff7be10ca9652a0522e3a7840b0
+  upscaled: true
 colors:
   dominant:
     - hex: '#9ebbd5'
@@ -52,7 +68,9 @@ content:
   violence: false
   notes: null
 review:
-  identity: unverified
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Attribution by style; title not yet confirmed. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q131584939; the original download may
+    have been another copy of the same scan. This scan is only 1200 px wide across the crop;
+    look for a sharper source.

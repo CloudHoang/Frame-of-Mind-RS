@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: J. Paul Getty Museum, Los Angeles
-  accession_number: null
+  accession_number: '2019.3'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Spring_in_the_Alps_by_Giovanni_Segantini.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/f/f2/Spring_in_the_Alps_by_Giovanni_Segantini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3000
+  height: 1565
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: segantini-spring-in-the-alps.jpg
-  crop: null
+  crop:
+    x: 109
+    y: 0
+    width: 2782
+    height: 1565
   width: 3840
   height: 2160
   bytes: 5546147
   sha256: 4e9a1cd61dc5618bed3c765906f1a23d3a40a2340843a3e76bd0e9460a256efe
+  upscaled: true
 colors:
   dominant:
     - hex: '#6e7e50'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q123761865; the original download may
+    have been another copy of the same scan.

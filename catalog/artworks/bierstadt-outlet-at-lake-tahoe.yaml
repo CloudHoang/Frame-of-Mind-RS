@@ -11,23 +11,39 @@ date:
   year: null
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Buffalo Bill Center of the West, Cody
+  accession_number: '18.80'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Outlet_at_Lake_Tahoe.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/0/05/Albert_Bierstadt_-_Outlet_at_Lake_Tahoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4664
+  height: 3200
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Buffalo Bill Center of the West, Cody
 image:
   file: bierstadt-outlet-at-lake-tahoe.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 0
+    width: 4664
+    height: 2600
   width: 3840
   height: 2160
   bytes: 2008804
   sha256: c1490a829e3dc671b67257fb0b6a11d3ac3223812cfb2343fb17401e2c0d9c73
+  upscaled: false
 colors:
   dominant:
     - hex: '#7a7a5e'
@@ -52,7 +68,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q20487930; the original download may have
+    been another copy of the same scan.

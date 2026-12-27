@@ -1,0 +1,77 @@
+schema_version: 1
+id: turner-van-tromp-going-about
+title: >-
+  Van Tromp, Going About to Please His Masters, Ships a Sea, Getting a Good Wetting
+artist:
+  name: J. M. W. Turner
+  born: 1775
+  died: 1851
+  nationality: British
+date:
+  display: unknown
+  year: null
+medium: null
+dimensions_cm: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: 93.PA.32
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_(British_-_Van_Tromp,_Going_About_to_Please_His_Masters_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/b/bd/Joseph_Mallord_William_Turner_%28British_-_Van_Tromp%2C_Going_About_to_Please_His_Masters_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4312
+  height: 3241
+  retrieved: '2026-12-27'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1851; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
+image:
+  file: turner-van-tromp-going-about.jpg
+  crop:
+    x: 16
+    y: 411
+    width: 4292
+    height: 2435
+  width: 3840
+  height: 2160
+  bytes: 2378463
+  sha256: 7ad886f0a07ad8a63e98529cfc433b88e2567dc7e0e1fa4b62bdd5c666016df3
+  upscaled: false
+colors:
+  dominant:
+    - hex: '#c4b68c'
+      share: 0.456
+    - hex: '#a38b59'
+      share: 0.147
+    - hex: '#92947e'
+      share: 0.137
+    - hex: '#c2a468'
+      share: 0.122
+    - hex: '#856c41'
+      share: 0.078
+  brightness: 0.649
+  warmth: 0.748
+tags:
+  seasons:
+    - autumn
+  weather:
+    - storm
+    - wind
+content:
+  nudity: false
+  violence: false
+  notes: null
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q20179743; the original download may have
+    been another copy of the same scan.

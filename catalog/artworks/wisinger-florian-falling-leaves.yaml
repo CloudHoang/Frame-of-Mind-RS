@@ -15,22 +15,35 @@ collection:
   institution: Österreichische Galerie Belvedere, Vienna
   accession_number: '355'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Olga_Wisinger-Florian_-_Fallendes_Laub_-_355_-_%C3%96sterreichische_Galerie_Belvedere.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/83/Olga_Wisinger-Florian_-_Fallendes_Laub_-_355_-_%C3%96sterreichische_Galerie_Belvedere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3508
+  height: 2617
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Österreichische Galerie Belvedere, Vienna
 image:
   file: wisinger-florian-falling-leaves.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 322
+    width: 3508
+    height: 1973
   width: 3840
   height: 2160
   bytes: 4353088
   sha256: 203345246b2d139696fe48b502fd5328c607cdc0deb1d42db47327995c700328
+  upscaled: true
 colors:
   dominant:
     - hex: '#502c13'
@@ -55,5 +68,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q28006326; the original download may have
+    been another copy of the same scan.

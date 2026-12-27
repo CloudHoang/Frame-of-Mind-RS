@@ -13,23 +13,39 @@ date:
   year: 1874
 medium: oil on canvas
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: The Nelson-Atkins Museum of Art, Kansas City
+  accession_number: 2015.13.14
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Neige_%C3%A0_Argenteuil_(1874-75).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/0/04/Claude_Monet_-_Neige_%C3%A0_Argenteuil_%281874-75%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 10742
+  height: 7931
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: The Nelson-Atkins Museum of Art, Kansas City
 image:
   file: monet-snow-effect-at-argenteuil.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 945
+    width: 10740
+    height: 6043
   width: 3840
   height: 2160
   bytes: 3530876
   sha256: 496c7c020ffb769d135fb9f973f970668eb4525337112b11eb6543974b8b70f7
+  upscaled: false
 colors:
   dominant:
     - hex: '#afbeb9'
@@ -55,8 +71,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Identified by image search; collection not yet recorded. Source of this reproduction not
-    recorded.
+    Source found by image matching against Wikidata Q64577786; the original download may have
+    been another copy of the same scan.

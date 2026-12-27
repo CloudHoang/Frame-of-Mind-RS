@@ -15,22 +15,34 @@ collection:
   institution: J. Paul Getty Museum, Los Angeles
   accession_number: 90.PA.20
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Irises-Vincent_van_Gogh.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/3/3e/Irises-Vincent_van_Gogh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 11516
+  height: 8801
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: van-gogh-irises.jpg
-  crop: null
+  crop:
+    x: 251
+    y: 255
+    width: 10935
+    height: 6152
   width: 3840
   height: 2160
   bytes: 13171129
   sha256: ebd16a8800fd3217343d2b0009beeaebbb1b08e1478dd7a95db56a4eed66e2b4
+  upscaled: false
 colors:
   dominant:
     - hex: '#759f8b'
@@ -56,5 +68,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Copied from an earlier collection; source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q2282256; the original download may have
+    been another copy of the same scan.

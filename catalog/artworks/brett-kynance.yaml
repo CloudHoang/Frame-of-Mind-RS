@@ -11,23 +11,38 @@ date:
   year: null
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: 1974.289.2
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Kynance_MET_DP169651.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/7/7d/Kynance_MET_DP169651.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3901
+  height: 1944
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: The Metropolitan Museum of Art, New York
 image:
   file: brett-kynance.jpg
-  crop: null
+  crop:
+    x: 453
+    y: 27
+    width: 3364
+    height: 1892
   width: 3840
   height: 2160
   bytes: 2231978
   sha256: 86f4f525e6402ff14bc90bf98c27ccab62c22ff5cf8b4f24a2bc85d3bfac5457
+  upscaled: true
 colors:
   dominant:
     - hex: '#dbccba'
@@ -52,7 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q19912466; the original download may have
+    been another copy of the same scan.

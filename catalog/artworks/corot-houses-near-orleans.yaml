@@ -13,23 +13,39 @@ date:
   year: 1830
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: J. Paul Getty Museum, Los Angeles
+  accession_number: '2002.35'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:%27Houses_near_Orleans%27,_oil_painting_by_Jean-Baptiste-Camille_Corot.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/9/98/%27Houses_near_Orleans%27%2C_oil_painting_by_Jean-Baptiste-Camille_Corot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 2221
+  height: 1600
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: corot-houses-near-orleans.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 119
+    width: 2221
+    height: 1343
   width: 3840
   height: 2160
   bytes: 2990462
   sha256: 49ebb6b8f47540d52fc443e2855c019fee6e12dbfea8a2d1e4a5aafabc340a3e
+  upscaled: true
 colors:
   dominant:
     - hex: '#b4b5c2'
@@ -54,8 +70,10 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Identified by image search; collection not yet recorded. Source of this reproduction not
-    recorded.
+    Source found by image matching against Wikidata Q18177373; the original download may have
+    been another copy of the same scan. Image extends about 5% beyond this scan; check the
+    edges for frame or invented content. This scan is only 2221 px wide across the crop; look
+    for a sharper source.

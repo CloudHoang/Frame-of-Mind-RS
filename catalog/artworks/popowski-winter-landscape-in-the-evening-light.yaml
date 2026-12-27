@@ -7,27 +7,40 @@ artist:
   died: 1937
   nationality: Polish
 date:
-  display: unknown
-  year: null
+  display: '1935'
+  year: 1935
 medium: null
 dimensions_cm: null
 collection: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Stefan_Popowski_-_Winter_Landscape_in_the_Evening_Light.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/9/91/Stefan_Popowski_-_Winter_Landscape_in_the_Evening_Light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4984
+  height: 3618
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1937; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: null
 image:
   file: popowski-winter-landscape-in-the-evening-light.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 20
+    width: 4984
+    height: 2805
   width: 3840
   height: 2160
   bytes: 2952701
   sha256: d1230ed49f26d3d115d64c419b2111d3cc96ad0daa4e2e8a6c688eb1e299f66a
+  upscaled: false
 colors:
   dominant:
     - hex: '#b7c4c9'
@@ -54,6 +67,7 @@ content:
   notes: null
 review:
   identity: probable
-  source: unverified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q123578686; the original download may
+    have been another copy of the same scan.

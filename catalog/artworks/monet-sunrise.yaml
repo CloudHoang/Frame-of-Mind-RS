@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: J. Paul Getty Museum, Los Angeles
-  accession_number: null
+  accession_number: 98.PA.164
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_(French_-_Sunrise_(Marine)_-_Google_Art_Project_(cropped).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/8d/Claude_Monet_%28French_-_Sunrise_%28Marine%29_-_Google_Art_Project_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 7746
+  height: 6329
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: monet-sunrise.jpg
-  crop: null
+  crop:
+    x: 17
+    y: 478
+    width: 7729
+    height: 4353
   width: 3840
   height: 2160
   bytes: 2563473
   sha256: f18649e221b3ddb950cafc7ddcdd56d47d312f5bdcb7aa5f0884f5180d6dfdc3
+  upscaled: false
 colors:
   dominant:
     - hex: '#808b7f'
@@ -55,6 +68,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  identity: verified
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q20184209; the original download may have
+    been another copy of the same scan.

@@ -15,22 +15,34 @@ collection:
   institution: The Metropolitan Museum of Art, New York
   accession_number: '07.123'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:1863_-_bierstadt_landers_peak.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/6/61/1863_-_bierstadt_landers_peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 5444
+  height: 3266
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: The Metropolitan Museum of Art, New York
 image:
   file: bierstadt-rocky-mountains-lander-s-peak.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 233
+    width: 5444
+    height: 3033
   width: 3840
   height: 2160
   bytes: 1930325
   sha256: 05dfb6e68697efcb52d57103760de9049a295b87cfb7c18154c6968e93b0b94e
+  upscaled: false
 colors:
   dominant:
     - hex: '#cdd7e2'
@@ -55,5 +67,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q7761325; the original download may have
+    been another copy of the same scan.

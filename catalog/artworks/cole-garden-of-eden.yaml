@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Amon Carter Museum of American Art, Fort Worth
-  accession_number: null
+  accession_number: '1990.10'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Thomas_Cole_The_Garden_of_Eden_Amon_Carter_Museum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/47/Thomas_Cole_The_Garden_of_Eden_Amon_Carter_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 1855
+  height: 1331
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Amon Carter Museum of American Art, Fort Worth
 image:
   file: cole-garden-of-eden.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 241
+    width: 1855
+    height: 1072
   width: 3840
   height: 2160
   bytes: 2868640
   sha256: 96f22fbc711471b66555fecf3a12aa35263701adc664808cd5521485a776c800
+  upscaled: true
 colors:
   dominant:
     - hex: '#22211a'
@@ -54,6 +67,9 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
-  notes: Identified by composition. Source of this reproduction not recorded.
+  identity: verified
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q19900690; the original download may have
+    been another copy of the same scan. This scan is only 1855 px wide across the crop; look
+    for a sharper source.

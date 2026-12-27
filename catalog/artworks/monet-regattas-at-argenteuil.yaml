@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 2778
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/6/61/Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 5978
+  height: 3852
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: monet-regattas-at-argenteuil.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 490
+    width: 5977
+    height: 3362
   width: 3840
   height: 2160
   bytes: 3249242
   sha256: fc297992140e04f524b586f617b3203daf0d199e5d8e2be073b98cf26d8a0352
+  upscaled: false
 colors:
   dominant:
     - hex: '#a1a6a1'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q3454959; the original download may have
+    been another copy of the same scan.

@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: J. Paul Getty Museum, Los Angeles
-  accession_number: null
+  accession_number: 95.PA.63
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_(French_-_Wheatstacks,_Snow_Effect,_Morning_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/c/ce/Claude_Monet_%28French_-_Wheatstacks%2C_Snow_Effect%2C_Morning_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4651
+  height: 2996
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: monet-wheatstacks-snow-effect-morning.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 376
+    width: 4651
+    height: 2620
   width: 3840
   height: 2160
   bytes: 3042204
   sha256: 7504ee73eced62cc3a4c84ecaeaf69122d6b82538518cc95b833d97271aa6b65
+  upscaled: false
 colors:
   dominant:
     - hex: '#d2bba7'
@@ -56,6 +69,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  identity: verified
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q20180111; the original download may have
+    been another copy of the same scan.

@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 2243
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Gartenlokal_%22La_Guinguette%22_auf_dem_Montmartre.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/47/Van_Gogh_-_Gartenlokal_%22La_Guinguette%22_auf_dem_Montmartre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3264
+  height: 2448
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: van-gogh-la-guinguette.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 101
+    width: 3264
+    height: 1986
   width: 3840
   height: 2160
   bytes: 3130045
   sha256: 63ef555779ddc5274945f4b3f6f2bd7be28eac247de23243e5a73f80bfaf40dd
+  upscaled: true
 colors:
   dominant:
     - hex: '#3f3321'
@@ -55,5 +68,8 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q17492017; the original download may have
+    been another copy of the same scan. Image extends about 5% beyond this scan; check the
+    edges for frame or invented content.

@@ -11,23 +11,38 @@ date:
   year: null
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: '66.142'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Beach_Scene_MET_ap66.142.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/dc/Beach_Scene_MET_ap66.142.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 2064
+  height: 1530
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: The Metropolitan Museum of Art, New York
 image:
   file: hamilton-beach-scene.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 249
+    width: 2064
+    height: 1162
   width: 3840
   height: 2160
   bytes: 1925991
   sha256: 7512915db7adb0e5c74404e56268946f306bffecca50700d4d3a0200c13cddf1
+  upscaled: true
 colors:
   dominant:
     - hex: '#b8bab9'
@@ -52,7 +67,9 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q19924872; the original download may have
+    been another copy of the same scan. This scan is only 2064 px wide across the crop; look
+    for a sharper source.

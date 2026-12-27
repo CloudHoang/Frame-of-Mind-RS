@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Cincinnati Art Museum
-  accession_number: null
+  accession_number: '1967.1430'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Undergrowth_with_two_Figures_(1890).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/c/ce/Vincent_van_Gogh_-_Undergrowth_with_two_Figures_%281890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 11777
+  height: 5697
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Cincinnati Art Museum
 image:
   file: van-gogh-undergrowth-with-two-figures.jpg
-  crop: null
+  crop:
+    x: 823
+    y: 0
+    width: 10127
+    height: 5697
   width: 3840
   height: 2160
   bytes: 3904034
   sha256: 1ceab2397a07b0c0649b2d29939ebb5f346fdabc246042c742bab6e8fc86206f
+  upscaled: false
 colors:
   dominant:
     - hex: '#657c38'
@@ -55,5 +68,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q26221224; the original download may have
+    been another copy of the same scan.

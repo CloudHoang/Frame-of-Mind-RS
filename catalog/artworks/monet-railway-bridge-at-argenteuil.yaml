@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 1679
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Railroad_bridge_in_Argenteuil_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/44/Claude_Monet_-_The_Railroad_bridge_in_Argenteuil_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 5348
+  height: 4024
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: monet-railway-bridge-at-argenteuil.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 52
+    width: 5347
+    height: 3008
   width: 3840
   height: 2160
   bytes: 3132260
   sha256: 062dfe66926aa6e1239346f84667556080ae613ec6090ff81d2b0120c9ba3af0
+  upscaled: false
 colors:
   dominant:
     - hex: '#c8c7b8'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q3795191; the original download may have
+    been another copy of the same scan.

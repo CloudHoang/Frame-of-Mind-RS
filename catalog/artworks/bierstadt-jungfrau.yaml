@@ -12,22 +12,34 @@ date:
 medium: null
 dimensions_cm: null
 collection: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Jungfrau.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/a/ae/Albert_Bierstadt_-_Jungfrau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3200
+  height: 2084
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: null
 image:
   file: bierstadt-jungfrau.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 36
+    width: 3200
+    height: 1801
   width: 3840
   height: 2160
   bytes: 2708462
   sha256: 078d6253e1ad3f52f2537954f942360dd84bea0cfea739b978f34a6823e70113
+  upscaled: true
 colors:
   dominant:
     - hex: '#a7aba3'
@@ -52,6 +64,7 @@ content:
   notes: null
 review:
   identity: probable
-  source: unverified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q20487824; the original download may have
+    been another copy of the same scan.

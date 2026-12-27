@@ -12,22 +12,35 @@ date:
 medium: null
 dimensions_cm: null
 collection: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Autumn_Lake_New_Hampshire-Edward_W_Nichols.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/82/Autumn_Lake_New_Hampshire-Edward_W_Nichols.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3000
+  height: 1698
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1871; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: null
 image:
   file: nichols-autumn-lake-new-hampshire.jpg
-  crop: null
+  crop:
+    x: 29
+    y: 15
+    width: 2949
+    height: 1658
   width: 3840
   height: 2160
   bytes: 2327978
   sha256: 149300953a388db8a4b452b2b7a28dda7b23955a217c38842ea8bed17e8bd7aa
+  upscaled: true
 colors:
   dominant:
     - hex: '#705b4e'
@@ -52,6 +65,7 @@ content:
   notes: null
 review:
   identity: probable
-  source: unverified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q131152315; the original download may
+    have been another copy of the same scan.

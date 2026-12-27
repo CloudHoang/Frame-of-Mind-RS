@@ -11,23 +11,39 @@ date:
   year: 1870
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Museo Nacional Thyssen-Bornemisza, Madrid
+  accession_number: 468 (1981.56)
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Evening_on_the_Prairie.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/2/28/Bierstadt_Albert_Evening_on_the_Prairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3000
+  height: 1996
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Museo Nacional Thyssen-Bornemisza, Madrid
 image:
   file: bierstadt-evening-on-the-prairie.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 192
+    width: 3000
+    height: 1692
   width: 3840
   height: 2160
   bytes: 2358868
   sha256: b10d4ec80b43fd85181b0c2be647e8592356ff78a2bf41017712b8e58027b965
+  upscaled: true
 colors:
   dominant:
     - hex: '#2e2b30'
@@ -51,7 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q20487753; the original download may have
+    been another copy of the same scan.

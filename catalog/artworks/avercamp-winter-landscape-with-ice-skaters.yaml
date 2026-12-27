@@ -15,22 +15,35 @@ collection:
   institution: Rijksmuseum, Amsterdam
   accession_number: SK-A-1718
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Hendrick_Avercamp_-_Winterlandschap_met_ijsvermaak.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/1/1f/Hendrick_Avercamp_-_Winterlandschap_met_ijsvermaak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 6278
+  height: 3626
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1634; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Rijksmuseum, Amsterdam
 image:
   file: avercamp-winter-landscape-with-ice-skaters.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 95
+    width: 6277
+    height: 3527
   width: 3840
   height: 2160
   bytes: 2742213
   sha256: 7abb641414ad071e6e8b9787489ea0df20ea855267e509b4cb30b4e3af1fe800
+  upscaled: false
 colors:
   dominant:
     - hex: '#aba48a'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q3373691; the original download may have
+    been another copy of the same scan.

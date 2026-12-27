@@ -11,23 +11,39 @@ date:
   year: null
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Museum Boijmans Van Beuningen, Rotterdam
+  accession_number: 2611 (MK)
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_%28430231%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 5209
+  height: 3809
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Museum Boijmans Van Beuningen, Rotterdam
 image:
   file: monet-poppy-field.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 408
+    width: 5209
+    height: 2987
   width: 3840
   height: 2160
   bytes: 3286770
   sha256: 580113de407777baade4908299fd3312101b728afe95194e98bdbd24097f6d0b
+  upscaled: false
 colors:
   dominant:
     - hex: '#abb2ab'
@@ -52,8 +68,9 @@ content:
   violence: false
   notes: null
 review:
-  identity: unverified
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Monet painted many poppy fields; exact version not yet confirmed. Source of this reproduction
-    not recorded.
+    Source found by image matching against Wikidata Q19926059; the original download may have
+    been another copy of the same scan. Image extends about 3% beyond this scan; check the
+    edges for frame or invented content.

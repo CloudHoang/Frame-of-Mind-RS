@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 1993 21
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Coalmen_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/2/2a/Claude_Monet_-_The_Coalmen_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4912
+  height: 4042
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: monet-coal-dockers.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 0
+    width: 4911
+    height: 2762
   width: 3840
   height: 2160
   bytes: 3474052
   sha256: 18d624117ba1d65ffdd356ad30133c16d73f4e69dbf864df3b77e17335d2d869
+  upscaled: false
 colors:
   dominant:
     - hex: '#b0ab94'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q17493666; the original download may have
+    been another copy of the same scan.

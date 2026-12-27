@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: J. Paul Getty Museum, Los Angeles
-  accession_number: null
+  accession_number: 82.PA.18
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Jacob_van_Ruisdael_-_Two_Watermills_and_an_Open_Sluice_-_82.PA.18_-_J._Paul_Getty_Museum.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/85/Jacob_van_Ruisdael_-_Two_Watermills_and_an_Open_Sluice_-_82.PA.18_-_J._Paul_Getty_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4204
+  height: 3340
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1682; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: J. Paul Getty Museum, Los Angeles
 image:
   file: ruisdael-two-watermills-and-an-open-sluice.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 665
+    width: 4204
+    height: 2374
   width: 3840
   height: 2160
   bytes: 3213691
   sha256: a9196f2380410ad2c694887cc7242b98067c33b6c5a035dafb626ca98426d717
+  upscaled: false
 colors:
   dominant:
     - hex: '#29271b'
@@ -55,5 +68,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q20179227; the original download may have
+    been another copy of the same scan.

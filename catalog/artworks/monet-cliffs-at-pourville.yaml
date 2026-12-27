@@ -11,23 +11,38 @@ date:
   year: 1882
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1985.64.27
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Cliffs_at_Pourville_A21450.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/46/Cliffs_at_Pourville_A21450.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4000
+  height: 2386
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: National Gallery of Art, Washington
 image:
   file: monet-cliffs-at-pourville.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 126
+    width: 4000
+    height: 2252
   width: 3840
   height: 2160
   bytes: 2382464
   sha256: 514526e9964f474940e2723e03d7b8c51c0ab5180b3224a5af31b71d62d2ca99
+  upscaled: false
 colors:
   dominant:
     - hex: '#b2bda6'
@@ -52,7 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: probable
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q20189481; the original download may have
+    been another copy of the same scan.

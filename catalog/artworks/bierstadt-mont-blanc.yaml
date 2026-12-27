@@ -12,22 +12,34 @@ date:
 medium: null
 dimensions_cm: null
 collection: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Mont_Blanc.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/3/39/Albert_Bierstadt_-_Mont_Blanc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3000
+  height: 2190
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: null
 image:
   file: bierstadt-mont-blanc.jpg
-  crop: null
+  crop:
+    x: 272
+    y: 0
+    width: 2432
+    height: 1351
   width: 3840
   height: 2160
   bytes: 1709288
   sha256: ff6ae8211684c4d6d3b6acf276bfca0300a8190533ad51f13d91b3e55a6faee3
+  upscaled: true
 colors:
   dominant:
     - hex: '#c5c6b7'
@@ -53,6 +65,8 @@ content:
   notes: null
 review:
   identity: probable
-  source: unverified
+  source: verified
   notes: >-
-    Title and artist from the source file name. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q20487867; the original download may have
+    been another copy of the same scan. This scan is only 2432 px wide across the crop; look
+    for a sharper source.

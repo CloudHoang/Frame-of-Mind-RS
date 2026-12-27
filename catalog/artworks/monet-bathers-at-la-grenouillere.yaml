@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: The National Gallery, London
-  accession_number: null
+  accession_number: NG6456
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/9/95/Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 5319
+  height: 4226
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: The National Gallery, London
 image:
   file: monet-bathers-at-la-grenouillere.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 924
+    width: 5319
+    height: 2995
   width: 3840
   height: 2160
   bytes: 2414584
   sha256: 147324b4eb41e3771babd4f372c9f75e1e557d2fa046980dd06e6d09d5308fc0
+  upscaled: false
 colors:
   dominant:
     - hex: '#454e42'
@@ -56,5 +69,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q3632885; the original download may have
+    been another copy of the same scan.

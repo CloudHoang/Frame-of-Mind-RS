@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Musée d'Orsay, Paris
-  accession_number: null
+  accession_number: RF 1952 17
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_siesta_(after_Millet)_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/df/Vincent_van_Gogh_-_The_siesta_%28after_Millet%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3877
+  height: 3056
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Musée d'Orsay, Paris
 image:
   file: van-gogh-noon-rest-from-work.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 421
+    width: 3877
+    height: 2181
   width: 3840
   height: 2160
   bytes: 2469016
   sha256: 2b0c5a4c622c80cceb1a2f17de2e172326f07932fcb2e34dac282f52f6596238
+  upscaled: false
 colors:
   dominant:
     - hex: '#87713d'
@@ -57,5 +70,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q11826275; the original download may have
+    been another copy of the same scan.

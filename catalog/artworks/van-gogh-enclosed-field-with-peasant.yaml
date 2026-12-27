@@ -1,6 +1,6 @@
 schema_version: 1
 id: van-gogh-enclosed-field-with-peasant
-title: Enclosed Field with Peasant
+title: Landscape at Saint-Rémy (Enclosed Field with Peasant)
 artist:
   name: Vincent van Gogh
   born: 1853
@@ -11,23 +11,39 @@ date:
   year: 1889
 medium: null
 dimensions_cm: null
-collection: null
-source: null
+collection:
+  institution: Indianapolis Museum of Art at Newfields
+  accession_number: '44.74'
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Gogh,_Vincent_van_-_Landscape_at_Saint-R%C3%A9my_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/8/86/Gogh%2C_Vincent_van_-_Landscape_at_Saint-R%C3%A9my_%28Enclosed_Field_with_Peasant%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 23036
+  height: 18484
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Indianapolis Museum of Art at Newfields
 image:
   file: van-gogh-enclosed-field-with-peasant.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 374
+    width: 23036
+    height: 13304
   width: 3840
   height: 2160
   bytes: 4017232
   sha256: 0490f9e9caf9003c973f8284fe3b849cf6df4ab606d11b01ee6973c627ed89d4
+  upscaled: false
 colors:
   dominant:
     - hex: '#c3bb99'
@@ -51,7 +67,8 @@ content:
   violence: false
   notes: null
 review:
-  identity: unverified
-  source: unverified
+  identity: verified
+  source: verified
   notes: >-
-    Exact title and version not yet confirmed. Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q5375476; the original download may have
+    been another copy of the same scan.

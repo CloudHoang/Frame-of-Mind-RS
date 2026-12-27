@@ -13,24 +13,37 @@ medium: null
 dimensions_cm: null
 collection:
   institution: Royal Museums of Fine Arts of Belgium, Brussels
-  accession_number: null
+  accession_number: '8724'
   url: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Bruegel,_Pieter_(I)_-_Winterlandschap_met_schaatsers_en_vogelknip,_1565.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/3/38/Bruegel%2C_Pieter_%28I%29_-_Winterlandschap_met_schaatsers_en_vogelknip%2C_1565.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 12406
+  height: 8224
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1569; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
-  credit: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: Royal Museums of Fine Arts of Belgium, Brussels
 image:
   file: bruegel-winter-landscape-with-skaters-and-a-bird.jpg
-  crop: null
+  crop:
+    x: 0
+    y: 949
+    width: 12404
+    height: 6974
   width: 3840
   height: 2160
   bytes: 3626373
   sha256: 0d8269327d0ceff1bc2d415ab036d437aa37bf7195cc53b47df6aa89f4f57270
+  upscaled: false
 colors:
   dominant:
     - hex: '#d0b378'
@@ -57,5 +70,7 @@ content:
   notes: null
 review:
   identity: verified
-  source: unverified
-  notes: Source of this reproduction not recorded.
+  source: verified
+  notes: >-
+    Source found by image matching against Wikidata Q873639; the original download may have
+    been another copy of the same scan.

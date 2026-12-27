@@ -12,22 +12,35 @@ date:
 medium: null
 dimensions_cm: null
 collection: null
-source: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Print,_Yui,_Summit_of_Mount_Satta,_in_The_Fifty-Three_Stations_of_the_Tokaido_Road_(Tokaido_Gojusan_Tsugi-no_Uchi),_ca._1834_(CH_18608835).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/d/df/Print%2C_Yui%2C_Summit_of_Mount_Satta%2C_in_The_Fifty-Three_Stations_of_the_Tokaido_Road_%28Tokaido_Gojusan_Tsugi-no_Uchi%29%2C_ca._1834_%28CH_18608835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 4096
+  height: 2662
+  retrieved: '2026-12-27'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1858; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: unknown
-  license_url: null
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
   credit: null
 image:
   file: hiroshige-yui-satta-peak-from-the-fifty-three.jpg
-  crop: null
+  crop:
+    x: 226
+    y: 255
+    width: 3737
+    height: 2136
   width: 3840
   height: 2160
   bytes: 3061935
   sha256: c5d0d5624475e9d4608f99ee340c6415c8427405e3e5d000e4f3285c92b19c13
+  upscaled: true
 colors:
   dominant:
     - hex: '#dfccac'
@@ -53,7 +66,7 @@ content:
   notes: null
 review:
   identity: probable
-  source: unverified
+  source: verified
   notes: >-
-    Woodblock print; many impressions exist. The station name Yui is legible on the print.
-    Source of this reproduction not recorded.
+    Source found by image matching against Wikidata Q75089388; the original download may have
+    been another copy of the same scan.
