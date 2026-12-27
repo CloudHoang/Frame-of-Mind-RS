@@ -13,6 +13,7 @@ CONF_CHANGE_TIME: Final = "change_time"
 CONF_FREEZING: Final = "freezing_threshold"
 CONF_HOT: Final = "hot_threshold"
 
+DEFAULT_CATALOG_URL: Final = "https://art.fjwillemsen.com"
 DEFAULT_CHANGE_TIME: Final = "07:00:00"
 DEFAULT_FREEZING: Final = 0.0
 DEFAULT_HOT: Final = 25.0

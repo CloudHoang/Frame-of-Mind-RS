@@ -13,8 +13,8 @@ uv run --project tools fom publish --folder /path/to/folder   # write a local co
 
 `fom publish` reads the bucket and credentials from the environment:
 `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
-Keep them out of the repository, for example in a `.env` file that is listed in
-`.gitignore`.
+Keep them in a `.env` file in the repository root (it is listed in
+`.gitignore`) and load it with `uv run --env-file .env --project tools --extra publish fom publish`.
 
 The tools expect to run from the repository root, with the 4K images in
 `library/images/<id>.jpg` (that folder is not tracked by git). See

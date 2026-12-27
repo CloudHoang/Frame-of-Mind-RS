@@ -18,6 +18,7 @@ from .const import (
     CONF_HOT,
     CONF_TV,
     CONF_WEATHER,
+    DEFAULT_CATALOG_URL,
     DEFAULT_CHANGE_TIME,
     DEFAULT_FREEZING,
     DEFAULT_HOT,
@@ -38,7 +39,7 @@ def _schema(defaults: dict[str, Any], *, options: bool) -> vol.Schema:
                 CONF_WEATHER, description={"suggested_value": defaults.get(CONF_WEATHER)}
             ): selector.EntitySelector(selector.EntitySelectorConfig(domain="weather")),
             vol.Required(
-                CONF_CATALOG_URL, default=defaults.get(CONF_CATALOG_URL, vol.UNDEFINED)
+                CONF_CATALOG_URL, default=defaults.get(CONF_CATALOG_URL, DEFAULT_CATALOG_URL)
             ): selector.TextSelector(),
             vol.Required(
                 CONF_CHANGE_TIME, default=defaults.get(CONF_CHANGE_TIME, DEFAULT_CHANGE_TIME)

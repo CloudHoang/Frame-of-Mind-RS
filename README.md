@@ -33,8 +33,8 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
 1. In HACS, add this repository as a custom repository (type *Integration*)
    and install **Frame of Mind**. Restart Home Assistant.
 2. Go to **Settings → Devices & services → Add integration → Frame of Mind**.
-3. Choose your Frame TV, a weather entity with a daily forecast, the
-   catalogue address and the time of the daily change.
+3. Choose your Frame TV, a weather entity with a daily forecast and the time
+   of the daily change. The catalogue address is filled in for you.
 
 To get a notification with each new work, import the blueprint:
 

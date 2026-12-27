@@ -13,7 +13,7 @@
         "data_description": {
           "tv": "Your Samsung The Frame TV, from the SamsungTV Smart integration.",
           "weather": "A weather entity with a daily forecast. Leave empty to ignore the weather.",
-          "catalog_url": "Web address (or local folder) holding catalog.json and the images folder.",
+          "catalog_url": "Where the artworks come from. Leave as is to use the Frame of Mind catalogue; change it only if you host your own.",
           "change_time": "When the new artwork appears each day."
         }
       }
@@ -39,7 +39,7 @@
         },
         "data_description": {
           "weather": "A weather entity with a daily forecast. Leave empty to ignore the weather.",
-          "catalog_url": "Web address (or local folder) holding catalog.json and the images folder.",
+          "catalog_url": "Where the artworks come from. Leave as is to use the Frame of Mind catalogue; change it only if you host your own.",
           "change_time": "When the new artwork appears each day.",
           "freezing_threshold": "A day counts as freezing when the lowest temperature is at or below this.",
           "hot_threshold": "A day counts as hot when the highest temperature is at or above this."
