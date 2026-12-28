@@ -30,6 +30,13 @@ def cmd_validate(args: argparse.Namespace) -> int:
             for problem in found:
                 print(f"  - {problem}")
     print(f"{count} artworks checked, {failures} with problems")
+    rejected, found = catalog.rejected_problems(set(ids))
+    if found:
+        failures += 1
+        print(f"{catalog.REJECTED_PATH}:")
+        for problem in found:
+            print(f"  - {problem}")
+    print(f"{rejected} rejected works checked, {len(found)} problems")
     return 1 if failures else 0
 
 

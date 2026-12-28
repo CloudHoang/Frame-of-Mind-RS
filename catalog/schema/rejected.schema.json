@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frame of Mind rejected works",
+  "description": "Works considered for the catalogue and not added, with the reason.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "title", "artist", "reason", "revisit", "decided"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "title": { "type": "string", "minLength": 1 },
+      "artist": { "type": "string", "minLength": 1 },
+      "date": { "type": "string" },
+      "reason": { "enum": ["quality", "format", "copyright", "not_painting", "choice"] },
+      "revisit": { "type": "boolean", "description": "Worth another look when something changes." },
+      "decided": { "type": "string", "format": "date" },
+      "notes": { "type": ["string", "null"] }
+    }
+  }
+}

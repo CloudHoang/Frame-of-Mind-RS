@@ -1,0 +1,194 @@
+# Works considered for the catalogue and not added, with the reason, so they
+# are not suggested again by mistake. `revisit` marks works worth another look
+# when something changes: a better scan, the copyright running out, or support
+# for portrait works. `fom validate` checks that no id here is in the catalogue.
+#
+# reason: quality     - no reproduction good enough (too small, blurry, a gallery photo)
+#         format      - portrait or otherwise far from 16:9; a crop would lose too much
+#         copyright   - not yet in the public domain
+#         not_painting - a photograph or other kind of work outside the catalogue
+#         choice      - turned down on review
+
+- id: turner-golden-valley-with-a-waterfall
+  title: Golden Valley with a Waterfall
+  artist: J. M. W. Turner
+  reason: choice
+  revisit: false
+  decided: '2026-12-21'
+  notes: Removed from the first selection; reason not recorded.
+
+- id: whistler-nocturne-in-black-and-gold-the-falling-rocket
+  title: Nocturne in Black and Gold – The Falling Rocket
+  artist: James McNeill Whistler
+  date: '1875'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for New Year's Eve. Also portrait format.
+
+- id: butler-fireworks-vernon-bridge
+  title: Fireworks, Vernon Bridge
+  artist: Theodore Earl Butler
+  date: '1908'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: >-
+    Considered for New Year's Eve. Only source a 3260 px museum photo on Wikimedia
+    Commons; turned down on review of the crop.
+
+- id: langendijk-city-square-with-fireworks
+  title: City Square with Fireworks
+  artist: Dirk Langendijk
+  date: c. 1796
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for New Year's Eve (Met drawing, 3532 px); turned down on review of the crop.
+
+- id: steen-princes-day
+  title: Prince's Day
+  artist: Jan Steen
+  date: 1660–1679
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for King's Day (Rijksmuseum SK-A-384, 5834 px); turned down on review of the crop.
+
+- id: van-looy-orange-festival
+  title: Orange Festival
+  artist: Jacobus van Looy
+  date: c. 1890–1892
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for King's Day (Rijksmuseum SK-A-2909); dark and hard to read on screen.
+
+- id: monet-tulip-fields-rijnsburg
+  title: Tulip Fields with the Rijnsburg Windmill
+  artist: Claude Monet
+  date: '1886'
+  reason: quality
+  revisit: true
+  decided: '2026-12-28'
+  notes: >-
+    Considered for King's Day. The only scan on Wikimedia Commons is 2536 px (Yorck
+    Project) and looks poor when enlarged. Worth adding if the Musée d'Orsay publishes a
+    large image.
+
+- id: hassam-allies-day-may-1917
+  title: Allies Day, May 1917
+  artist: Childe Hassam
+  date: '1917'
+  reason: format
+  revisit: true
+  decided: '2026-12-28'
+  notes: >-
+    Considered for Armistice Day and WWII remembrance. Portrait format, and only 2016 px
+    wide on Wikimedia Commons; the National Gallery of Art may have a larger open-access
+    image.
+
+- id: hassam-july-fourteenth-rue-daunou
+  title: July Fourteenth, Rue Daunou, 1910
+  artist: Childe Hassam
+  date: '1910'
+  reason: format
+  revisit: true
+  decided: '2026-12-28'
+  notes: Considered for Bastille Day. Portrait format (Met, 2580 × 3722 px, CC0).
+
+- id: van-gogh-fourteenth-of-july-celebration-in-paris
+  title: The Fourteenth of July Celebration in Paris
+  artist: Vincent van Gogh
+  date: '1886'
+  reason: format
+  revisit: true
+  decided: '2026-12-28'
+  notes: Considered for Bastille Day. Portrait format (3846 × 4602 px).
+
+- id: monet-rue-montorgueil
+  title: The Rue Montorgueil, Paris. Celebration of 30 June 1878
+  artist: Claude Monet
+  date: '1878'
+  reason: format
+  revisit: true
+  decided: '2026-12-28'
+  notes: >-
+    Considered for Bastille Day. Portrait format, and the only large image on Wikimedia
+    Commons is a gallery photo with the frame.
+
+- id: mondrian-victory-boogie-woogie
+  title: Victory Boogie Woogie
+  artist: Piet Mondrian
+  date: 1942–1944
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for WWII remembrance. Diamond-shaped canvas.
+
+- id: nash-totes-meer
+  title: Totes Meer
+  artist: Paul Nash
+  date: 1940–1941
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for WWII remembrance.
+
+- id: nash-battle-of-britain
+  title: Battle of Britain
+  artist: Paul Nash
+  date: '1941'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for WWII remembrance.
+
+- id: nash-we-are-making-a-new-world
+  title: We Are Making a New World
+  artist: Paul Nash
+  date: '1918'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for Armistice Day.
+
+- id: nash-void
+  title: Void
+  artist: Paul Nash
+  date: '1918'
+  reason: quality
+  revisit: true
+  decided: '2026-12-28'
+  notes: >-
+    Wanted for Armistice Day. The only image on Wikimedia Commons is 1200 px; the work is
+    in the National Gallery of Canada, which may have a larger one.
+
+- id: ravilious-hms-glorious-in-the-arctic
+  title: HMS Glorious in the Arctic
+  artist: Eric Ravilious
+  date: '1940'
+  reason: quality
+  revisit: true
+  decided: '2026-12-28'
+  notes: >-
+    Wanted for WWII remembrance. Only an 800 px image on Wikimedia Commons (Art.IWM ART LD
+    283); the Imperial War Museums may supply a larger file.
+
+- id: knight-ruby-loftus-screwing-a-breech-ring
+  title: Ruby Loftus Screwing a Breech-ring
+  artist: Laura Knight
+  date: '1943'
+  reason: copyright
+  revisit: true
+  decided: '2026-12-28'
+  notes: Considered for WWII remembrance. The artist died in 1970; public domain in the EU from 2041.
+
+- id: boeing-five-grand-b-17
+  title: '"Five Grand", the 5,000th Boeing B-17'
+  artist: Boeing (photograph)
+  date: '1944'
+  reason: not_painting
+  revisit: false
+  decided: '2026-12-28'
+  notes: Considered for WWII remembrance. A photograph, and its copyright status is unclear.

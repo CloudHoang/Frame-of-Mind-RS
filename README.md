@@ -120,6 +120,7 @@ added by the maintainer from a suggestion. The steps, for reference:
    collections and Wikimedia Commons are good sources).
 2. Crop it to 16:9 at 3840×2160 and save it as `library/images/<id>.jpg`.
 3. Add `catalog/artworks/<id>.yaml` (see [docs/catalog.md](docs/catalog.md)).
+   Check `catalog/rejected.yaml` first: the work may have been turned down before.
 4. Run the tools from the repository root, then publish:
 
    ```sh

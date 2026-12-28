@@ -17,6 +17,8 @@ ARTWORKS_DIR = Path("catalog/artworks")
 # they are validated and analyzed but never published.
 PENDING_DIR = Path("catalog/pending")
 SCHEMA_PATH = Path("catalog/schema/artwork.schema.json")
+REJECTED_PATH = Path("catalog/rejected.yaml")
+REJECTED_SCHEMA_PATH = Path("catalog/schema/rejected.schema.json")
 IMAGES_DIR = Path("library/images")
 
 # Key order used when writing files, so diffs stay small and readable.
@@ -126,3 +128,25 @@ def problems(artwork: Artwork, check: Draft202012Validator) -> list[str]:
         if died is not None and datetime.date.today().year < died + 71:
             found.append(f"artist died in {died}; not yet public domain in the EU")
     return found
+
+
+def rejected_problems(catalogue_ids: set[str]) -> tuple[int, list[str]]:
+    """Check the list of rejected works: return how many there are and any problems."""
+    if not REJECTED_PATH.exists():
+        return 0, []
+    entries = yaml.safe_load(REJECTED_PATH.read_text(encoding="utf-8")) or []
+    schema = json.loads(REJECTED_SCHEMA_PATH.read_text(encoding="utf-8"))
+    check = Draft202012Validator(schema, format_checker=FormatChecker())
+    found = [
+        f"{'/'.join(str(p) for p in error.absolute_path) or '<root>'}: {error.message}"
+        for error in check.iter_errors(entries)
+    ]
+    seen: set[str] = set()
+    for entry in entries if isinstance(entries, list) else []:
+        wid = entry.get("id") if isinstance(entry, dict) else None
+        if wid in seen:
+            found.append(f"{wid}: listed twice")
+        seen.add(wid)
+        if wid in catalogue_ids:
+            found.append(f"{wid}: rejected, but also in the catalogue")
+    return len(seen), found

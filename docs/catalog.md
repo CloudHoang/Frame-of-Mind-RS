@@ -129,6 +129,16 @@ unless the user turns on the *Show nudity* or *Show violence* switch. Each
 switch only covers its own flag: a work marked with both is shown only when
 both are on.
 
+## Rejected works
+
+`catalog/rejected.yaml` lists works that were considered and not added, with
+the reason (`quality`, `format`, `copyright`, `not_painting` or `choice`), so
+they are not suggested again by mistake. Works marked `revisit: true` are worth
+another look when something changes: a larger scan, the copyright running out,
+or support for portrait works. `fom validate` checks the list and that none of
+its works is also in the catalogue. When a work is removed from the catalogue,
+add it here.
+
 ## Review status
 
 `review.identity` records how sure we are of the title, artist and date:
