@@ -1,0 +1,88 @@
+schema_version: 1
+id: van-gogh-wheat-field-with-cypresses
+title: Wheat Field with Cypresses
+artist:
+  name: Vincent van Gogh
+  born: 1853
+  died: 1890
+  nationality: Dutch
+date:
+  display: '1889'
+  year: 1889
+medium: oil on canvas
+dimensions_cm:
+  height: 73.2
+  width: 93.4
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: '1993.132'
+  url: https://www.metmuseum.org/art/collection/search/436535
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Wheat_Field_with_Cypresses_MET_DT1567.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/0/0b/Wheat_Field_with_Cypresses_MET_DT1567.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 3811
+  height: 3016
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1890; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: The Metropolitan Museum of Art, Purchase, The Annenberg Foundation Gift, 1993
+image:
+  file: van-gogh-wheat-field-with-cypresses.jpg
+  crop:
+    x: 84
+    y: 316
+    width: 3643
+    height: 2049
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 3903827
+  sha256: d07cee785f66ab5bd95a5cb8ab46fc2a8c86a2aa93e69868d3e9d7b9a549a906
+colors:
+  dominant:
+    - hex: '#b5bbb2'
+      share: 0.352
+    - hex: '#8394a5'
+      share: 0.296
+    - hex: '#23312e'
+      share: 0.106
+    - hex: '#3c5035'
+      share: 0.098
+    - hex: '#6d7c4f'
+      share: 0.079
+  brightness: 0.576
+  key: 0.764
+  shadows: 0.244
+  warmth: 0.199
+tier: s
+tags:
+  seasons:
+    - summer
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A ripe wheat field sways under a sky of swirling clouds near Saint-Rémy, with a dark cypress
+    rising like a flame on the right. Van Gogh painted it in the summer of 1889, a few weeks
+    after he entered the asylum there.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    The Met's version; there are two later variants, in London and in a private collection.
