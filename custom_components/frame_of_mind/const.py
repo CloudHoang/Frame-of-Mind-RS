@@ -25,6 +25,10 @@ SAMSUNG_DOMAIN: Final = "samsungtv_smart"
 # How many of our own uploads to keep on the TV, and images to keep cached.
 TV_KEEP: Final = 8
 CACHE_KEEP: Final = 24
+# Small copies of shown works for the dashboard cards: how many, and how wide.
+THUMB_KEEP: Final = 90
+THUMB_WIDTH: Final = 480
+RECENT_COUNT: Final = 12  # works listed in the Artwork sensor's `recent` attribute
 
 CATALOG_REFRESH_HOURS: Final = 24
 FORECAST_INTERVAL: Final = dt.timedelta(hours=1)  # keeps the candidates sensor current

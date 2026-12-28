@@ -1,7 +1,9 @@
 /*
- * Frame of Mind card: the work on screen with a museum-style label.
- * Registered by the integration itself; add it as "Frame of Mind" in the card picker,
- * or in YAML as `type: custom:frame-of-mind-card`.
+ * Frame of Mind cards, registered by the integration itself:
+ * - `custom:frame-of-mind-card`: the work on screen with a museum-style label.
+ * - `custom:frame-of-mind-recent-card`: the works shown lately.
+ * - `custom:frame-of-mind-up-next-card`: the works most likely to come next, with their chances.
+ * - `custom:frame-of-mind-settings-card`: all settings, grouped as general, occasions, seasons and weather.
  */
 const TAG = "frame-of-mind-card";
 const DOMAIN = "frame_of_mind";
@@ -293,14 +295,384 @@ function findArtworkSensor(hass) {
   return Object.keys(hass.states).find((id) => id.startsWith("sensor.") && "artwork_id" in hass.states[id].attributes);
 }
 
-if (!customElements.get(TAG)) {
-  customElements.define(TAG, FrameOfMindCard);
-  window.customCards = window.customCards || [];
+
+/* ----- shared by the list cards ------------------------------------------------------------ */
+
+const LIST_STYLE = `
+  :host { display: block; }
+  ha-card { overflow: hidden; }
+  .header { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 6px; }
+  .header h2 { margin: 0; font-size: 1.1em; font-weight: 500; color: var(--primary-text-color); flex: 1; }
+  .header .note { color: var(--secondary-text-color); font-size: 0.85em; }
+  .empty { padding: 8px 16px 18px; color: var(--secondary-text-color); }
+  .thumb { position: relative; background: #222; overflow: hidden; }
+  .thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb .colors { position: absolute; inset: 0; display: flex; }
+  .thumb .colors span { flex: 1; }
+  .title { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic;
+           color: var(--primary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .artist, .when { color: var(--secondary-text-color); font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Recent: a grid of small pictures. */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 6px 16px 16px; }
+  .grid .thumb { aspect-ratio: 16 / 9; border-radius: 4px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  .grid .item { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .grid .item .thumb { margin-bottom: 4px; }
+  .now { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 8px; font-size: 0.72em;
+         background: rgba(0, 0, 0, 0.6); color: #fff; }
+
+  /* Up next: rows with a chance bar. */
+  .rows { padding: 2px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; min-width: 0; }
+  .row .thumb { width: 64px; aspect-ratio: 16 / 9; border-radius: 3px; }
+  .row .text { min-width: 0; }
+  .row .chance { font-variant-numeric: tabular-nums; color: var(--secondary-text-color); font-size: 0.9em; }
+  .bar { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: rgba(127, 127, 127, 0.18); margin-top: -6px; }
+  .bar span { display: block; height: 100%; border-radius: 2px; background: var(--primary-color, #03a9f4); }
+  .rules { padding: 0 16px 14px; color: var(--secondary-text-color); font-size: 0.8em; }
+`;
+
+const ENTITY_SCHEMA = { name: "entity", required: true, selector: { entity: { domain: "sensor", integration: DOMAIN } } };
+
+/** The Frame of Mind entities of one entry: its main device and the devices linked to it. */
+function entryEntities(hass, artworkSensor) {
+  const sensor = hass?.entities?.[artworkSensor];
+  if (!sensor?.device_id) return [];
+  const devices = new Set([sensor.device_id]);
+  for (const device of Object.values(hass.devices ?? {})) {
+    if (device.via_device_id === sensor.device_id) devices.add(device.id);
+  }
+  return Object.values(hass.entities).filter((e) => e.platform === DOMAIN && devices.has(e.device_id));
+}
+
+function thumb(hass, work) {
+  const box = el("div", "thumb");
+  const colors = el("div", "colors");
+  for (const color of (work.colors ?? []).filter((c) => /^#[0-9a-f]{6}$/i.test(c))) {
+    const swatch = document.createElement("span");
+    swatch.style.background = color;
+    colors.append(swatch);
+  }
+  box.append(colors);
+  if (work.picture) {
+    const img = document.createElement("img");
+    img.src = hass.hassUrl ? hass.hassUrl(work.picture) : work.picture;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove()); // the colours stay
+    box.append(img);
+  }
+  return box;
+}
+
+function header(title, note) {
+  const node = el("div", "header");
+  node.append(el("h2", "", title));
+  if (note) node.append(el("span", "note", note));
+  return node;
+}
+
+class ListCard extends HTMLElement {
+  static getStubConfig(hass) {
+    return { entity: findArtworkSensor(hass) ?? "" };
+  }
+
+  setConfig(config) {
+    this._config = { count: this.constructor.defaultCount, ...config };
+    this._key = null;
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._draw();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    const key = this._stateKey(hass);
+    if (key !== this._key) {
+      this._key = key;
+      this._draw();
+    }
+  }
+
+  getGridOptions() {
+    return { columns: 12, min_columns: 6, rows: "auto" };
+  }
+
+  _artworkSensor() {
+    return this._config?.entity || findArtworkSensor(this._hass);
+  }
+
+  _draw() {
+    if (!this.shadowRoot || !this._config || !this._hass) return;
+    const root = this.shadowRoot;
+    root.innerHTML = "";
+    const style = document.createElement("style");
+    style.textContent = LIST_STYLE;
+    const card = document.createElement("ha-card");
+    root.append(style, card);
+    this._render(card);
+  }
+}
+
+/* ----- recently shown ---------------------------------------------------------------------- */
+
+class FrameOfMindRecentCard extends ListCard {
+  static defaultCount = 6;
+
+  static getConfigForm() {
+    return {
+      schema: [
+        ENTITY_SCHEMA,
+        { name: "title", selector: { text: {} } },
+        { name: "count", selector: { number: { min: 1, max: 12, mode: "box" } } },
+      ],
+      computeLabel: (s) => ({ entity: "Artwork sensor", title: "Title", count: "Number of works" })[s.name],
+    };
+  }
+
+  _stateKey(hass) {
+    const state = hass.states[this._artworkSensor()];
+    return state ? JSON.stringify([state.attributes.artwork_id, state.attributes.recent]) : "none";
+  }
+
+  getCardSize() {
+    return 2 + Math.ceil((this._config?.count ?? 6) / 3) * 3;
+  }
+
+  _render(card) {
+    const state = this._hass.states[this._artworkSensor()];
+    card.append(header(this._config.title ?? "Recently shown"));
+    const recent = (state?.attributes.recent ?? []).slice(0, this._config.count);
+    if (!recent.length) {
+      card.append(el("div", "empty", state ? "Nothing has been shown yet." : "Choose the Frame of Mind artwork sensor."));
+      return;
+    }
+    const grid = el("div", "grid");
+    for (const work of recent) {
+      const item = el("div", "item");
+      const picture = thumb(this._hass, work);
+      if (work.id === state.attributes.artwork_id) picture.append(el("span", "now", "On screen"));
+      item.append(picture, el("div", "title", work.title), el("div", "artist", work.artist));
+      item.append(el("div", "when", this._when(work.shown_on)));
+      item.title = `${work.title}, ${work.artist}`;
+      grid.append(item);
+    }
+    card.append(grid);
+  }
+
+  _when(isoDate) {
+    if (!isoDate) return "";
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const day = new Date(y, m - 1, d);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.round((today - day) / 86400000);
+    if (days === 0) return "Today";
+    if (days === 1) return "Yesterday";
+    const language = this._hass.locale?.language ?? this._hass.language;
+    return day.toLocaleDateString(language, { day: "numeric", month: "short", year: days > 300 ? "numeric" : undefined });
+  }
+}
+
+/* ----- up next ---------------------------------------------------------------------------- */
+
+class FrameOfMindUpNextCard extends ListCard {
+  static defaultCount = 5;
+
+  static getConfigForm() {
+    return {
+      schema: [
+        ENTITY_SCHEMA,
+        { name: "title", selector: { text: {} } },
+        { name: "count", selector: { number: { min: 1, max: 20, mode: "box" } } },
+        { name: "show_rules", selector: { boolean: {} } },
+      ],
+      computeLabel: (s) =>
+        ({ entity: "Artwork sensor", title: "Title", count: "Number of works", show_rules: "Rules that shape the choice" })[s.name],
+    };
+  }
+
+  _candidates() {
+    const entities = entryEntities(this._hass, this._artworkSensor());
+    return entities.find((e) => e.translation_key === "candidates")?.entity_id;
+  }
+
+  _stateKey(hass) {
+    const state = hass.states[this._candidates()];
+    return state ? `${state.last_updated}` : "none";
+  }
+
+  getCardSize() {
+    return 2 + (this._config?.count ?? 5);
+  }
+
+  _render(card) {
+    const state = this._hass.states[this._candidates()];
+    const works = state?.attributes.works ?? [];
+    const total = Number(state?.state);
+    const note = Number.isFinite(total) && total ? `from ${total} ${total === 1 ? "work" : "works"}` : undefined;
+    card.append(header(this._config.title ?? "Up next", note));
+    if (!works.length) {
+      card.append(el("div", "empty", state ? "No works fit the settings for the next change." : "Choose the Frame of Mind artwork sensor."));
+      return;
+    }
+    const rows = el("div", "rows");
+    const top = works[0].chance || 1;
+    for (const work of works.slice(0, this._config.count)) {
+      const row = el("div", "row");
+      const text = el("div", "text");
+      text.append(el("div", "title", work.title), el("div", "artist", work.artist));
+      row.append(thumb(this._hass, work), text, el("div", "chance", `${work.chance}%`));
+      const bar = el("div", "bar");
+      const fill = document.createElement("span");
+      fill.style.width = `${Math.max(2, (work.chance / top) * 100)}%`;
+      bar.append(fill);
+      row.append(bar);
+      row.title = `${work.title}, ${work.artist}: ${work.chance}% chance`;
+      rows.append(row);
+    }
+    card.append(rows);
+    if (this._config.show_rules && state.attributes.rules && state.attributes.rules !== "any") {
+      card.append(el("div", "rules", `Shaped by: ${state.attributes.rules}`));
+    }
+  }
+}
+
+/* ----- settings --------------------------------------------------------------------------- */
+
+const GROUPS = {
+  general: { label: "General", match: (k) => GENERAL.includes(k) || CONTENT.includes(k) || k.startsWith("subject_") },
+  occasions: { label: "Occasions", match: (k) => k.startsWith("occasion_") },
+  seasons: { label: "Seasons", match: (k) => k === "season_mode" || k.startsWith("season_") },
+  weather: { label: "Weather", match: (k) => k === "weather_mode" || k.startsWith("weather_") },
+};
+// General settings in the order they are shown; subjects follow, then content.
+const GENERAL = ["rotation", "selection", "palette", "repeat_days"];
+const CONTENT = ["allow_nudity", "allow_violence", "allow_religious", "allow_mythology"];
+const OCCASION_CONTENT = ["occasion_nudity", "occasion_violence", "occasion_religious"];
+
+function settingOrder(key) {
+  if (GENERAL.includes(key)) return GENERAL.indexOf(key);
+  if (key.startsWith("subject_")) return 10;
+  if (CONTENT.includes(key)) return 20 + CONTENT.indexOf(key);
+  if (OCCASION_CONTENT.includes(key)) return 40 + OCCASION_CONTENT.indexOf(key);
+  if (key.endsWith("_mode")) return 0;
+  return 30;
+}
+
+class FrameOfMindSettingsCard extends HTMLElement {
+  static getStubConfig(hass) {
+    return { entity: findArtworkSensor(hass) ?? "" };
+  }
+
+  static getConfigForm() {
+    return {
+      schema: [
+        ENTITY_SCHEMA,
+        { name: "title", selector: { text: {} } },
+        {
+          name: "groups",
+          selector: {
+            select: {
+              multiple: true,
+              options: Object.entries(GROUPS).map(([value, g]) => ({ value, label: g.label })),
+            },
+          },
+        },
+      ],
+      computeLabel: (s) => ({ entity: "Artwork sensor", title: "Title", groups: "Groups" })[s.name],
+    };
+  }
+
+  setConfig(config) {
+    this._config = { groups: Object.keys(GROUPS), ...config };
+    this._built = null;
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._build();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    const sensor = this._config?.entity || findArtworkSensor(hass);
+    const key = entryEntities(hass, sensor)
+      .map((e) => `${e.entity_id}:${hass.states[e.entity_id]?.attributes.friendly_name}`)
+      .join("|");
+    if (key !== this._built) {
+      this._built = key;
+      this._build();
+    } else if (this._card) {
+      this._card.hass = hass;
+    }
+  }
+
+  getCardSize() {
+    return this._card?.getCardSize?.() ?? 12;
+  }
+
+  getGridOptions() {
+    return { columns: 12, min_columns: 6, rows: "auto" };
+  }
+
+  async _build() {
+    if (!this.shadowRoot || !this._config || !this._hass) return;
+    const hass = this._hass;
+    const sensor = this._config.entity || findArtworkSensor(hass);
+    const settings = entryEntities(hass, sensor).filter(
+      (e) => e.translation_key && !e.hidden && Object.values(GROUPS).some((g) => g.match(e.translation_key)),
+    );
+    const rows = [];
+    for (const name of this._config.groups) {
+      const group = GROUPS[name];
+      if (!group) continue;
+      const members = settings
+        .filter((e) => group.match(e.translation_key))
+        .sort((a, b) => settingOrder(a.translation_key) - settingOrder(b.translation_key));
+      if (!members.length) continue;
+      rows.push({ type: "section", label: group.label });
+      rows.push(...members.map((e) => ({ entity: e.entity_id, name: this._name(e) })));
+    }
+    const config = { type: "entities", state_color: true, entities: rows };
+    if (this._config.title !== "") config.title = this._config.title ?? "Frame of Mind settings";
+    if (!rows.length) {
+      config.entities = [{ type: "text", name: "Choose the Frame of Mind artwork sensor.", text: "" }];
+    }
+    const helpers = await window.loadCardHelpers();
+    const card = helpers.createCardElement(config);
+    card.hass = this._hass;
+    this.shadowRoot.innerHTML = "";
+    this.shadowRoot.append(card);
+    this._card = card;
+  }
+
+  /** The setting's own name, without the device name in front of it. */
+  _name(entity) {
+    const hass = this._hass;
+    const full = hass.states[entity.entity_id]?.attributes.friendly_name ?? entity.entity_id;
+    const device = hass.devices?.[entity.device_id];
+    const prefix = device?.name_by_user || device?.name;
+    let name = prefix && full.startsWith(`${prefix} `) ? full.slice(prefix.length + 1) : full;
+    name = name.replace(/^(Season|Weather): /, ""); // older releases put the group in the name
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+}
+
+/* ----- registration ------------------------------------------------------------------------ */
+
+const CARDS = [
+  [TAG, FrameOfMindCard, "Frame of Mind", "The painting on your Frame, with its title, artist, date and description."],
+  ["frame-of-mind-recent-card", FrameOfMindRecentCard, "Frame of Mind: recently shown", "The works shown lately, newest first."],
+  ["frame-of-mind-up-next-card", FrameOfMindUpNextCard, "Frame of Mind: up next", "The works most likely to be chosen next, with their chances."],
+  ["frame-of-mind-settings-card", FrameOfMindSettingsCard, "Frame of Mind: settings", "All settings, grouped as general, occasions, seasons and weather."],
+];
+
+window.customCards = window.customCards || [];
+for (const [tag, element, name, description] of CARDS) {
+  if (customElements.get(tag)) continue;
+  customElements.define(tag, element);
   window.customCards.push({
-    type: TAG,
-    name: "Frame of Mind",
-    description: "The painting on your Frame, with its title, artist, date and description.",
+    type: tag,
+    name,
+    description,
     preview: true,
-    documentationURL: "https://github.com/fjwillemsen/ha_frame_of_mind#dashboard-card",
+    documentationURL: "https://github.com/fjwillemsen/ha_frame_of_mind#dashboard-cards",
   });
 }

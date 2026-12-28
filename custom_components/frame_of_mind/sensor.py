@@ -11,6 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import FrameOfMindConfigEntry
 from .const import DOMAIN
 from .entity import FrameOfMindEntity
+from .manager import artwork_summary
 
 MAX_STATE = 255
 
@@ -26,6 +27,9 @@ async def async_setup_entry(
 
 class ArtworkSensor(FrameOfMindEntity, SensorEntity):
     """The title of the work on screen, with its details as attributes."""
+
+    # The recent works are for the dashboard card; the recorder keeps the history of the state itself.
+    _unrecorded_attributes = frozenset({"recent"})
 
     def __init__(self, manager) -> None:
         super().__init__(manager, "artwork")
@@ -50,6 +54,7 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
             "waiting_for_tv": state.pending,
             "catalogue_size": len(self.manager.works),
             "error": self.manager.last_error,
+            "recent": self.manager.recent(),
         }
         artwork = self.manager.current
         if artwork is None:
@@ -141,7 +146,11 @@ class CandidatesSensor(FrameOfMindEntity, SensorEntity):
         for work_id, chance in sorted(chances.items(), key=lambda item: (-item[1], item[0])):
             artwork = self.manager.works[work_id]
             works.append(
-                {"id": work_id, "title": artwork.title, "artist": artwork.artist, "chance": round(chance * 100, 1)}
+                {
+                    **artwork_summary(artwork),
+                    "chance": round(chance * 100, 1),
+                    "picture": self.manager.thumbnail_url(work_id),
+                }
             )
         return {
             "rules": "; ".join(pool.reasons) or "any",

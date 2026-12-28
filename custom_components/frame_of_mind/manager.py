@@ -42,9 +42,12 @@ from .const import (
     DEFAULT_REPEAT_DAYS,
     DOMAIN,
     FORECAST_INTERVAL,
+    RECENT_COUNT,
     RETRY_INTERVAL,
     SAMSUNG_DOMAIN,
     STORAGE_VERSION,
+    THUMB_KEEP,
+    THUMB_WIDTH,
     TV_KEEP,
 )
 from .forecast import weather_types
@@ -106,6 +109,7 @@ class FrameManager:
         self.pool: Pool | None = None  # what the next choice would be drawn from
         self.everyday_count: int | None = None  # works the settings allow on ordinary days
         self._latest_forecast: frozenset[str] = frozenset()
+        self.thumbs: set[str] = set()  # ids of works with a small copy for the dashboard cards
 
     # ----- set-up ---------------------------------------------------------
 
@@ -117,6 +121,7 @@ class FrameManager:
         if stored:
             self.state = State(**{k: v for k, v in stored.items() if k in State.__dataclass_fields__})
         self._load_settings()
+        self.thumbs = await asyncio.to_thread(_list_thumbs, self._cache / "thumbs")
         self._latest_forecast = await self._forecast()
         await self.async_refresh_catalog()
 
@@ -456,6 +461,7 @@ class FrameManager:
         if content_id:
             try:
                 await self._tv("art_select_image", content_id=content_id, show=True, wake=False)
+                await self._thumbnail(artwork)
                 return
             except HomeAssistantError:
                 self.state.uploads.pop(artwork.id, None)  # gone from the TV; upload again
@@ -468,7 +474,39 @@ class FrameManager:
                 "Frame of Mind will try again when the TV comes back, and every 15 minutes."
             )
         self.state.uploads[artwork.id] = content_id
+        await self._thumbnail(artwork)
         await self._tidy()
+
+    async def _thumbnail(self, artwork: Artwork) -> None:
+        """Keep a small copy of a shown work for the dashboard cards."""
+        if artwork.id in self.thumbs:
+            return
+        try:
+            made = await asyncio.to_thread(
+                _make_thumbnail, self._cache / artwork.file, self._cache / "thumbs", artwork.id, THUMB_WIDTH, THUMB_KEEP
+            )
+        except OSError as err:  # a damaged image or a full disk; the cards then show the colours only
+            _LOGGER.debug("Could not make a small copy of %s: %s", artwork.id, err)
+            return
+        if made is not None:
+            self.thumbs = made
+            self._notify()
+
+    def thumbnail_url(self, artwork_id: str) -> str | None:
+        return f"/local/{DOMAIN}/thumbs/{artwork_id}.jpg" if artwork_id in self.thumbs else None
+
+    def recent(self) -> list[dict[str, Any]]:
+        """The works shown most recently, newest first, with the date each was last shown."""
+        shown = sorted(self.state.history.items(), key=lambda item: item[1], reverse=True)
+        recent = []
+        for work_id, day in shown:
+            artwork = self.works.get(work_id)
+            if artwork is None:
+                continue
+            recent.append({**artwork_summary(artwork), "shown_on": day, "picture": self.thumbnail_url(work_id)})
+            if len(recent) == RECENT_COUNT:
+                break
+        return recent
 
     async def _tv(self, service: str, **data: Any) -> Any:
         return await self.hass.services.async_call(
@@ -532,6 +570,35 @@ def _find(data: Any, key: str) -> Any:
             if found:
                 return found
     return None
+
+
+def artwork_summary(artwork: Artwork) -> dict[str, Any]:
+    """What the dashboard cards show of a work in a list."""
+    colors = [c["hex"] for c in (artwork.data.get("colors") or {}).get("dominant", [])][:4]
+    return {"id": artwork.id, "title": artwork.title, "artist": artwork.artist, "colors": colors}
+
+
+def _list_thumbs(folder: Path) -> set[str]:
+    return {path.stem for path in folder.glob("*.jpg")} if folder.exists() else set()
+
+
+def _make_thumbnail(source: Path, folder: Path, artwork_id: str, width: int, keep: int) -> set[str] | None:
+    """Write a small copy of ``source`` and drop the oldest copies beyond ``keep``; return the ids kept."""
+    from PIL import Image  # noqa: PLC0415  (Pillow ships with Home Assistant; imported only when needed)
+
+    if not source.exists():
+        return None
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{artwork_id}.jpg"
+    temporary = target.with_suffix(".part")
+    with Image.open(source) as image:
+        image.thumbnail((width, width))
+        image.convert("RGB").save(temporary, "JPEG", quality=82, optimize=True)
+    temporary.replace(target)
+    files = sorted(folder.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for path in files[keep:]:
+        path.unlink(missing_ok=True)
+    return {path.stem for path in files[:keep]}
 
 
 def _prune_cache(folder: Path, keep: int, current: str | None) -> None:

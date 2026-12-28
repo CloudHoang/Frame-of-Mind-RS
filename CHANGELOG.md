@@ -10,6 +10,24 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- Three more dashboard cards: *recently shown* (the works shown lately, with
+  small pictures), *up next* (the works most likely to come next, with their
+  chances) and *settings* (every setting, grouped as general, occasions,
+  seasons and weather).
+- The Artwork sensor has a `recent` attribute with the works shown lately, and
+  each work in the Candidates sensor's `works` now has its main colours and,
+  once shown, a small picture.
+
+### Changed
+
+- The settings for occasions, seasons and weather moved to three devices of
+  their own, linked to the main device, so each device's settings list stays
+  short. The season and weather selects are now called *Spring*, *Rain* and so
+  on, as their device already names the group. Existing entity IDs stay the
+  same.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
@@ -45,14 +63,6 @@ new release.
   It is loaded with the integration, so it needs no manual resource.
 - A warning under Settings → Repairs when the settings leave fewer works than
   the repeat window has days (and at least 20), so works would repeat sooner.
-
-### Changed
-
-- The settings for occasions, seasons and weather moved to three devices of
-  their own, linked to the main device, so each device's settings list stays
-  short. The season and weather selects are now called *Spring*, *Rain* and so
-  on, as their device already names the group. Existing entity IDs stay the
-  same.
 
 ### Fixed
 

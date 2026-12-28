@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import pytest
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from PIL import Image
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.frame_of_mind.const import CONF_CATALOG_URL, CONF_CHANGE_TIME, CONF_TV, CONF_WEATHER, DOMAIN
@@ -23,6 +25,13 @@ def auto_enable_custom_integrations(enable_custom_integrations):
     return
 
 
+def _jpeg(shade: int) -> bytes:
+    """A small real JPEG, so the integration can make its small copies for the cards."""
+    buffer = io.BytesIO()
+    Image.new("RGB", (1600, 900), (40 * shade, 80, 120)).save(buffer, "JPEG")
+    return buffer.getvalue()
+
+
 @pytest.fixture
 def catalog(tmp_path: Path) -> Path:
     (tmp_path / "images").mkdir()
@@ -34,7 +43,7 @@ def catalog(tmp_path: Path) -> Path:
         ("cabanel-venus", [], [], True),
         ("bierstadt-yosemite", [], [], False),
     ]:
-        body = wid.encode() * 100
+        body = _jpeg(len(works))
         (tmp_path / "images" / f"{wid}.jpg").write_bytes(body)
         works.append(
             {
@@ -114,6 +123,25 @@ async def test_setup_shows_a_work(hass, catalog, tv, forecast):
     upload = next(c for c in tv if c.service == "art_upload")
     assert upload.data["matte_id"] == "none"
     assert Path(upload.data["file_path"]).exists()
+
+
+async def test_recent_works_and_small_copies(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    first = manager.state.current
+    await manager.async_show("monet-harbour" if first != "monet-harbour" else "bierstadt-yosemite")
+    await hass.async_block_till_done()
+    recent = sensor(hass, entry).attributes["recent"]
+    assert {item["id"] for item in recent} == {first, manager.state.current}
+    for item in recent:
+        assert item["picture"] == f"/local/frame_of_mind/thumbs/{item['id']}.jpg"
+        thumb = Path(hass.config.path("www", "frame_of_mind", "thumbs", f"{item['id']}.jpg"))
+        with Image.open(thumb) as image:
+            assert image.size == (480, 270)
+    works = hass.states.get(
+        er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_candidates")
+    ).attributes["works"]
+    assert all({"id", "title", "artist", "colors", "chance", "picture"} <= set(work) for work in works)
 
 
 async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):

@@ -73,7 +73,7 @@ To get a notification with each new work, import the blueprint:
 See [docs/architecture.md](docs/architecture.md#controls-in-home-assistant)
 for the entities it creates.
 
-## Dashboard card
+## Dashboard cards
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/card-dark.jpg">
@@ -100,6 +100,30 @@ show_favorite: true     # a star to add the work to your favourites
 It shows the painting, optionally hung in a modern or a classical frame, with a museum-style label: title, artist and life dates,
 date and medium, and the description. Tap the picture for the sensor's details,
 or the star to make the work a favourite: favourites are chosen twice as often.
+
+Three more cards come with it, also in the card picker:
+
+```yaml
+# The works shown lately, newest first, as small pictures with the day each was shown.
+type: custom:frame-of-mind-recent-card
+entity: sensor.frame_of_mind_artwork
+count: 6                # up to 12
+
+# The works most likely to be chosen at the next change, with their chances.
+type: custom:frame-of-mind-up-next-card
+entity: sensor.frame_of_mind_artwork
+count: 5
+show_rules: false       # the rules that shape the choice, such as the season
+
+# Every setting in one card, under General, Occasions, Seasons and Weather.
+type: custom:frame-of-mind-settings-card
+entity: sensor.frame_of_mind_artwork
+groups: [general, occasions, seasons, weather]  # leave out the groups you don't need
+```
+
+Works that have been on screen show a small picture; the integration keeps
+those in `/config/www/frame_of_mind/thumbs/`. Works not shown yet appear as
+their main colours.
 
 ## The catalogue
 
