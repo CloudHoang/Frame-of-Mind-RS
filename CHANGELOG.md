@@ -10,32 +10,21 @@ new release.
 
 ## [Unreleased]
 
-### Added
-
-- The Frame of Mind page has *Next artwork*, *Never show this* and *Pick an
-  artwork* below the painting.
-
-### Fixed
-
-- When *up next* was expanded, works further down the list had no picture.
-  Frame of Mind now fetches the small copies of every work the next change
-  could choose.
-- *Recently shown* now lists works shown on the same day in the order they
-  were shown, newest first.
-
-## [0.2.2b1] - 2026-12-28
+## [0.2.2] - 2026-12-28
 
 ### Added
 
-- An *Allow recently shown works again* button, also in the settings card,
-  that lets the works shown lately be chosen again without waiting for the
-  repeat window.
 - Tap a work in the *up next* or *recently shown* card to show it now, or at
   the next change instead of a work chosen by the rules. A work chosen for
   next is shown at the top of *up next*, and the `frame_of_mind.show_next` and
   `frame_of_mind.clear_next` actions do the same from scripts.
 - *Up next* can expand to list every work the next change could choose, and
-  collapse again.
+  collapse again. Frame of Mind fetches the small copies of all of them.
+- An *Allow recently shown works again* button, also in the settings card,
+  that lets the works shown lately be chosen again without waiting for the
+  repeat window.
+- The Frame of Mind page has *Next artwork*, *Never show this* and *Pick an
+  artwork* below the painting.
 
 ### Changed
 
@@ -49,6 +38,8 @@ new release.
   dashboard card, because its image was no longer in Home Assistant's cache.
   Frame of Mind now keeps the image of the work on screen, and the card tries
   again while an image is still on its way.
+- *Recently shown* now lists works shown on the same day in the order they
+  were shown, newest first.
 
 ## [0.2.1] - 2026-12-28
 
@@ -142,8 +133,8 @@ behaviour may still change between 0.x versions.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.2b1...HEAD
-[0.2.2b1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1...v0.2.2b1
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
