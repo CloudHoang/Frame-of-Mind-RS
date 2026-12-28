@@ -35,11 +35,33 @@ CONFLICTS: dict[str, frozenset[str]] = {
     "storm": frozenset({"calm"}),
 }
 
+# Subjects a work can have; each can be switched off.
+SUBJECTS = ("nature", "cityscape", "still_life", "people")
+
+# Tiers of the catalogue: A is the core selection, B and C are chosen less often.
+TIER_WEIGHT: dict[str, float] = {"a": 1.0, "b": 0.5, "c": 0.25}
+
+
+class Selection(StrEnum):
+    """How much of the catalogue takes part."""
+
+    CURATED = "curated"  # tier A only
+    BROAD = "broad"  # tiers A and B
+    EVERYTHING = "everything"  # tiers A, B and C
+
+
+SELECTION_TIERS: dict[Selection, frozenset[str]] = {
+    Selection.CURATED: frozenset({"a"}),
+    Selection.BROAD: frozenset({"a", "b"}),
+    Selection.EVERYTHING: frozenset({"a", "b", "c"}),
+}
+
 # Occasions, with the countries (ISO 3166 codes) whose installations have them on by default.
 # None: on by default everywhere.
 OCCASIONS: dict[str, frozenset[str] | None] = {
     "christmas": None,
     "new_years_eve": None,
+    "easter": frozenset(),  # off by default everywhere
     "kings_day": frozenset({"NL"}),
     "independence_day": frozenset({"US"}),
     "bastille_day": frozenset({"FR"}),
@@ -67,8 +89,12 @@ class Work:
     weather: frozenset[str] = frozenset()
     nudity: bool = False
     violence: bool = False
+    religious: bool = False
+    mythology: bool = False
     topical: bool = False  # only shown when its weather is forecast
     occasions: frozenset[str] = frozenset()  # only shown on these occasions
+    subjects: frozenset[str] = frozenset()
+    tier: str = "a"
 
     @classmethod
     def from_catalog(cls, entry: Mapping) -> Work:
@@ -80,8 +106,12 @@ class Work:
             weather=frozenset(tags.get("weather", ())),
             nudity=bool(content.get("nudity")),
             violence=bool(content.get("violence")),
+            religious=bool(content.get("religious")),
+            mythology=bool(content.get("mythology")),
             topical=bool(tags.get("topical")),
             occasions=frozenset(tags.get("occasions", ())),
+            subjects=frozenset(tags.get("subjects", ())),
+            tier=entry.get("tier", "a"),
         )
 
 
@@ -96,9 +126,14 @@ class Settings:
     repeat_days: int = 60
     allow_nudity: bool = False
     allow_violence: bool = False
+    allow_religious: bool = False
+    allow_mythology: bool = True
     occasions: dict[str, bool] = field(default_factory=lambda: dict.fromkeys(OCCASIONS, False))
     occasion_nudity: bool = False  # allow nudity in occasion works on their day
     occasion_violence: bool = False
+    occasion_religious: bool = True  # a nativity at Christmas, even with religious works off
+    selection: Selection = Selection.BROAD
+    subjects: dict[str, bool] = field(default_factory=lambda: dict.fromkeys(SUBJECTS, True))
 
     @classmethod
     def occasion_defaults(cls, country: str | None) -> dict[str, bool]:
@@ -115,9 +150,25 @@ class Choice:
     pool_size: int
 
 
+def easter_sunday(year: int) -> dt.date:
+    """Easter Sunday in the Gregorian calendar (the anonymous Gregorian algorithm)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    wd = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 19 * wd) // 433
+    month = (h + wd - 7 * m + 90) // 25
+    return dt.date(year, month, (h + wd - 7 * m + 33 * month + 19) % 32)
+
+
 def occasions_on(day: dt.date, country: str | None = None) -> frozenset[str]:
     """Return the occasions that fall on a date, in a country where the date depends on it."""
     found = set()
+    # Easter runs from Good Friday to Easter Monday.
+    if -2 <= (day - easter_sunday(day.year)).days <= 1:
+        found.add("easter")
     if day.month == 12 and 24 <= day.day <= 26:
         found.add("christmas")
     if day.month == 12 and day.day == 31:
@@ -187,8 +238,16 @@ def candidates(
     never_weather = {w for w, p in settings.weather.items() if p is Preference.NEVER}
 
     # 1. Never always wins, and so do the content rules.
+    tiers = SELECTION_TIERS[Selection(settings.selection)]
+    hidden_subjects = {s for s, on in settings.subjects.items() if not on}
     base = [
-        w for w in works if w.id not in excluded and not (w.seasons & never_seasons) and not (w.weather & never_weather)
+        w
+        for w in works
+        if w.id not in excluded
+        and not (w.seasons & never_seasons)
+        and not (w.weather & never_weather)
+        and w.tier in tiers
+        and not (w.subjects & hidden_subjects)
     ]
 
     # 2. On an occasion, its works take over. Their day may relax the content rules.
@@ -200,13 +259,21 @@ def candidates(
             if w.occasions & today_occasions
             and (settings.allow_nudity or settings.occasion_nudity or not w.nudity)
             and (settings.allow_violence or settings.occasion_violence or not w.violence)
+            and (settings.allow_religious or settings.occasion_religious or not w.religious)
+            and (settings.allow_mythology or not w.mythology)
         ]
         if festive:
             names = sorted({o for w in festive for o in w.occasions & today_occasions})
-            return _unrepeated(festive, [1.0] * len(festive), names, history, today, settings.repeat_days)
+            weights = [TIER_WEIGHT.get(w.tier, 1.0) for w in festive]
+            return _unrepeated(festive, weights, names, history, today, settings.repeat_days)
 
     allowed = [
-        w for w in base if (settings.allow_nudity or not w.nudity) and (settings.allow_violence or not w.violence)
+        w
+        for w in base
+        if (settings.allow_nudity or not w.nudity)
+        and (settings.allow_violence or not w.violence)
+        and (settings.allow_religious or not w.religious)
+        and (settings.allow_mythology or not w.mythology)
     ]
     if not allowed:
         return None
@@ -229,7 +296,7 @@ def candidates(
 
     # 4. Weather adjusts the odds and leaves out contradictions. Topical works
     #    (a rainy street, a thunderstorm) only appear when their weather is forecast.
-    weights = [1.0] * len(pool)
+    active: set[str] = set()
     if settings.weather_mode:
         active = (set(forecast) | {t for t, p in settings.weather.items() if p is Preference.ALWAYS}) - never_weather
         untopical = [w for w in pool if not w.topical or w.weather & active]
@@ -239,7 +306,8 @@ def candidates(
             fitting = [w for w in pool if not any(CONFLICTS.get(tag, frozenset()) & active for tag in w.weather)]
             if fitting:
                 pool = fitting
-            weights = [MATCH_WEIGHT if w.weather & active else 1.0 for w in pool]
+    # B and C works are chosen less often; a work matching the forecast more often.
+    weights = [TIER_WEIGHT.get(w.tier, 1.0) * (MATCH_WEIGHT if w.weather & active else 1.0) for w in pool]
 
     return _unrepeated(pool, weights, reasons, history, today, settings.repeat_days)
 

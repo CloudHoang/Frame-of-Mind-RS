@@ -26,6 +26,7 @@ PUBLIC_KEYS = (
     "dimensions_cm",
     "collection",
     "colors",
+    "tier",
     "tags",
     "content",
     "description",

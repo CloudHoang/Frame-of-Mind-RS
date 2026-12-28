@@ -50,8 +50,9 @@ hot and clear night.
 ### Rules
 
 1. **Never always wins.** A work tagged with a season or weather type set to
-   *Never* is not chosen, whatever else applies. Nor is a hidden work, or a
-   work with nudity or violence unless it is allowed.
+   *Never* is not chosen, whatever else applies. Nor is a hidden work, a work
+   with nudity, violence, a religious subject or mythology unless it is allowed, a work with any subject whose
+   switch is off, or a work whose tier is outside the *Selection* setting.
 2. **Occasions take over.** On an occasion that is switched on, the pool holds
    only that occasion's works, and the season and weather rules are skipped.
    On those days, *Show nudity on occasions* and *Show violence on occasions*
@@ -76,11 +77,17 @@ hot and clear night.
 6. **Hand-picked works win.** A work you choose manually is shown until the
    next daily change.
 
+Tiers and weights: within the pool, a tier A work has weight 1, tier B 0.5 and
+tier C 0.25, multiplied by 5 when the work matches the forecast. *Selection*
+sets which tiers take part: *Curated* (A), *Broad* (A and B, the default) or
+*Everything* (A, B and C).
+
 Occasions and their days:
 
 | Occasion | Day |
 |---|---|
 | Christmas | 24–26 December |
+| Easter | Good Friday to Easter Monday |
 | New Year's Eve | 31 December |
 | King's Day | 27 April, or 26 April when the 27th is a Sunday |
 | Fourth of July | 4 July |
@@ -122,7 +129,11 @@ evening) is mapped as follows:
 | Switch *Daily change* | Pause or resume the daily change. |
 | Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
 | Switches *Show nudity*, *Show violence* | Off by default. Allow works marked with nudity or violence to be chosen. A work you pick by hand is always shown. |
-| Switches *Christmas*, *New Year's Eve*, *King's Day*, *Fourth of July*, *Bastille Day*, *Armistice Day*, *WWII remembrance* | Show the occasion's works on its day. Christmas and New Year's Eve are on by default everywhere; the others only when Home Assistant's country is one that marks the day: King's Day in NL, the Fourth of July in the US, Bastille Day in FR, Armistice Day in AU, BE, CA, FR, GB and NZ, WWII remembrance in BE, FR, GB and NL. |
+| Select *Selection* | *Curated* (tier A only), *Broad* (A and B; the default) or *Everything* (A, B and C). B and C works are chosen less often than A. |
+| Switches *Show nature*, *Show cityscapes*, *Show still lifes*, *Show people in the foreground* | On by default. A work with any subject switched off is left out, on occasions too. |
+| Switches *Show religious works*, *Show mythology* | Religious works are off by default, mythology on. Like the nudity and violence switches, they hold back works marked with that content. |
+| Switch *Show religious works on occasions* | On by default. On an occasion, allow religious works for that occasion, such as a nativity at Christmas. |
+| Switches *Christmas*, *Easter*, *New Year's Eve*, *King's Day*, *Fourth of July*, *Bastille Day*, *Armistice Day*, *WWII remembrance* | Show the occasion's works on its day. Christmas and New Year's Eve are on by default everywhere, Easter nowhere; the others only when Home Assistant's country is one that marks the day: King's Day in NL, the Fourth of July in the US, Bastille Day in FR, Armistice Day in AU, BE, CA, FR, GB and NZ, WWII remembrance in BE, FR, GB and NL. |
 | Switches *Show nudity on occasions*, *Show violence on occasions* | Off by default. On an occasion, allow such content in that occasion's works, such as *Liberty Leading the People* on Bastille Day. |
 | Selects *Season: …*, *Weather: …* | Auto, Always or Never for each season and weather type. |
 | Number *Do not repeat within* | Days before a work may come back. |

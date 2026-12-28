@@ -46,7 +46,19 @@ from .const import (
     TV_KEEP,
 )
 from .forecast import weather_types
-from .selection import SEASONS, WEATHER_TYPES, Pool, Preference, Settings, Work, candidates, choose, season_for
+from .selection import (
+    SEASONS,
+    SUBJECTS,
+    WEATHER_TYPES,
+    Pool,
+    Preference,
+    Selection,
+    Settings,
+    Work,
+    candidates,
+    choose,
+    season_for,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -149,6 +161,8 @@ class FrameManager:
             repeat_days=raw.get("repeat_days", DEFAULT_REPEAT_DAYS),
             allow_nudity=raw.get("allow_nudity", False),
             allow_violence=raw.get("allow_violence", False),
+            allow_religious=raw.get("allow_religious", False),
+            allow_mythology=raw.get("allow_mythology", True),
             # A new occasion, or a new installation, starts with the default for this country.
             occasions={
                 name: raw.get("occasions", {}).get(name, default)
@@ -156,11 +170,16 @@ class FrameManager:
             },
             occasion_nudity=raw.get("occasion_nudity", False),
             occasion_violence=raw.get("occasion_violence", False),
+            occasion_religious=raw.get("occasion_religious", True),
+            selection=Selection(raw.get("selection", Selection.BROAD.value)),
+            subjects={name: raw.get("subjects", {}).get(name, True) for name in SUBJECTS},
         )
 
     async def async_update_settings(self, **changes: Any) -> None:
         """Change settings: season_mode, weather_mode, repeat_days, allow_nudity, allow_violence,
-        occasion_nudity, occasion_violence, season=(name, pref), weather=(name, pref), occasion=(name, on)."""
+        allow_religious, allow_mythology, occasion_nudity, occasion_violence, occasion_religious, selection,
+        season=(name, pref), weather=(name, pref),
+        occasion=(name, on), subject=(name, on)."""
         if "season" in changes:
             name, pref = changes.pop("season")
             self.settings.seasons[name] = Preference(pref)
@@ -170,6 +189,11 @@ class FrameManager:
         if "occasion" in changes:
             name, on = changes.pop("occasion")
             self.settings.occasions[name] = on
+        if "subject" in changes:
+            name, on = changes.pop("subject")
+            self.settings.subjects[name] = on
+        if "selection" in changes:
+            changes["selection"] = Selection(changes["selection"])
         for key, value in changes.items():
             setattr(self.settings, key, value)
         if "weather_mode" in changes:
@@ -180,9 +204,14 @@ class FrameManager:
             "repeat_days": self.settings.repeat_days,
             "allow_nudity": self.settings.allow_nudity,
             "allow_violence": self.settings.allow_violence,
+            "allow_religious": self.settings.allow_religious,
+            "allow_mythology": self.settings.allow_mythology,
             "occasion_nudity": self.settings.occasion_nudity,
             "occasion_violence": self.settings.occasion_violence,
+            "occasion_religious": self.settings.occasion_religious,
             "occasions": dict(self.settings.occasions),
+            "selection": self.settings.selection.value,
+            "subjects": dict(self.settings.subjects),
             "seasons": {k: v.value for k, v in self.settings.seasons.items()},
             "weather": {k: v.value for k, v in self.settings.weather.items()},
         }

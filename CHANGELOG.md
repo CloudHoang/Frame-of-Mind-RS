@@ -21,6 +21,20 @@ new release.
   on other days they are left out. Each occasion has a switch; the national
   days are on by default in their own country. *Show nudity on occasions* and
   *Show violence on occasions* allow such content in occasion works on their day.
+- Easter, from Good Friday to Easter Monday; off by default.
+- Subjects: nature, cityscapes, still lifes and people in the foreground, each
+  with a switch. A work with any subject switched off is left out.
+- *Show religious works* (off by default) and *Show mythology* (on), which work
+  like the nudity and violence switches, and *Show religious works on
+  occasions* (on, so Christmas keeps its nativities).
+- Catalogue tiers and a *Selection* setting: *Curated* (tier A), *Broad*
+  (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
+  less often than A.
+
+### Fixed
+
+- With weather mode on and no forecast, a topical work could make the daily
+  choice fail.
 
 ## [0.1.0] - 2026-12-28
 

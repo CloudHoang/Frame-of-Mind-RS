@@ -61,14 +61,18 @@ colors:                        # filled in by `fom analyze`
     - {hex: '#9aa3a1', share: 0.31}
   brightness: 0.62             # mean lightness, 0 dark to 1 light
   warmth: -0.08                # -1 cool (blue) to 1 warm (yellow/orange)
+tier: a                        # a, b or c
 tags:
   seasons: [winter]            # empty: suits any season
   weather: [freezing]          # empty: neutral
   topical: false               # optional; true: only when this weather is forecast
   occasions: []                # e.g. [christmas]: only on that day; empty: none
+  subjects: [nature]           # at least one; see below
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:                   # optional; one short paragraph per language
   en: ...
@@ -113,8 +117,24 @@ weather and looks out of place otherwise, such as umbrellas in the rain. It is
 then shown only when one of its weather types is forecast. Use it sparingly: a
 snowy landscape suits any winter day, so it should not be topical.
 
+**Tier.** `a` for the core selection; `b` and `c` for works that are good but
+not at that level. B works are chosen half as often as A works, C works a
+quarter as often, and the *Selection* setting can leave them out altogether.
+
+**Subjects.** Every work has at least one subject, and the user can switch
+each off; a work with any subject switched off is not shown.
+
+| Subject | Use for |
+|---|---|
+| `nature` | Landscapes, seascapes, skies, gardens |
+| `cityscape` | Towns, streets, squares, buildings and harbours seen as places |
+| `still_life` | Flowers, fruit, objects on a table |
+| `people` | People in the foreground: portraits, genre scenes, figures that carry the picture |
+
+Small figures in a landscape do not make it `people`.
+
 **Occasions.** Tag a work with an occasion (`christmas`, `new_years_eve`,
-`kings_day`, `independence_day`, `bastille_day`, `armistice_day`,
+`easter`, `kings_day`, `independence_day`, `bastille_day`, `armistice_day`,
 `ww2_remembrance`) when it is made for that day,
 such as a nativity scene or *Washington Crossing the Delaware*. It is then
 shown only on that day, and never on others. Leave a merely wintry scene
@@ -127,7 +147,13 @@ work shows nudity or violence.
 in small figures. Such works may be in the catalogue, but they are left out
 unless the user turns on the *Show nudity* or *Show violence* switch. Each
 switch only covers its own flag: a work marked with both is shown only when
-both are on.
+both are on. Set `religious` for biblical
+scenes and saints, and `mythology` for classical myth and literature such as
+Orpheus or Tasso's Armida. Religious works are left out unless the user turns
+on *Show religious works* (or, on an occasion, *Show religious works on
+occasions*); mythology is shown unless *Show mythology* is off. A biblical
+subject in a landscape, like a Flight into Egypt, is `religious` with the
+subject `nature`.
 
 ## Rejected works
 

@@ -11,7 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import FrameOfMindConfigEntry
 from .entity import FrameOfMindEntity
-from .selection import OCCASIONS
+from .selection import OCCASIONS, SUBJECTS
 
 
 async def async_setup_entry(
@@ -25,9 +25,13 @@ async def async_setup_entry(
             ModeSwitch(manager, "weather_mode"),
             ModeSwitch(manager, "allow_nudity"),
             ModeSwitch(manager, "allow_violence"),
+            ModeSwitch(manager, "allow_religious"),
+            ModeSwitch(manager, "allow_mythology"),
             ModeSwitch(manager, "occasion_nudity"),
             ModeSwitch(manager, "occasion_violence"),
+            ModeSwitch(manager, "occasion_religious"),
             *(OccasionSwitch(manager, name) for name in OCCASIONS),
+            *(SubjectSwitch(manager, name) for name in SUBJECTS),
         ]
     )
 
@@ -47,7 +51,7 @@ class RotationSwitch(FrameOfMindEntity, SwitchEntity):
 
 
 class ModeSwitch(FrameOfMindEntity, SwitchEntity):
-    """A setting that is on or off: season mode, weather mode, nudity, violence."""
+    """A setting that is on or off: season mode, weather mode, and which content may be shown."""
 
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -84,3 +88,23 @@ class OccasionSwitch(FrameOfMindEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.manager.async_update_settings(occasion=(self._name, False))
+
+
+class SubjectSwitch(FrameOfMindEntity, SwitchEntity):
+    """Allow works with this subject. A work with any subject switched off is left out."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, manager, name: str) -> None:
+        super().__init__(manager, f"subject_{name}")
+        self._name = name
+
+    @property
+    def is_on(self) -> bool:
+        return self.manager.settings.subjects.get(self._name, True)
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self.manager.async_update_settings(subject=(self._name, True))
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self.manager.async_update_settings(subject=(self._name, False))

@@ -5,7 +5,7 @@
   "description": "One artwork in the Frame of Mind catalogue. See docs/catalog.md for the meaning of each field.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "id", "title", "artist", "date", "rights", "image", "tags", "content", "review"],
+  "required": ["schema_version", "id", "title", "artist", "date", "rights", "image", "tier", "tags", "content", "review"],
   "properties": {
     "schema_version": { "const": 1 },
     "id": {
@@ -136,10 +136,14 @@
         "warmth": { "type": "number", "minimum": -1, "maximum": 1, "description": "-1 = cool/blue, +1 = warm/yellow-red." }
       }
     },
+    "tier": {
+      "description": "Curation tier: a is the core selection; b and c are chosen less often and can be left out with the Selection setting.",
+      "enum": ["a", "b", "c"]
+    },
     "tags": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["seasons", "weather", "occasions"],
+      "required": ["seasons", "weather", "occasions", "subjects"],
       "properties": {
         "seasons": {
           "description": "Seasons the work suits. Empty = any season.",
@@ -161,6 +165,7 @@
             "enum": [
               "christmas",
               "new_years_eve",
+              "easter",
               "kings_day",
               "independence_day",
               "bastille_day",
@@ -168,6 +173,13 @@
               "ww2_remembrance"
             ]
           }
+        },
+        "subjects": {
+          "description": "What the work shows. Each subject can be switched off; a work with any subject switched off is left out.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": { "enum": ["nature", "cityscape", "still_life", "people"] }
         },
         "topical": {
           "description": "The work is about its weather: show it only when one of its weather types is forecast (or set to Always).",
@@ -178,10 +190,12 @@
     "content": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["nudity", "violence"],
+      "required": ["nudity", "violence", "religious", "mythology"],
       "properties": {
         "nudity": { "type": "boolean" },
         "violence": { "type": "boolean" },
+        "religious": { "type": "boolean", "description": "Biblical scenes and saints." },
+        "mythology": { "type": "boolean", "description": "Classical myth and literature, such as Orpheus or Tasso's Armida." },
         "notes": { "type": ["string", "null"] }
       }
     },

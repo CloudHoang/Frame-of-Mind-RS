@@ -116,6 +116,30 @@
       },
       "occasion_ww2_remembrance": {
         "name": "WWII remembrance"
+      },
+      "subject_nature": {
+        "name": "Show nature"
+      },
+      "subject_cityscape": {
+        "name": "Show cityscapes"
+      },
+      "subject_still_life": {
+        "name": "Show still lifes"
+      },
+      "subject_people": {
+        "name": "Show people in the foreground"
+      },
+      "occasion_easter": {
+        "name": "Easter"
+      },
+      "allow_religious": {
+        "name": "Show religious works"
+      },
+      "allow_mythology": {
+        "name": "Show mythology"
+      },
+      "occasion_religious": {
+        "name": "Show religious works on occasions"
       }
     },
     "number": {
@@ -237,6 +261,14 @@
           "auto": "Auto",
           "always": "Always",
           "never": "Never"
+        }
+      },
+      "selection": {
+        "name": "Selection",
+        "state": {
+          "curated": "Curated",
+          "broad": "Broad",
+          "everything": "Everything"
         }
       }
     }

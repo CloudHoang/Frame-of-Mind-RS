@@ -76,6 +76,36 @@
       },
       "occasion_ww2_remembrance": {
         "default": "mdi:candle"
+      },
+      "subject_nature": {
+        "default": "mdi:pine-tree-variant"
+      },
+      "subject_cityscape": {
+        "default": "mdi:city-variant"
+      },
+      "subject_still_life": {
+        "default": "mdi:fruit-pear"
+      },
+      "subject_people": {
+        "default": "mdi:account-group"
+      },
+      "occasion_easter": {
+        "default": "mdi:egg-easter"
+      },
+      "allow_religious": {
+        "default": "mdi:church-outline",
+        "state": {
+          "on": "mdi:church"
+        }
+      },
+      "allow_mythology": {
+        "default": "mdi:pillar"
+      },
+      "occasion_religious": {
+        "default": "mdi:church-outline",
+        "state": {
+          "on": "mdi:church"
+        }
       }
     },
     "number": {
@@ -86,6 +116,9 @@
     "select": {
       "artwork_select": {
         "default": "mdi:palette"
+      },
+      "selection": {
+        "default": "mdi:star-box-multiple-outline"
       }
     }
   },

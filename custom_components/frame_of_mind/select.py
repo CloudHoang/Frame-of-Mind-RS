@@ -1,4 +1,4 @@
-"""Selects: pick a work by hand, and Auto/Always/Never per season and weather type."""
+"""Selects: pick a work by hand, how much of the catalogue to use, and Auto/Always/Never per season and weather type."""
 
 from __future__ import annotations
 
@@ -9,14 +9,14 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import FrameOfMindConfigEntry
 from .entity import FrameOfMindEntity
-from .selection import SEASONS, WEATHER_TYPES, Preference
+from .selection import SEASONS, WEATHER_TYPES, Preference, Selection
 
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: FrameOfMindConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     manager = entry.runtime_data
-    entities: list[SelectEntity] = [ArtworkSelect(manager, "artwork_select")]
+    entities: list[SelectEntity] = [ArtworkSelect(manager, "artwork_select"), SelectionSelect(manager, "selection")]
     entities += [PreferenceSelect(manager, "season", name) for name in SEASONS]
     entities += [PreferenceSelect(manager, "weather", name) for name in WEATHER_TYPES]
     async_add_entities(entities)
@@ -65,3 +65,17 @@ class PreferenceSelect(FrameOfMindEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         await self.manager.async_update_settings(**{self._kind: (self._name, option)})
+
+
+class SelectionSelect(FrameOfMindEntity, SelectEntity):
+    """Curated (tier A), Broad (A and B) or Everything (A, B and C)."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = [s.value for s in Selection]
+
+    @property
+    def current_option(self) -> str:
+        return self.manager.settings.selection.value
+
+    async def async_select_option(self, option: str) -> None:
+        await self.manager.async_update_settings(selection=option)

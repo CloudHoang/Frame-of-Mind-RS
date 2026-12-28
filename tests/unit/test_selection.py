@@ -3,7 +3,17 @@ import random
 
 import pytest
 
-from frame_of_mind.selection import Preference, Settings, Work, candidates, choose, occasions_on, season_for
+from frame_of_mind.selection import (
+    Preference,
+    Selection,
+    Settings,
+    Work,
+    candidates,
+    choose,
+    easter_sunday,
+    occasions_on,
+    season_for,
+)
 
 TODAY = dt.date(2027, 1, 15)
 
@@ -275,6 +285,7 @@ def test_occasion_defaults_by_country():
     assert nl == {
         "christmas": True,
         "new_years_eve": True,
+        "easter": False,
         "kings_day": True,
         "independence_day": False,
         "bastille_day": False,
@@ -283,3 +294,84 @@ def test_occasion_defaults_by_country():
     }
     assert Settings.occasion_defaults(None)["kings_day"] is False
     assert Settings.occasion_defaults("US")["independence_day"] is True
+
+
+@pytest.mark.parametrize(
+    ("year", "expected"),
+    [
+        (2024, dt.date(2024, 3, 31)),
+        (2025, dt.date(2025, 4, 20)),
+        (2027, dt.date(2027, 3, 28)),
+        (2038, dt.date(2038, 4, 25)),
+    ],
+)
+def test_easter_sunday(year, expected):
+    assert easter_sunday(year) == expected
+
+
+def test_easter_runs_from_good_friday_to_easter_monday():
+    days = [dt.date(2027, 3, 25) + dt.timedelta(days=n) for n in range(6)]  # Thursday to Tuesday
+    assert ["easter" in occasions_on(d) for d in days] == [False, True, True, True, True, False]
+
+
+def tiered_works():
+    return [Work("a1", tier="a"), Work("b1", tier="b"), Work("c1", tier="c")]
+
+
+def test_selection_limits_the_tiers():
+    def pool(sel):
+        return ids(candidates(tiered_works(), Settings(selection=sel), today=TODAY, season="winter"))
+
+    assert pool(Selection.CURATED) == {"a1"}
+    assert pool(Selection.BROAD) == {"a1", "b1"}
+    assert pool(Selection.EVERYTHING) == {"a1", "b1", "c1"}
+
+
+def test_lower_tiers_are_chosen_less_often():
+    chances = candidates(
+        tiered_works(), Settings(selection=Selection.EVERYTHING), today=TODAY, season="winter"
+    ).chances()
+    assert chances["a1"] == pytest.approx(2 * chances["b1"]) == pytest.approx(4 * chances["c1"])
+
+
+def test_any_subject_switched_off_hides_the_work():
+    works = [
+        Work("harbour", subjects=frozenset({"cityscape", "people"})),
+        Work("meadow", subjects=frozenset({"nature"})),
+        Work("portrait", subjects=frozenset({"people"})),
+    ]
+    s = Settings()
+    s.subjects["cityscape"] = False
+    assert ids(candidates(works, s, today=TODAY, season="winter")) == {"meadow", "portrait"}
+    s.subjects["people"] = False
+    assert ids(candidates(works, s, today=TODAY, season="winter")) == {"meadow"}
+
+
+def test_religious_works_are_off_by_default_and_mythology_on():
+    works = [Work("altarpiece", religious=True), Work("orpheus", mythology=True), Work("meadow")]
+    assert ids(candidates(works, Settings(), today=TODAY, season="winter")) == {"orpheus", "meadow"}
+    s = Settings(allow_religious=True, allow_mythology=False)
+    assert ids(candidates(works, s, today=TODAY, season="winter")) == {"altarpiece", "meadow"}
+
+
+def test_religious_works_on_occasions():
+    works = [
+        Work("nativity", occasions=frozenset({"christmas"}), religious=True),
+        Work("tree", occasions=frozenset({"christmas"})),
+    ]
+    day = dt.date(2026, 12, 25)
+    s = Settings(occasions={"christmas": True})
+    assert ids(candidates(works, s, today=day, season="winter")) == {"nativity", "tree"}  # on by default
+    s.occasion_religious = False
+    assert ids(candidates(works, s, today=day, season="winter")) == {"tree"}
+    s.occasion_religious = True
+    # Not on other days.
+    assert "nativity" not in ids(candidates(works, s, today=dt.date(2026, 12, 28), season="winter"))
+
+
+def test_topical_work_without_a_forecast_does_not_break_the_choice():
+    works = [Work("rainy-street", weather=frozenset({"rain"}), topical=True), Work("harbour"), Work("field")]
+    pool = candidates(works, Settings(), today=TODAY, season="winter")
+    assert ids(pool) == {"harbour", "field"}
+    assert len(pool.weights) == len(pool.works)
+    assert choose(works, Settings(), today=TODAY, season="winter") is not None

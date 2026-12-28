@@ -252,3 +252,24 @@ async def test_occasion_switches(hass, catalog, tv, forecast):
     await hass.services.async_call("switch", "turn_off", {"entity_id": switch("occasion_christmas")}, blocking=True)
     assert manager.settings.occasions["christmas"] is False
     assert manager.state.settings["occasions"]["christmas"] is False
+
+
+async def test_selection_and_subject_settings(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    registry = er.async_get(hass)
+    select = registry.async_get_entity_id("select", DOMAIN, f"{entry.entry_id}_selection")
+    assert hass.states.get(select).state == "broad"
+    await hass.services.async_call("select", "select_option", {"entity_id": select, "option": "curated"}, blocking=True)
+    assert manager.state.settings["selection"] == "curated"
+
+    switch = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_subject_people")
+    assert hass.states.get(switch).state == "on"
+    await hass.services.async_call("switch", "turn_off", {"entity_id": switch}, blocking=True)
+    assert manager.settings.subjects["people"] is False
+    assert manager.state.settings["subjects"]["people"] is False
+
+    religious = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_allow_religious")
+    assert hass.states.get(religious).state == "off"
+    easter = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_occasion_easter")
+    assert hass.states.get(easter).state == "off"
