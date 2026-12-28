@@ -88,6 +88,7 @@ class State:
     uploads: dict[str, str] = field(default_factory=dict)  # id -> TV content id, oldest first
     hidden: list[str] = field(default_factory=list)
     forgotten: list[str] = field(default_factory=list)  # shown works the repeat window ignores, until shown again
+    queued: str | None = None  # chosen by hand to be shown at the next change
     favorites: list[str] = field(default_factory=list)  # starred by the user; treated as tier S
     unfavorites: list[str] = field(default_factory=list)  # tier S works the user unstarred; treated as tier A
     settings: dict[str, Any] = field(default_factory=dict)
@@ -397,6 +398,11 @@ class FrameManager:
             raise HomeAssistantError("The Frame of Mind catalogue is not loaded")
         forecast = await self._forecast()
         self._latest_forecast = forecast
+        queued = self.state.queued
+        if queued in self.works and queued not in self.state.hidden:
+            self.state.forecast = sorted(forecast)
+            await self.async_show(queued, manual=False, reason="chosen in advance")
+            return
         choice = choose(**self._rules(forecast))
         if choice is None:
             raise HomeAssistantError("No artwork is allowed by the current settings")
@@ -429,10 +435,19 @@ class FrameManager:
             await self.async_set_favorite(artwork_id, False)
         if artwork_id not in self.state.hidden:
             self.state.hidden.append(artwork_id)
+        if self.state.queued == artwork_id:
+            self.state.queued = None
         if self.state.current == artwork_id:
             await self.async_next()
         else:
             await self._save()
+
+    async def async_set_next(self, artwork_id: str | None) -> None:
+        """Show this work at the next change instead of choosing one, or with None choose by the rules again."""
+        if artwork_id is not None and artwork_id not in self.works:
+            raise HomeAssistantError(f"Unknown artwork {artwork_id}")
+        self.state.queued = artwork_id
+        await self._save()
 
     # ----- showing --------------------------------------------------------------
 
@@ -450,6 +465,8 @@ class FrameManager:
         self.state.history[artwork_id] = today
         if artwork_id in self.state.forgotten:
             self.state.forgotten.remove(artwork_id)
+        if self.state.queued == artwork_id:
+            self.state.queued = None
         await self._save()
         await self._push()
 
@@ -558,6 +575,8 @@ class FrameManager:
         """Works the cards list without a small copy yet: the recent ones and the likeliest next ones."""
         recent = sorted(self.state.history.items(), key=lambda item: item[1], reverse=True)[:RECENT_COUNT]
         ids = [work_id for work_id, _day in recent]
+        if self.state.queued:
+            ids.append(self.state.queued)
         if self.pool:
             chances = self.pool.chances()
             ids += sorted(chances, key=lambda work_id: -chances[work_id])[:UP_NEXT_THUMBS]
@@ -588,6 +607,13 @@ class FrameManager:
 
     def thumbnail_url(self, artwork_id: str) -> str | None:
         return f"/local/{DOMAIN}/thumbs/{artwork_id}.jpg" if artwork_id in self.thumbs else None
+
+    def queued(self) -> dict[str, Any] | None:
+        """The work chosen to be shown at the next change, if any."""
+        artwork = self.works.get(self.state.queued) if self.state.queued else None
+        if artwork is None:
+            return None
+        return {**artwork_summary(artwork), "picture": self.thumbnail_url(artwork.id)}
 
     def recent(self) -> list[dict[str, Any]]:
         """The works shown most recently, newest first, with the date each was last shown."""

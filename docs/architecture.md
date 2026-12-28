@@ -158,9 +158,14 @@ settings in one list, and with some 45 settings that list was hard to read.
 The main device keeps the general settings: the daily change, selection,
 palette, subjects, content and repeat window.
 
-Four actions do the same from scripts: `frame_of_mind.show`,
-`frame_of_mind.hide`, `frame_of_mind.favorite` and `frame_of_mind.unfavorite`,
-each taking an `artwork_id`.
+Actions do the same from scripts: `frame_of_mind.show`, `frame_of_mind.hide`,
+`frame_of_mind.favorite`, `frame_of_mind.unfavorite` and
+`frame_of_mind.show_next` each take an `artwork_id`;
+`frame_of_mind.clear_next` takes none. `show_next` sets the work the next
+change shows instead of choosing one by the rules: the daily change or
+*Next artwork*, whichever comes first. The Artwork sensor's `next` attribute
+holds that work, and the *up next* card shows it at the top. In the *up next*
+and *recently shown* cards, tapping a work offers to show it now or next.
 
 The blueprint in `blueprints/automation/frame_of_mind/` sends a notification
 with the title and description of each new work, with *Skip* and *Never show

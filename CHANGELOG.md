@@ -15,6 +15,12 @@ new release.
 - An *Allow recently shown works again* button, also in the settings card,
   that lets the works shown lately be chosen again without waiting for the
   repeat window.
+- Tap a work in the *up next* or *recently shown* card to show it now, or at
+  the next change instead of a work chosen by the rules. A work chosen for
+  next is shown at the top of *up next*, and the `frame_of_mind.show_next` and
+  `frame_of_mind.clear_next` actions do the same from scripts.
+- *Up next* can expand to list every work the next change could choose, and
+  collapse again.
 
 ### Changed
 

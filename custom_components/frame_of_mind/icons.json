@@ -146,6 +146,12 @@
     },
     "unfavorite": {
       "service": "mdi:star-off-outline"
+    },
+    "show_next": {
+      "service": "mdi:image-move"
+    },
+    "clear_next": {
+      "service": "mdi:image-off-outline"
     }
   }
 }

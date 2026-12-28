@@ -24,6 +24,7 @@ type FrameOfMindConfigEntry = ConfigEntry[FrameManager]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 SERVICE_SCHEMA = vol.Schema({vol.Optional("config_entry_id"): cv.string, vol.Required("artwork_id"): cv.string})
+ENTRY_SCHEMA = vol.Schema({vol.Optional("config_entry_id"): cv.string})
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -53,6 +54,15 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     hass.services.async_register(DOMAIN, "favorite", favorite, schema=SERVICE_SCHEMA)
     hass.services.async_register(DOMAIN, "unfavorite", unfavorite, schema=SERVICE_SCHEMA)
+
+    async def show_next(call: ServiceCall) -> None:
+        await manager_for(call).async_set_next(call.data["artwork_id"])
+
+    async def clear_next(call: ServiceCall) -> None:
+        await manager_for(call).async_set_next(None)
+
+    hass.services.async_register(DOMAIN, "show_next", show_next, schema=SERVICE_SCHEMA)
+    hass.services.async_register(DOMAIN, "clear_next", clear_next, schema=ENTRY_SCHEMA)
     await _register_card(hass)
     return True
 

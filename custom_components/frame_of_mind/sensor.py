@@ -29,7 +29,7 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
     """The title of the work on screen, with its details as attributes."""
 
     # The recent works are for the dashboard card; the recorder keeps the history of the state itself.
-    _unrecorded_attributes = frozenset({"recent"})
+    _unrecorded_attributes = frozenset({"recent", "next"})
 
     def __init__(self, manager) -> None:
         super().__init__(manager, "artwork")
@@ -56,6 +56,7 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
             "config_entry_id": self.manager.entry.entry_id,  # for the cards' favourite buttons
             "error": self.manager.last_error,
             "recent": self.manager.recent(),
+            "next": self.manager.queued(),  # chosen by hand for the next change
         }
         artwork = self.manager.current
         if artwork is None:

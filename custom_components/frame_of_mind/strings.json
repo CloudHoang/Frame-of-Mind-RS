@@ -357,6 +357,30 @@
           "description": "Which TV, if you have more than one."
         }
       }
+    },
+    "show_next": {
+      "name": "Show artwork next",
+      "description": "Show a work at the next change, the daily change or Next artwork, instead of choosing one by the rules.",
+      "fields": {
+        "artwork_id": {
+          "name": "Artwork ID",
+          "description": "The id of the work."
+        },
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
+    },
+    "clear_next": {
+      "name": "Choose next artwork by the rules",
+      "description": "Forget the work chosen for the next change, so the next one is chosen by the rules again.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
     }
   },
   "issues": {

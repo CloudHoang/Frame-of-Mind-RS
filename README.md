@@ -140,6 +140,10 @@ and kept by the integration in `/config/www/frame_of_mind/thumbs/`, so the
 full images are never loaded on the dashboard. While a copy is not there yet,
 the work appears as its main colours.
 
+Tap a work in *up next* or *recently shown* to show it now, or at the next
+change instead of a work chosen by the rules. *Up next* can expand to list
+every work the next change could choose.
+
 ## The catalogue
 
 The catalogue lives in [`catalog/artworks`](catalog/artworks): one YAML file per

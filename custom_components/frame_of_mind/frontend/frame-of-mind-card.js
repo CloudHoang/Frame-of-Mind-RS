@@ -352,6 +352,19 @@ const LIST_STYLE = `
   .bar { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: rgba(127, 127, 127, 0.18); margin-top: -6px; }
   .bar span { display: block; height: 100%; border-radius: 2px; background: var(--primary-color, #03a9f4); }
   .rules { padding: 0 16px 14px; color: var(--secondary-text-color); font-size: 0.8em; }
+  .pick { cursor: pointer; border-radius: 6px; outline: none; }
+  .pick:focus-visible { box-shadow: 0 0 0 2px var(--primary-color, #03a9f4); }
+  .row.pick { margin: -4px -6px; padding: 4px 6px; }
+  .row.pick:hover { background: rgba(127, 127, 127, 0.08); }
+  .grid .pick:hover .thumb img { filter: brightness(1.06); }
+  .next { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center;
+          padding: 4px 6px; margin: 0 10px 8px; border-radius: 6px; background: rgba(127, 127, 127, 0.1); }
+  .next .thumb { width: 64px; aspect-ratio: 16 / 9; border-radius: 3px; }
+  .next .text { min-width: 0; }
+  .badge { font-size: 0.75em; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary-color, #03a9f4); }
+  .toggle { all: unset; cursor: pointer; display: block; margin: 0 16px 14px; padding: 6px 0; font-size: 0.9em;
+            color: var(--primary-color, #03a9f4); }
+  .toggle:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); border-radius: 4px; }
 `;
 
 const ENTITY_SCHEMA = { name: "entity", required: true, selector: { entity: { domain: "sensor", integration: DOMAIN } } };
@@ -392,6 +405,126 @@ function header(title, note) {
   node.append(el("h2", "", title));
   if (note) node.append(el("span", "note", note));
   return node;
+}
+
+/* ----- choosing a work from a list ------------------------------------------------------------ */
+
+const DIALOG_STYLE = `
+  :host { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; }
+  .backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+  .dialog { position: relative; width: min(360px, calc(100vw - 32px)); border-radius: 16px; overflow: hidden;
+            background: var(--ha-card-background, var(--card-background-color, #fff)); color: var(--primary-text-color);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); font-family: var(--ha-font-family-body, Roboto, sans-serif); }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #222; }
+  .colors { display: flex; height: 56px; }
+  .colors span { flex: 1; }
+  .body { padding: 14px 18px 4px; }
+  .title { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic;
+           font-weight: 500; font-size: 1.25em; }
+  .artist { margin-top: 2px; color: var(--secondary-text-color); }
+  .note { margin-top: 8px; font-size: 0.9em; color: var(--secondary-text-color); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding: 12px 10px 12px; }
+  button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 18px; font-weight: 500; font-size: 0.95em;
+           color: var(--primary-color, #03a9f4); }
+  button:hover { background: rgba(127, 127, 127, 0.12); }
+  button:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); }
+  button.primary { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); }
+  button.primary:hover { filter: brightness(1.08); }
+  button[disabled] { opacity: 0.45; cursor: default; }
+`;
+
+class FrameOfMindDialog extends HTMLElement {
+  open({ hass, work, entryId, onScreen, queued }) {
+    const root = this.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = DIALOG_STYLE;
+    const backdrop = el("div", "backdrop");
+    backdrop.addEventListener("click", () => this.close());
+    const dialog = el("div", "dialog");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-label", work.title);
+    if (work.picture) {
+      const img = document.createElement("img");
+      img.src = hass.hassUrl ? hass.hassUrl(work.picture) : work.picture;
+      img.alt = "";
+      dialog.append(img);
+    } else if (work.colors?.length) {
+      const colors = el("div", "colors");
+      for (const color of work.colors.filter((c) => /^#[0-9a-f]{6}$/i.test(c))) {
+        const swatch = document.createElement("span");
+        swatch.style.background = color;
+        colors.append(swatch);
+      }
+      dialog.append(colors);
+    }
+    const body = el("div", "body");
+    body.append(el("h2", "title", work.title), el("div", "artist", work.artist));
+    if (onScreen) body.append(el("div", "note", "This work is on screen now."));
+    else if (queued) body.append(el("div", "note", "This work will be shown at the next change."));
+    dialog.append(body);
+
+    const actions = el("div", "actions");
+    const call = (service, data = {}) => {
+      if (entryId) data.config_entry_id = entryId;
+      hass.callService(DOMAIN, service, data);
+      this.close();
+    };
+    const cancel = el("button", "", "Cancel");
+    cancel.addEventListener("click", () => this.close());
+    const next = el("button", "", queued ? "Don't show next" : "Show next");
+    next.title = queued
+      ? "Choose the next work by the rules again"
+      : "Show this work at the next change instead of choosing one";
+    next.addEventListener("click", () => (queued ? call("clear_next") : call("show_next", { artwork_id: work.id })));
+    if (onScreen) next.disabled = true;
+    const now = el("button", "primary", "Show now");
+    now.addEventListener("click", () => call("show", { artwork_id: work.id }));
+    if (onScreen) now.disabled = true;
+    for (const button of [cancel, next, now]) button.type = "button";
+    actions.append(cancel, next, now);
+    dialog.append(actions);
+    root.append(style, backdrop, dialog);
+
+    this._previous = document.activeElement;
+    this._keydown = (event) => {
+      if (event.key === "Escape") this.close();
+    };
+    document.addEventListener("keydown", this._keydown);
+    document.body.append(this);
+    (onScreen ? cancel : now).focus();
+  }
+
+  close() {
+    document.removeEventListener("keydown", this._keydown);
+    this.remove();
+    this._previous?.focus?.();
+  }
+}
+
+/** Make a list entry open the dialog to show the work now or next. */
+function pickable(node, card, work) {
+  node.classList.add("pick");
+  node.tabIndex = 0;
+  node.setAttribute("role", "button");
+  const open = () => {
+    const sensor = card._hass.states[card._artworkSensor()];
+    const a = sensor?.attributes ?? {};
+    new FrameOfMindDialog().open({
+      hass: card._hass,
+      work,
+      entryId: a.config_entry_id,
+      onScreen: a.artwork_id === work.id,
+      queued: a.next?.id === work.id,
+    });
+  };
+  node.addEventListener("click", open);
+  node.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      open();
+    }
+  });
 }
 
 class ListCard extends HTMLElement {
@@ -455,7 +588,7 @@ class FrameOfMindRecentCard extends ListCard {
 
   _stateKey(hass) {
     const state = hass.states[this._artworkSensor()];
-    return state ? JSON.stringify([state.attributes.artwork_id, state.attributes.recent]) : "none";
+    return state ? JSON.stringify([state.attributes.artwork_id, state.attributes.recent, state.attributes.next]) : "none";
   }
 
   getCardSize() {
@@ -477,7 +610,8 @@ class FrameOfMindRecentCard extends ListCard {
       if (work.id === state.attributes.artwork_id) picture.append(el("span", "now", "On screen"));
       if (this._config.show_favorite !== false && "favorite" in work) {
         const star = starButton("fav", work.favorite);
-        star.addEventListener("click", () => {
+        star.addEventListener("click", (event) => {
+          event.stopPropagation();
           const data = { artwork_id: work.id };
           if (state.attributes.config_entry_id) data.config_entry_id = state.attributes.config_entry_id;
           this._hass.callService(DOMAIN, work.favorite ? "unfavorite" : "favorite", data);
@@ -487,6 +621,7 @@ class FrameOfMindRecentCard extends ListCard {
       item.append(picture, el("div", "title", work.title), el("div", "artist", work.artist));
       item.append(el("div", "when", this._when(work.shown_on)));
       item.title = `${work.title}, ${work.artist}`;
+      pickable(item, this, work);
       grid.append(item);
     }
     card.append(grid);
@@ -531,7 +666,8 @@ class FrameOfMindUpNextCard extends ListCard {
 
   _stateKey(hass) {
     const state = hass.states[this._candidates()];
-    return state ? `${state.last_updated}` : "none";
+    const next = hass.states[this._artworkSensor()]?.attributes.next;
+    return state ? `${state.last_updated}|${next?.id}|${next?.picture}|${this._expanded}` : "none";
   }
 
   getCardSize() {
@@ -548,9 +684,21 @@ class FrameOfMindUpNextCard extends ListCard {
       card.append(el("div", "empty", state ? "No works fit the settings for the next change." : "Choose the Frame of Mind artwork sensor."));
       return;
     }
+    const next = this._hass.states[this._artworkSensor()]?.attributes.next;
+    if (next) {
+      // Chosen by hand: shown at the next change, whatever the chances below.
+      const row = el("div", "next");
+      const text = el("div", "text");
+      text.append(el("div", "badge", "Next"), el("div", "title", next.title), el("div", "artist", next.artist));
+      row.append(thumb(this._hass, next), text);
+      row.title = `${next.title}, ${next.artist}: shown at the next change`;
+      pickable(row, this, next);
+      card.append(row);
+    }
     const rows = el("div", "rows");
     const top = works[0].chance || 1;
-    for (const work of works.slice(0, this._config.count)) {
+    const count = this._expanded ? works.length : this._config.count;
+    for (const work of works.slice(0, count)) {
       const row = el("div", "row");
       const text = el("div", "text");
       text.append(el("div", "title", work.title), el("div", "artist", work.artist));
@@ -561,9 +709,21 @@ class FrameOfMindUpNextCard extends ListCard {
       bar.append(fill);
       row.append(bar);
       row.title = `${work.title}, ${work.artist}: ${work.chance}% chance`;
+      pickable(row, this, work);
       rows.append(row);
     }
     card.append(rows);
+    if (works.length > this._config.count) {
+      const toggle = el("button", "toggle", this._expanded ? "Show fewer" : `Show all ${works.length} works`);
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", String(Boolean(this._expanded)));
+      toggle.addEventListener("click", () => {
+        this._expanded = !this._expanded;
+        this._key = null;
+        this.hass = this._hass;
+      });
+      card.append(toggle);
+    }
     if (this._config.show_rules && state.attributes.rules && state.attributes.rules !== "any") {
       card.append(el("div", "rules", `Shaped by: ${state.attributes.rules}`));
     }
@@ -802,6 +962,7 @@ const CARDS = [
 ];
 
 if (!customElements.get("frame-of-mind-panel")) customElements.define("frame-of-mind-panel", FrameOfMindPanel);
+if (!customElements.get("frame-of-mind-dialog")) customElements.define("frame-of-mind-dialog", FrameOfMindDialog);
 
 window.customCards = window.customCards || [];
 for (const [tag, element, name, description] of CARDS) {

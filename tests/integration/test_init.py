@@ -222,6 +222,23 @@ async def test_forget_recent_lets_shown_works_be_chosen_again(hass, catalog, tv,
     assert {"monet-harbour", "avercamp-skaters", "bierstadt-yosemite"} <= recent  # still listed as shown
 
 
+async def test_a_work_chosen_for_next_is_shown_at_the_next_change(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    wanted = next(work_id for work_id in ("monet-harbour", "bierstadt-yosemite") if work_id != manager.state.current)
+    await hass.services.async_call(DOMAIN, "show_next", {"artwork_id": wanted}, blocking=True)
+    assert sensor(hass, entry).attributes["next"]["id"] == wanted
+    assert manager.state.current != wanted  # not shown yet
+    await manager.async_next()
+    await hass.async_block_till_done()
+    assert manager.state.current == wanted
+    assert manager.state.reason == "chosen in advance"
+    assert sensor(hass, entry).attributes["next"] is None
+    await hass.services.async_call(DOMAIN, "show_next", {"artwork_id": "avercamp-skaters"}, blocking=True)
+    await hass.services.async_call(DOMAIN, "clear_next", {}, blocking=True)
+    assert manager.state.queued is None
+
+
 async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):
     entry = await setup(hass, catalog)
     manager = entry.runtime_data
