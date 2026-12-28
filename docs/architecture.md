@@ -102,6 +102,7 @@ evening) is mapped as follows:
 | Select *Artwork* | Show a work of your choice until the next daily change. |
 | Switch *Daily change* | Pause or resume the daily change. |
 | Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
+| Switches *Show nudity*, *Show violence* | Off by default. Allow works marked with nudity or violence to be chosen. A work you pick by hand is always shown. |
 | Selects *Season: …*, *Weather: …* | Auto, Always or Never for each season and weather type. |
 | Number *Do not repeat within* | Days before a work may come back. |
 

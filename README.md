@@ -30,7 +30,9 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
 - **Local.** The TV is controlled over your local network. No Samsung Art Store
   subscription and no SmartThings cloud are needed. Images are downloaded once
   and cached in Home Assistant.
-- **Family friendly.** The catalogue avoids nudity and violence.
+- **Family friendly by default.** Works that show nudity or violence are marked
+  in the catalogue and left out unless you turn on *Show nudity* or
+  *Show violence*.
 
 ## Requirements
 

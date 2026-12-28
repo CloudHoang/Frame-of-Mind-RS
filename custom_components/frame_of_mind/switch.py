@@ -1,4 +1,4 @@
-"""Switches: rotation, season mode, weather mode."""
+"""Switches: rotation, season mode, weather mode, and whether nudity or violence may be shown."""
 
 from __future__ import annotations
 
@@ -18,7 +18,13 @@ async def async_setup_entry(
 ) -> None:
     manager = entry.runtime_data
     async_add_entities(
-        [RotationSwitch(manager, "rotation"), ModeSwitch(manager, "season_mode"), ModeSwitch(manager, "weather_mode")]
+        [
+            RotationSwitch(manager, "rotation"),
+            ModeSwitch(manager, "season_mode"),
+            ModeSwitch(manager, "weather_mode"),
+            ModeSwitch(manager, "allow_nudity"),
+            ModeSwitch(manager, "allow_violence"),
+        ]
     )
 
 
@@ -37,7 +43,7 @@ class RotationSwitch(FrameOfMindEntity, SwitchEntity):
 
 
 class ModeSwitch(FrameOfMindEntity, SwitchEntity):
-    """Season mode or weather mode."""
+    """A setting that is on or off: season mode, weather mode, nudity, violence."""
 
     _attr_entity_category = EntityCategory.CONFIG
 

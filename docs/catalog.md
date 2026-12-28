@@ -113,7 +113,10 @@ then shown only when one of its weather types is forecast. Use it sparingly: a
 snowy landscape suits any winter day, so it should not be topical.
 
 **Content.** Set `nudity` or `violence` to true when the work shows them, even
-in small figures. Such works are left out by default.
+in small figures. Such works may be in the catalogue, but they are left out
+unless the user turns on the *Show nudity* or *Show violence* switch. Each
+switch only covers its own flag: a work marked with both is shown only when
+both are on.
 
 ## Review status
 

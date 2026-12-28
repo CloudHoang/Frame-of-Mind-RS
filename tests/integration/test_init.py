@@ -26,10 +26,11 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 def catalog(tmp_path: Path) -> Path:
     (tmp_path / "images").mkdir()
     works = []
-    for wid, seasons, weather in [
-        ("avercamp-skaters", ["winter"], ["freezing"]),
-        ("monet-harbour", [], []),
-        ("van-gogh-wheat", ["summer"], ["sunny", "hot"]),
+    for wid, seasons, weather, nudity in [
+        ("avercamp-skaters", ["winter"], ["freezing"], False),
+        ("monet-harbour", [], [], False),
+        ("van-gogh-wheat", ["summer"], ["sunny", "hot"], False),
+        ("cabanel-venus", [], [], True),
     ]:
         body = wid.encode() * 100
         (tmp_path / "images" / f"{wid}.jpg").write_bytes(body)
@@ -41,7 +42,7 @@ def catalog(tmp_path: Path) -> Path:
                 "date": {"display": "1870"},
                 "image": {"file": f"{wid}.jpg", "sha256": hashlib.sha256(body).hexdigest()},
                 "tags": {"seasons": seasons, "weather": weather},
-                "content": {"nudity": False, "violence": False},
+                "content": {"nudity": nudity, "violence": False},
                 "description": {"en": f"About {wid}."},
             }
         )
@@ -217,3 +218,20 @@ async def test_candidates_sensor(hass, catalog, tv, forecast):
     await manager.async_hide(works[0]["id"])
     hidden = works[0]["id"]
     assert hidden not in {w["id"] for w in hass.states.get(entity_id).attributes["works"]}
+
+
+async def test_nudity_switch(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    assert manager.settings.allow_nudity is False  # off by default
+    assert "cabanel-venus" not in {w.id for w in manager.pool.works}
+
+    registry = er.async_get(hass)
+    switch = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_allow_nudity")
+    assert hass.states.get(switch).state == "off"
+    await hass.services.async_call("switch", "turn_on", {"entity_id": switch}, blocking=True)
+    assert manager.settings.allow_nudity is True
+    assert manager.state.settings["allow_nudity"] is True  # stored, so it survives a restart
+    if manager.state.current != "cabanel-venus":
+        assert "cabanel-venus" in {w.id for w in manager.pool.works}
+    assert registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_allow_violence")

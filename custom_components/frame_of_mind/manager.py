@@ -147,6 +147,8 @@ class FrameManager:
             seasons={s: Preference(raw.get("seasons", {}).get(s, "auto")) for s in SEASONS},
             weather={w: Preference(raw.get("weather", {}).get(w, "auto")) for w in WEATHER_TYPES},
             repeat_days=raw.get("repeat_days", DEFAULT_REPEAT_DAYS),
+            allow_nudity=raw.get("allow_nudity", False),
+            allow_violence=raw.get("allow_violence", False),
         )
 
     async def async_update_settings(self, **changes: Any) -> None:
@@ -165,6 +167,8 @@ class FrameManager:
             "season_mode": self.settings.season_mode,
             "weather_mode": self.settings.weather_mode,
             "repeat_days": self.settings.repeat_days,
+            "allow_nudity": self.settings.allow_nudity,
+            "allow_violence": self.settings.allow_violence,
             "seasons": {k: v.value for k, v in self.settings.seasons.items()},
             "weather": {k: v.value for k, v in self.settings.weather.items()},
         }

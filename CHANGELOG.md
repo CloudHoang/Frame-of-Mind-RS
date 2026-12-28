@@ -10,6 +10,12 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- *Show nudity* and *Show violence* switches, both off by default. Works
+  marked with nudity or violence can now be part of the catalogue and are
+  only chosen when the matching switch is on.
+
 ## [0.1.0] - 2026-12-28
 
 First release. Frame of Mind is not stable yet: entities, settings and

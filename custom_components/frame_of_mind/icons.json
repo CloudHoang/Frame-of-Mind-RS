@@ -31,6 +31,18 @@
       },
       "weather_mode": {
         "default": "mdi:weather-partly-snowy-rainy"
+      },
+      "allow_nudity": {
+        "default": "mdi:eye-off-outline",
+        "state": {
+          "on": "mdi:eye-outline"
+        }
+      },
+      "allow_violence": {
+        "default": "mdi:shield-check-outline",
+        "state": {
+          "on": "mdi:sword-cross"
+        }
       }
     },
     "number": {

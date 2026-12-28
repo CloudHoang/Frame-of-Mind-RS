@@ -83,6 +83,12 @@
       },
       "weather_mode": {
         "name": "Weather mode"
+      },
+      "allow_nudity": {
+        "name": "Show nudity"
+      },
+      "allow_violence": {
+        "name": "Show violence"
       }
     },
     "number": {
