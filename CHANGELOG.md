@@ -10,6 +10,12 @@ new release.
 
 ## [Unreleased]
 
+### Changed
+
+- The switches for national days name their country: *King's Day
+  (Netherlands)*, *Fourth of July (United States)* and *Bastille Day
+  (France)*. Entity IDs stay the same.
+
 ## [0.2.1] - 2026-12-28
 
 ### Added
