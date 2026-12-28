@@ -19,6 +19,8 @@ new release.
 - A Frame of Mind page in the sidebar with the painting on screen, the
   recently shown works, the works up next and all settings. Settings →
   Devices & services opens it for the integration.
+- The Frame of Mind device page links to the Frame of Mind page, and the
+  integration's options say where the other settings are.
 
 ## [0.2.1b1] - 2026-12-28
 

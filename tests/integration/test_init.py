@@ -238,6 +238,7 @@ async def test_settings_are_grouped_in_linked_devices(hass, catalog, tv, forecas
     devices = dr.async_get(hass)
     entities = er.async_get(hass)
     main = devices.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+    assert main.configuration_url == "homeassistant://frame-of-mind"
 
     def device_of(platform: str, key: str):
         entity_id = entities.async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")

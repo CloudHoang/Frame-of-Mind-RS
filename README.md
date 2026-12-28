@@ -41,6 +41,14 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
   in the catalogue and left out unless you turn on *Show nudity* or
   *Show violence*. Religious works are left out unless you turn on
   *Show religious works*.
+- **One page for it all.** A Frame of Mind page in the sidebar shows the
+  painting on screen, the works shown lately, the works up next with their
+  chances, and every setting.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/page-dark.jpg">
+  <img alt="The Frame of Mind page: Sisley's Boulevard Héloïse, Argenteuil in a modern frame with its label, the recently shown works below it, and the works up next and the settings beside it" src="docs/screenshots/page-light.jpg">
+</picture>
 
 ## Requirements
 

@@ -6,7 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity import Entity
 
-from .const import DOMAIN
+from .const import DOMAIN, PANEL_URL
 from .manager import FrameManager
 
 
@@ -21,6 +21,7 @@ def device_info(entry: ConfigEntry, group: str | None = None) -> DeviceInfo:
             name=entry.title,
             manufacturer="Frame of Mind",
             entry_type=DeviceEntryType.SERVICE,
+            configuration_url=f"homeassistant://{PANEL_URL}",  # the device page's link to the Frame of Mind page
         )
     return DeviceInfo(
         identifiers={(DOMAIN, f"{entry.entry_id}_{group}")},

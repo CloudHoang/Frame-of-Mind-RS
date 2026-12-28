@@ -30,6 +30,7 @@
     "step": {
       "init": {
         "title": "Frame of Mind options",
+        "description": "These are the basic options. The other settings, such as what may be shown and the occasions, seasons and weather, are on the Frame of Mind page in the sidebar, and on the device page under Configuration and Connected devices (Frame of Mind occasions, seasons and weather).",
         "data": {
           "weather": "Weather forecast",
           "catalog_url": "Catalogue address",
