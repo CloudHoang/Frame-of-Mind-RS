@@ -64,13 +64,21 @@ body:
       label: Weather it shows, if any
       description: sunny, calm, wind, storm, rain, fog, snow, freezing, hot or clear night.
   - type: checkboxes
+    id: content
+    attributes:
+      label: Does the work show any of the following?
+      description: Such works are only shown when the matching switch is on, so mark them correctly. Leave empty if none apply.
+      options:
+        - label: Nudity
+        - label: Violence, such as a battle
+        - label: A religious scene
+        - label: Mythology
+  - type: checkboxes
     id: checks
     attributes:
       label: Checks
       options:
         - label: The artist died more than 70 years ago.
-          required: true
-        - label: The work shows no nudity or violence.
           required: true
         - label: It works as a 16:9 crop without losing what matters.
           required: true
