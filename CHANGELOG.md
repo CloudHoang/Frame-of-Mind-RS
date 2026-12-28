@@ -10,6 +10,8 @@ new release.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 ### Added
 
 - *Show nudity* and *Show violence* switches, both off by default. Works
@@ -17,8 +19,8 @@ new release.
   only chosen when the matching switch is on.
 - Occasions: Christmas, New Year's Eve, King's Day, the Fourth of July,
   Bastille Day, Armistice Day and WWII remembrance (4 and 5 May in the
-  Netherlands, 8 May elsewhere). On an occasion, its works take the place of the usual choice;
-  on other days they are left out. Each occasion has a switch; the national
+  Netherlands, 8 May elsewhere). On an occasion, its works take the place of
+  the usual choice; on other days they are left out. Each occasion has a switch; the national
   days are on by default in their own country. *Show nudity on occasions* and
   *Show violence on occasions* allow such content in occasion works on their day.
 - Easter, from Good Friday to Easter Monday; off by default.
@@ -30,12 +32,11 @@ new release.
 - Catalogue tiers and a *Selection* setting: *Curated* (tier A), *Broad*
   (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
   less often than A.
-
 - A *Palette* setting: *Warm*, *Cool*, *Light* or *Dark* makes works with that
   mood of colour three times as likely, without leaving any out.
 - A dashboard card, *Frame of Mind*, that shows the painting with its title,
-  artist, date and description, unframed or in a modern or classical frame. It is loaded with the integration, so it needs
-  no manual resource.
+  artist, date and description, unframed or in a modern or classical frame.
+  It is loaded with the integration, so it needs no manual resource.
 - A warning under Settings → Repairs when the settings leave fewer works than
   the repeat window has days (and at least 20), so works would repeat sooner.
 
@@ -67,5 +68,6 @@ behaviour may still change between 0.x versions.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
