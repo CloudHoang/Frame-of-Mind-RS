@@ -400,7 +400,7 @@ async def test_few_works_raises_a_repair_issue(hass, catalog, tv, forecast):
 async def test_dashboard_card_is_registered(hass):
     from unittest.mock import AsyncMock, MagicMock
 
-    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, DATA_PANELS
 
     from custom_components.frame_of_mind import _register_card
     from custom_components.frame_of_mind.const import CARD_URL
@@ -416,6 +416,10 @@ async def test_dashboard_card_is_registered(hass):
     assert configs[0].url_path == CARD_URL
     assert Path(configs[0].path) == card
     assert any(url.startswith(CARD_URL) for url in hass.data[DATA_EXTRA_MODULE_URL])
+    panel = hass.data[DATA_PANELS]["frame-of-mind"]
+    assert panel.config_panel_domain == DOMAIN
+    assert panel.config["_panel_custom"]["name"] == "frame-of-mind-panel"
+    assert panel.config["_panel_custom"]["module_url"].startswith(CARD_URL)
 
 
 async def test_palette_setting(hass, catalog, tv, forecast):

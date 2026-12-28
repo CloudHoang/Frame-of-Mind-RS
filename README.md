@@ -101,6 +101,11 @@ It shows the painting, optionally hung in a modern or a classical frame, with a 
 date and medium, and the description. Tap the picture for the sensor's details,
 or the star to make the work a favourite: favourites are chosen twice as often.
 
+Frame of Mind also adds its own page to the sidebar, with the painting on
+screen, the recently shown works, the works up next and all settings. It is
+also the page Settings → Devices & services opens for the integration. Each
+user can hide it from the sidebar in their profile.
+
 Three more cards come with it, also in the card picker:
 
 ```yaml

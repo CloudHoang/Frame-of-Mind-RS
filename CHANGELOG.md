@@ -16,6 +16,9 @@ new release.
   shown* and *up next* cards show these, so they show the paintings and not
   only their colours, also for works not shown yet, without loading the full
   images.
+- A Frame of Mind page in the sidebar with the painting on screen, the
+  recently shown works, the works up next and all settings. Settings →
+  Devices & services opens it for the integration.
 
 ## [0.2.1b1] - 2026-12-28
 

@@ -13,7 +13,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 
 from .catalog import CatalogError
-from .const import CARD_URL, DOMAIN
+from .const import CARD_URL, DOMAIN, PANEL_URL
 from .manager import FrameManager
 
 PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
@@ -57,9 +57,14 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 
 async def _register_card(hass: HomeAssistant) -> None:
-    """Serve the dashboard card and load it in every dashboard, so it needs no manual resource."""
+    """Serve the dashboard cards and load them in every dashboard, so they need no manual resource.
+
+    The same file holds the Frame of Mind page in the sidebar, which is also the
+    page that Settings > Devices & services opens for the integration.
+    """
     if hass.http is None or "frontend" not in hass.config.components:
         return
+    from homeassistant.components import panel_custom  # noqa: PLC0415
     from homeassistant.components.frontend import add_extra_js_url  # noqa: PLC0415
     from homeassistant.components.http import StaticPathConfig  # noqa: PLC0415
     from homeassistant.loader import async_get_integration  # noqa: PLC0415
@@ -67,7 +72,17 @@ async def _register_card(hass: HomeAssistant) -> None:
     path = Path(__file__).parent / "frontend" / "frame-of-mind-card.js"
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(path), cache_headers=False)])
     version = (await async_get_integration(hass, DOMAIN)).version
-    add_extra_js_url(hass, f"{CARD_URL}?v={version}")
+    url = f"{CARD_URL}?v={version}"
+    add_extra_js_url(hass, url)
+    await panel_custom.async_register_panel(
+        hass,
+        frontend_url_path=PANEL_URL,
+        webcomponent_name="frame-of-mind-panel",
+        sidebar_title="Frame of Mind",
+        sidebar_icon="mdi:image-frame",
+        module_url=url,
+        config_panel_domain=DOMAIN,
+    )
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> bool:

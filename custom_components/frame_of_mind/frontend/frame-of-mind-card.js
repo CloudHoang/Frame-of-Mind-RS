@@ -4,6 +4,7 @@
  * - `custom:frame-of-mind-recent-card`: the works shown lately.
  * - `custom:frame-of-mind-up-next-card`: the works most likely to come next, with their chances.
  * - `custom:frame-of-mind-settings-card`: all settings, grouped as general, occasions, seasons and weather.
+ * It also holds `frame-of-mind-panel`, the Frame of Mind page in the sidebar, which shows all four.
  */
 const TAG = "frame-of-mind-card";
 const DOMAIN = "frame_of_mind";
@@ -635,7 +636,7 @@ class FrameOfMindSettingsCard extends HTMLElement {
     if (!rows.length) {
       config.entities = [{ type: "text", name: "Choose the Frame of Mind artwork sensor.", text: "" }];
     }
-    const helpers = await window.loadCardHelpers();
+    const helpers = await cardHelpers();
     const card = helpers.createCardElement(config);
     card.hass = this._hass;
     this.shadowRoot.innerHTML = "";
@@ -655,6 +656,111 @@ class FrameOfMindSettingsCard extends HTMLElement {
   }
 }
 
+/* ----- the sidebar page ------------------------------------------------------------------- */
+
+/** Home Assistant's card helpers, which are only loaded once a dashboard has been opened. */
+async function cardHelpers() {
+  if (!window.loadCardHelpers) {
+    // Load the dashboard code the way a dashboard would, so a page opened directly can build cards too.
+    await customElements.whenDefined("partial-panel-resolver");
+    const resolver = document.createElement("partial-panel-resolver");
+    const routes = resolver._getRoutes?.([{ component_name: "lovelace", url_path: "a" }]);
+    await routes?.routes?.a?.load?.();
+  }
+  return window.loadCardHelpers();
+}
+
+const PANEL_STYLE = `
+  :host { display: block; min-height: 100vh; background: var(--primary-background-color); }
+  .toolbar { display: flex; align-items: center; height: var(--header-height, 56px); padding: 0 12px;
+             box-sizing: border-box; gap: 4px; font-size: 20px; color: var(--app-header-text-color, var(--primary-text-color));
+             background: var(--app-header-background-color, var(--primary-background-color));
+             border-bottom: var(--app-header-border-bottom, none); }
+  .toolbar .name { margin-left: 12px; }
+  .content { max-width: 1280px; margin: 0 auto; padding: 16px; box-sizing: border-box;
+             display: grid; gap: 16px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .main, .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .entry { grid-column: 1 / -1; margin: 8px 0 -4px; font-size: 1.1em; color: var(--secondary-text-color); }
+  .empty { grid-column: 1 / -1; color: var(--secondary-text-color); padding: 24px 0; }
+  @media (max-width: 870px) { .content { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 8px; } }
+`;
+
+class FrameOfMindPanel extends HTMLElement {
+  constructor() {
+    super();
+    this._cards = [];
+    this._key = null;
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    const sensors = artworkSensors(hass);
+    const key = sensors.join("|");
+    if (key !== this._key) {
+      this._key = key;
+      this._render(sensors);
+    }
+    for (const card of this._cards) card.hass = hass;
+    if (this._menu) this._menu.hass = hass;
+  }
+
+  set narrow(narrow) {
+    this._narrow = narrow;
+    if (this._menu) this._menu.narrow = narrow;
+  }
+
+  _render(sensors) {
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    const root = this.shadowRoot;
+    root.innerHTML = "";
+    const style = document.createElement("style");
+    style.textContent = PANEL_STYLE;
+    const toolbar = el("div", "toolbar");
+    this._menu = document.createElement("ha-menu-button");
+    this._menu.hass = this._hass;
+    this._menu.narrow = this._narrow;
+    toolbar.append(this._menu, el("div", "name", "Frame of Mind"));
+    const content = el("div", "content");
+    root.append(style, toolbar, content);
+
+    this._cards = [];
+    if (!sensors.length) {
+      content.append(el("div", "empty", "Frame of Mind is not set up yet, or is still starting."));
+      return;
+    }
+    for (const sensor of sensors) {
+      if (sensors.length > 1) content.append(el("div", "entry", this._hass.states[sensor]?.attributes.friendly_name ?? sensor));
+      const main = el("div", "main");
+      const side = el("div", "side");
+      main.append(
+        this._card(FrameOfMindCard, { entity: sensor, layout: "stacked", frame: "modern", show_credit: true }),
+        this._card(FrameOfMindRecentCard, { entity: sensor, count: 8 }),
+      );
+      side.append(
+        this._card(FrameOfMindUpNextCard, { entity: sensor, count: 6, show_rules: true }),
+        this._card(FrameOfMindSettingsCard, { entity: sensor, title: "Settings" }),
+      );
+      content.append(main, side);
+    }
+  }
+
+  _card(element, config) {
+    const card = new element();
+    card.setConfig(config);
+    card.hass = this._hass;
+    this._cards.push(card);
+    return card;
+  }
+}
+
+function artworkSensors(hass) {
+  const sensors = Object.values(hass?.entities ?? {})
+    .filter((e) => e.platform === DOMAIN && e.entity_id.startsWith("sensor.") && e.translation_key === "artwork")
+    .map((e) => e.entity_id)
+    .filter((id) => hass.states[id]);
+  return sensors.sort();
+}
+
 /* ----- registration ------------------------------------------------------------------------ */
 
 const CARDS = [
@@ -663,6 +769,8 @@ const CARDS = [
   ["frame-of-mind-up-next-card", FrameOfMindUpNextCard, "Frame of Mind: up next", "The works most likely to be chosen next, with their chances."],
   ["frame-of-mind-settings-card", FrameOfMindSettingsCard, "Frame of Mind: settings", "All settings, grouped as general, occasions, seasons and weather."],
 ];
+
+if (!customElements.get("frame-of-mind-panel")) customElements.define("frame-of-mind-panel", FrameOfMindPanel);
 
 window.customCards = window.customCards || [];
 for (const [tag, element, name, description] of CARDS) {
