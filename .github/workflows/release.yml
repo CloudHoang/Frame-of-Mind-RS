@@ -12,7 +12,7 @@ jobs:
     name: Tag, manifest and changelog agree
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Compare versions
         env:
           TAG: ${{ github.event.release.tag_name }}
