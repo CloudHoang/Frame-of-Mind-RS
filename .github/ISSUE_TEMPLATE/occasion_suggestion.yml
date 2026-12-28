@@ -1,0 +1,64 @@
+name: Suggest an occasion
+description: Propose a holiday or day of remembrance, with works to show on it.
+title: "[Occasion] "
+labels: ["occasion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an occasion! On an occasion's days, its works take the place of the usual choice; on other days they are left out. Each occasion has its own switch, and national days are on by default only in the countries that mark them. See [the catalogue guide](https://github.com/fjwillemsen/ha_frame_of_mind/blob/main/docs/catalog.md) for how works are chosen.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the occasion
+      placeholder: "Liberation Day"
+    validations:
+      required: true
+  - type: textarea
+    id: dates
+    attributes:
+      label: When is it?
+      description: The date or dates, or the rule if it moves (such as "the fourth Thursday of November" or "Good Friday to Easter Monday"). Mention any exception, such as a day that moves when it falls on a Sunday.
+      placeholder: "5 May"
+    validations:
+      required: true
+  - type: input
+    id: countries
+    attributes:
+      label: Countries that mark it
+      description: Two-letter country codes, separated by commas. The switch will be on by default in these countries. Leave empty if it is marked everywhere.
+      placeholder: "NL"
+  - type: textarea
+    id: works
+    attributes:
+      label: Works to show on it
+      description: |
+        One per line, with the title, artist and a link to a high-resolution image (a museum open-access page or a Wikimedia Commons file page). Each image must be at least 3840 pixels wide after cropping to 16:9. An occasion of several days needs at least as many works.
+      placeholder: |
+        View of Dordrecht — Aelbert Cuyp — https://www.nga.gov/...
+    validations:
+      required: true
+  - type: checkboxes
+    id: content
+    attributes:
+      label: Do any of these works show the following?
+      description: Such works are only shown when the matching switch is on, so mark them correctly. Leave empty if none apply.
+      options:
+        - label: Nudity
+        - label: Violence, such as a battle
+        - label: A religious scene
+        - label: Mythology
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Every artist died more than 70 years ago.
+          required: true
+        - label: Each work fits the occasion, and works as a 16:9 crop without losing what matters.
+          required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything else?
+      description: What the occasion is about, why these works fit it, or where the best crop is.
