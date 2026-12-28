@@ -46,6 +46,14 @@ new release.
 - A warning under Settings → Repairs when the settings leave fewer works than
   the repeat window has days (and at least 20), so works would repeat sooner.
 
+### Changed
+
+- The settings for occasions, seasons and weather moved to three devices of
+  their own, linked to the main device, so each device's settings list stays
+  short. The season and weather selects are now called *Spring*, *Rain* and so
+  on, as their device already names the group. Existing entity IDs stay the
+  same.
+
 ### Fixed
 
 - With weather mode on and no forecast, a topical work could make the daily

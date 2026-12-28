@@ -145,8 +145,15 @@ evening) is mapped as follows:
 | Switch *Show religious works on occasions* | On by default. On an occasion, allow religious works for that occasion, such as a nativity at Christmas. |
 | Switches *Christmas*, *Easter*, *New Year's Eve*, *King's Day*, *Fourth of July*, *Bastille Day*, *Armistice Day*, *WWII remembrance* | Show the occasion's works on its day. Christmas and New Year's Eve are on by default everywhere, Easter nowhere; the others only when Home Assistant's country is one that marks the day: King's Day in NL, the Fourth of July in the US, Bastille Day in FR, Armistice Day in AU, BE, CA, FR, GB and NZ, WWII remembrance in BE, FR, GB and NL. |
 | Switches *Show nudity on occasions*, *Show violence on occasions* | Off by default. On an occasion, allow such content in that occasion's works, such as *Liberty Leading the People* on Bastille Day. |
-| Selects *Season: …*, *Weather: …* | Auto, Always or Never for each season and weather type. |
+| Selects *Spring*, *Summer*, *Autumn*, *Winter* and one per weather type | Auto, Always or Never for each season and weather type. |
 | Number *Do not repeat within* | Days before a work may come back. |
+
+The settings for occasions, seasons and weather sit on three devices of their
+own, *Frame of Mind occasions*, *Frame of Mind seasons* and *Frame of Mind
+weather*, linked to the main device. Home Assistant lists all of a device's
+settings in one list, and with some 45 settings that list was hard to read.
+The main device keeps the general settings: the daily change, selection,
+palette, subjects, content and repeat window.
 
 Four actions do the same from scripts: `frame_of_mind.show`,
 `frame_of_mind.hide`, `frame_of_mind.favorite` and `frame_of_mind.unfavorite`,

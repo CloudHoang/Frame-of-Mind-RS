@@ -31,3 +31,6 @@ FORECAST_INTERVAL: Final = dt.timedelta(hours=1)  # keeps the candidates sensor 
 RETRY_INTERVAL: Final = dt.timedelta(minutes=15)
 STORAGE_VERSION: Final = 1
 CARD_URL: Final = "/frame_of_mind/frame-of-mind-card.js"  # served from the integration's frontend folder
+
+# Devices that group the settings, linked to the main device.
+GROUPS = ("occasions", "seasons", "weather")

@@ -51,6 +51,17 @@
       "empty": "The catalogue holds no artworks."
     }
   },
+  "device": {
+    "occasions": {
+      "name": "{title} occasions"
+    },
+    "seasons": {
+      "name": "{title} seasons"
+    },
+    "weather": {
+      "name": "{title} weather"
+    }
+  },
   "entity": {
     "sensor": {
       "artwork": {
@@ -155,7 +166,7 @@
         "name": "Artwork"
       },
       "season_spring": {
-        "name": "Season: Spring",
+        "name": "Spring",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -163,7 +174,7 @@
         }
       },
       "season_summer": {
-        "name": "Season: Summer",
+        "name": "Summer",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -171,7 +182,7 @@
         }
       },
       "season_autumn": {
-        "name": "Season: Autumn",
+        "name": "Autumn",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -179,7 +190,7 @@
         }
       },
       "season_winter": {
-        "name": "Season: Winter",
+        "name": "Winter",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -187,7 +198,7 @@
         }
       },
       "weather_sunny": {
-        "name": "Weather: Sunny",
+        "name": "Sunny",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -195,7 +206,7 @@
         }
       },
       "weather_calm": {
-        "name": "Weather: Calm",
+        "name": "Calm",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -203,7 +214,7 @@
         }
       },
       "weather_wind": {
-        "name": "Weather: Wind",
+        "name": "Wind",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -211,7 +222,7 @@
         }
       },
       "weather_storm": {
-        "name": "Weather: Storm",
+        "name": "Storm",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -219,7 +230,7 @@
         }
       },
       "weather_rain": {
-        "name": "Weather: Rain",
+        "name": "Rain",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -227,7 +238,7 @@
         }
       },
       "weather_fog": {
-        "name": "Weather: Fog",
+        "name": "Fog",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -235,7 +246,7 @@
         }
       },
       "weather_snow": {
-        "name": "Weather: Snow",
+        "name": "Snow",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -243,7 +254,7 @@
         }
       },
       "weather_freezing": {
-        "name": "Weather: Freezing",
+        "name": "Freezing",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -251,7 +262,7 @@
         }
       },
       "weather_hot": {
-        "name": "Weather: Hot",
+        "name": "Hot",
         "state": {
           "auto": "Auto",
           "always": "Always",
@@ -259,7 +270,7 @@
         }
       },
       "weather_clear_night": {
-        "name": "Weather: Clear night",
+        "name": "Clear night",
         "state": {
           "auto": "Auto",
           "always": "Always",

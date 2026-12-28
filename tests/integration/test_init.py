@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -168,6 +169,40 @@ async def test_settings_entities(hass, catalog, tv, forecast):
     before = entry.runtime_data.state.current
     await hass.services.async_call("button", "press", {"entity_id": button}, blocking=True)
     assert entry.runtime_data.state.current != before
+
+
+async def test_settings_are_grouped_in_linked_devices(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    devices = dr.async_get(hass)
+    entities = er.async_get(hass)
+    main = devices.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+
+    def device_of(platform: str, key: str):
+        entity_id = entities.async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")
+        return devices.async_get(entities.async_get(entity_id).device_id)
+
+    for platform, key, group, name in [
+        ("switch", "occasion_christmas", "occasions", "Frame of Mind occasions"),
+        ("switch", "occasion_nudity", "occasions", "Frame of Mind occasions"),
+        ("switch", "season_mode", "seasons", "Frame of Mind seasons"),
+        ("select", "season_winter", "seasons", "Frame of Mind seasons"),
+        ("switch", "weather_mode", "weather", "Frame of Mind weather"),
+        ("select", "weather_rain", "weather", "Frame of Mind weather"),
+    ]:
+        device = device_of(platform, key)
+        assert device.identifiers == {(DOMAIN, f"{entry.entry_id}_{group}")}
+        assert device.via_device_id == main.id
+        assert device.name == name
+    for platform, key in [
+        ("select", "selection"),
+        ("switch", "allow_nudity"),
+        ("number", "repeat_days"),
+        ("switch", "subject_nature"),
+    ]:
+        assert device_of(platform, key).id == main.id
+    assert hass.states.get(entities.async_get_entity_id("select", DOMAIN, f"{entry.entry_id}_season_winter")).name == (
+        "Frame of Mind seasons Winter"
+    )
 
 
 async def test_bad_catalog_retries(hass, tmp_path, tv, forecast):

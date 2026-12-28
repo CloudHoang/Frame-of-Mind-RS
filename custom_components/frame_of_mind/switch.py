@@ -22,15 +22,15 @@ async def async_setup_entry(
         [
             RotationSwitch(manager, "rotation"),
             FavoriteSwitch(manager, "favorite"),
-            ModeSwitch(manager, "season_mode"),
-            ModeSwitch(manager, "weather_mode"),
+            ModeSwitch(manager, "season_mode", "seasons"),
+            ModeSwitch(manager, "weather_mode", "weather"),
             ModeSwitch(manager, "allow_nudity"),
             ModeSwitch(manager, "allow_violence"),
             ModeSwitch(manager, "allow_religious"),
             ModeSwitch(manager, "allow_mythology"),
-            ModeSwitch(manager, "occasion_nudity"),
-            ModeSwitch(manager, "occasion_violence"),
-            ModeSwitch(manager, "occasion_religious"),
+            ModeSwitch(manager, "occasion_nudity", "occasions"),
+            ModeSwitch(manager, "occasion_violence", "occasions"),
+            ModeSwitch(manager, "occasion_religious", "occasions"),
             *(OccasionSwitch(manager, name) for name in OCCASIONS),
             *(SubjectSwitch(manager, name) for name in SUBJECTS),
         ]
@@ -56,8 +56,8 @@ class ModeSwitch(FrameOfMindEntity, SwitchEntity):
 
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, manager, key: str) -> None:
-        super().__init__(manager, key)
+    def __init__(self, manager, key: str, group: str | None = None) -> None:
+        super().__init__(manager, key, group)
         self._key = key
 
     @property
@@ -77,7 +77,7 @@ class OccasionSwitch(FrameOfMindEntity, SwitchEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, manager, name: str) -> None:
-        super().__init__(manager, f"occasion_{name}")
+        super().__init__(manager, f"occasion_{name}", "occasions")
         self._name = name
 
     @property

@@ -58,7 +58,7 @@ class PreferenceSelect(FrameOfMindEntity, SelectEntity):
     _attr_options = [p.value for p in Preference]
 
     def __init__(self, manager, kind: str, name: str) -> None:
-        super().__init__(manager, f"{kind}_{name}")
+        super().__init__(manager, f"{kind}_{name}", "seasons" if kind == "season" else "weather")
         self._kind = kind
         self._name = name
 
