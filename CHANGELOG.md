@@ -31,6 +31,9 @@ new release.
   (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
   less often than A.
 
+- A warning under Settings → Repairs when the settings leave fewer works than
+  the repeat window has days (and at least 20), so works would repeat sooner.
+
 ### Fixed
 
 - With weather mode on and no forecast, a topical work could make the daily

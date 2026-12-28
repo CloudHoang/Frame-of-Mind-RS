@@ -133,7 +133,7 @@ class CandidatesSensor(FrameOfMindEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         pool = self.manager.pool
         if pool is None:
-            return {"rules": None, "works": []}
+            return {"rules": None, "everyday_works": self.manager.everyday_count, "works": []}
         chances = pool.chances()
         works = []
         for work_id, chance in sorted(chances.items(), key=lambda item: (-item[1], item[0])):
@@ -141,7 +141,11 @@ class CandidatesSensor(FrameOfMindEntity, SensorEntity):
             works.append(
                 {"id": work_id, "title": artwork.title, "artist": artwork.artist, "chance": round(chance * 100, 1)}
             )
-        return {"rules": "; ".join(pool.reasons) or "any", "works": works}
+        return {
+            "rules": "; ".join(pool.reasons) or "any",
+            "everyday_works": self.manager.everyday_count,
+            "works": works,
+        }
 
 
 def _life(artist: dict[str, Any]) -> str | None:

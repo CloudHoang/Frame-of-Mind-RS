@@ -302,5 +302,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "few_works": {
+      "title": "Few artworks left to choose from",
+      "description": "Your Frame of Mind settings allow only {count} of the {total} works in the catalogue on ordinary days. With a repeat window of {days} days, the same works will come back sooner than that.\\n\\nTo widen the choice, set *Selection* to *Broad* or *Everything*, switch more subjects or content types back on, set fewer seasons or weather types to *Never*, or shorten the repeat window."
+    }
   }
 }

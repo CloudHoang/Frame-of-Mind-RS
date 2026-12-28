@@ -69,6 +69,7 @@ OCCASIONS: dict[str, frozenset[str] | None] = {
     "ww2_remembrance": frozenset({"BE", "FR", "GB", "NL"}),
 }
 
+MIN_WORKS = 20  # fewer works than this, or than days in the repeat window, earns a warning
 MATCH_WEIGHT = 5.0  # how much more likely a work is when its weather matches the forecast
 
 
@@ -214,6 +215,43 @@ class Pool:
         return {w.id: weight / total for w, weight in zip(self.works, self.weights, strict=True)}
 
 
+def _permitted(works: Iterable[Work], settings: Settings, excluded: set[str]) -> list[Work]:
+    """Works the settings allow on some day: not hidden, Never, outside the selection or a hidden subject."""
+    never_seasons = {s for s, p in settings.seasons.items() if p is Preference.NEVER}
+    never_weather = {w for w, p in settings.weather.items() if p is Preference.NEVER}
+    tiers = SELECTION_TIERS[Selection(settings.selection)]
+    hidden_subjects = {s for s, on in settings.subjects.items() if not on}
+    return [
+        w
+        for w in works
+        if w.id not in excluded
+        and not (w.seasons & never_seasons)
+        and not (w.weather & never_weather)
+        and w.tier in tiers
+        and not (w.subjects & hidden_subjects)
+    ]
+
+
+def _content_ok(work: Work, settings: Settings) -> bool:
+    """Whether the content switches allow a work on an ordinary day."""
+    return (
+        (settings.allow_nudity or not work.nudity)
+        and (settings.allow_violence or not work.violence)
+        and (settings.allow_religious or not work.religious)
+        and (settings.allow_mythology or not work.mythology)
+    )
+
+
+def everyday_count(works: Iterable[Work], settings: Settings, exclude: Iterable[str] = ()) -> int:
+    """How many works the settings allow on ordinary days, whatever the season, weather or history."""
+    return sum(1 for w in _permitted(works, settings, set(exclude)) if not w.occasions and _content_ok(w, settings))
+
+
+def too_few_works(count: int, settings: Settings) -> bool:
+    """Whether the settings leave so few works that they would come back within the repeat window."""
+    return count < max(settings.repeat_days, MIN_WORKS)
+
+
 def candidates(
     works: Iterable[Work],
     settings: Settings,
@@ -238,17 +276,7 @@ def candidates(
     never_weather = {w for w, p in settings.weather.items() if p is Preference.NEVER}
 
     # 1. Never always wins, and so do the content rules.
-    tiers = SELECTION_TIERS[Selection(settings.selection)]
-    hidden_subjects = {s for s, on in settings.subjects.items() if not on}
-    base = [
-        w
-        for w in works
-        if w.id not in excluded
-        and not (w.seasons & never_seasons)
-        and not (w.weather & never_weather)
-        and w.tier in tiers
-        and not (w.subjects & hidden_subjects)
-    ]
+    base = _permitted(works, settings, excluded)
 
     # 2. On an occasion, its works take over. Their day may relax the content rules.
     today_occasions = {o for o in occasions_on(today, country) if settings.occasions.get(o)}
@@ -267,14 +295,7 @@ def candidates(
             weights = [TIER_WEIGHT.get(w.tier, 1.0) for w in festive]
             return _unrepeated(festive, weights, names, history, today, settings.repeat_days)
 
-    allowed = [
-        w
-        for w in base
-        if (settings.allow_nudity or not w.nudity)
-        and (settings.allow_violence or not w.violence)
-        and (settings.allow_religious or not w.religious)
-        and (settings.allow_mythology or not w.mythology)
-    ]
+    allowed = [w for w in base if _content_ok(w, settings)]
     if not allowed:
         return None
     # Occasion works stay out on other days.

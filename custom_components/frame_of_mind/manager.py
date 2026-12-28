@@ -15,6 +15,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_OFF, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import (
     async_track_state_change_event,
@@ -57,7 +58,9 @@ from .selection import (
     Work,
     candidates,
     choose,
+    everyday_count,
     season_for,
+    too_few_works,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -97,6 +100,7 @@ class FrameManager:
         self.works: dict[str, Artwork] = {}
         self.last_error: str | None = None
         self.pool: Pool | None = None  # what the next choice would be drawn from
+        self.everyday_count: int | None = None  # works the settings allow on ordinary days
         self._latest_forecast: frozenset[str] = frozenset()
 
     # ----- set-up ---------------------------------------------------------
@@ -308,7 +312,29 @@ class FrameManager:
 
     @callback
     def _update_pool(self) -> None:
-        self.pool = candidates(**self._rules(self._latest_forecast)) if self.works else None
+        if not self.works:
+            self.pool = None
+            return
+        rules = self._rules(self._latest_forecast)
+        self.pool = candidates(**rules)
+        self.everyday_count = everyday_count(rules["works"], self.settings, self.state.hidden)
+        issue_id = f"few_works_{self.entry.entry_id}"
+        if too_few_works(self.everyday_count, self.settings):
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="few_works",
+                translation_placeholders={
+                    "count": str(self.everyday_count),
+                    "total": str(len(self.works)),
+                    "days": str(self.settings.repeat_days),
+                },
+            )
+        else:
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
 
     async def _scheduled_forecast(self, _now: dt.datetime) -> None:
         """Keep the candidates in step with the forecast and the date."""

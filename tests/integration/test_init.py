@@ -273,3 +273,21 @@ async def test_selection_and_subject_settings(hass, catalog, tv, forecast):
     assert hass.states.get(religious).state == "off"
     easter = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_occasion_easter")
     assert hass.states.get(easter).state == "off"
+
+
+async def test_few_works_raises_a_repair_issue(hass, catalog, tv, forecast):
+    from homeassistant.helpers import issue_registry as ir
+
+    entry = await setup(hass, catalog)
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, f"few_works_{entry.entry_id}")
+    assert issue is not None  # the test catalogue holds only a handful of works
+    assert issue.translation_placeholders["count"] == str(entry.runtime_data.everyday_count)
+
+    # Ignored in the Repairs panel, it stays ignored when the entry is reloaded.
+    ir.async_ignore_issue(hass, DOMAIN, f"few_works_{entry.entry_id}", True)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, f"few_works_{entry.entry_id}").dismissed_version is not None
+
+    assert await hass.config_entries.async_remove(entry.entry_id)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, f"few_works_{entry.entry_id}") is None

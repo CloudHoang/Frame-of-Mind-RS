@@ -11,8 +11,10 @@ from frame_of_mind.selection import (
     candidates,
     choose,
     easter_sunday,
+    everyday_count,
     occasions_on,
     season_for,
+    too_few_works,
 )
 
 TODAY = dt.date(2027, 1, 15)
@@ -375,3 +377,22 @@ def test_topical_work_without_a_forecast_does_not_break_the_choice():
     assert ids(pool) == {"harbour", "field"}
     assert len(pool.weights) == len(pool.works)
     assert choose(works, Settings(), today=TODAY, season="winter") is not None
+
+
+def test_everyday_count_follows_the_filters():
+    works = [Work(f"meadow-{i}", subjects=frozenset({"nature"})) for i in range(30)]
+    works += [Work("nativity", occasions=frozenset({"christmas"})), Work("altarpiece", religious=True)]
+    works += [Work(f"b-{i}", tier="b") for i in range(5)]
+    s = Settings()
+    assert everyday_count(works, s) == 35  # occasion and religious works don't count
+    assert everyday_count(works, s, exclude=["meadow-0"]) == 34
+    s.subjects["nature"] = False
+    assert everyday_count(works, s) == 5
+    assert too_few_works(5, s)
+
+
+def test_too_few_works_uses_the_repeat_window():
+    assert too_few_works(50, Settings(repeat_days=60))
+    assert not too_few_works(61, Settings(repeat_days=60))
+    assert too_few_works(15, Settings(repeat_days=7))  # never below the minimum
+    assert not too_few_works(25, Settings(repeat_days=7))

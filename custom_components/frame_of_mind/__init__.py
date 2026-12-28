@@ -8,6 +8,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import ConfigEntryNotReady, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import issue_registry as ir
 
 from .catalog import CatalogError
 from .const import DOMAIN
@@ -61,6 +62,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry)
     if unloaded:
         await entry.runtime_data.async_unload()
     return unloaded
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> None:
+    """Remove the integration's repair issue with the entry. On unload it stays, so an ignored issue stays ignored."""
+    ir.async_delete_issue(hass, DOMAIN, f"few_works_{entry.entry_id}")
 
 
 async def _reload(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> None:
