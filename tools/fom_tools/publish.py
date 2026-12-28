@@ -1,20 +1,27 @@
 """Build the published catalogue and upload it with its images.
 
-The published form is a folder (or bucket) holding ``catalog.json`` and an
-``images/`` folder. Only works in ``catalog/artworks`` are included; pending
+The published form is a folder (or bucket) holding ``catalog.json``, an
+``images/`` folder and a ``thumbs/`` folder with a small copy of each image for
+the dashboard cards. Only works in ``catalog/artworks`` are included; pending
 works are left out unless asked for, and then only for a local folder.
 """
 
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import os
 import shutil
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 from . import catalog
+
+THUMBS_DIR = Path("library/thumbs")
+THUMB_WIDTH = 480  # the dashboard cards show them at most about this wide
 
 PUBLIC_KEYS = (
     "id",
@@ -46,11 +53,32 @@ def entry(artwork: catalog.Artwork) -> dict[str, Any]:
     return out
 
 
+def thumbnail(file: str) -> Path:
+    """Make the small copy of an image in ``library/thumbs`` if it is missing or older than the image."""
+    source = catalog.IMAGES_DIR / file
+    target = THUMBS_DIR / file
+    if target.exists() and target.stat().st_mtime >= source.stat().st_mtime:
+        return target
+    THUMBS_DIR.mkdir(parents=True, exist_ok=True)
+    with Image.open(source) as image:
+        image.thumbnail((THUMB_WIDTH, THUMB_WIDTH), Image.Resampling.LANCZOS)
+        image.convert("RGB").save(target, "JPEG", quality=82, optimize=True, progressive=True)
+    return target
+
+
 def build(include_pending: bool = False) -> dict[str, Any]:
     works = [entry(a) for a in catalog.iter_artworks(pending=include_pending)]
     missing = [w["id"] for w in works if "sha256" not in w["image"]]
     if missing:
         raise SystemExit(f"run `fom analyze` first; no checksum for: {', '.join(missing)}")
+    for work in works:
+        path = thumbnail(work["image"]["file"])
+        body = path.read_bytes()
+        work["image"]["thumb"] = {
+            "file": work["image"]["file"],
+            "bytes": len(body),
+            "sha256": hashlib.sha256(body).hexdigest(),
+        }
     return {
         "schema_version": 1,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),  # noqa: UP017
@@ -61,11 +89,16 @@ def build(include_pending: bool = False) -> dict[str, Any]:
 def to_folder(index: dict[str, Any], target: Path) -> None:
     """Write the catalogue and copy the images into a local folder."""
     (target / "images").mkdir(parents=True, exist_ok=True)
+    (target / "thumbs").mkdir(parents=True, exist_ok=True)
     for work in index["works"]:
-        source = catalog.IMAGES_DIR / work["image"]["file"]
-        destination = target / "images" / work["image"]["file"]
-        if not destination.exists() or destination.stat().st_size != work["image"]["bytes"]:
-            shutil.copy2(source, destination)
+        for folder, source_dir, info in (
+            ("images", catalog.IMAGES_DIR, work["image"]),
+            ("thumbs", THUMBS_DIR, work["image"]["thumb"]),
+        ):
+            source = source_dir / info["file"]
+            destination = target / folder / info["file"]
+            if not destination.exists() or destination.stat().st_size != info["bytes"]:
+                shutil.copy2(source, destination)
     (target / "catalog.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(index['works'])} works to {target}")
 
@@ -95,29 +128,36 @@ def to_r2(index: dict[str, Any], dry_run: bool = False) -> None:
         region_name="auto",
     )
 
-    uploaded = 0
+    uploaded = thumbs = 0
     for work in index["works"]:
-        key = f"images/{work['image']['file']}"
-        try:
-            head = s3.head_object(Bucket=bucket, Key=key)
-            if head.get("Metadata", {}).get("sha256") == work["image"]["sha256"]:
-                continue
-        except ClientError as err:
-            if err.response["Error"]["Code"] not in ("404", "NoSuchKey", "NotFound"):
-                raise
-        print(f"upload {key}")
-        uploaded += 1
-        if not dry_run:
-            s3.upload_file(
-                str(catalog.IMAGES_DIR / work["image"]["file"]),
-                bucket,
-                key,
-                ExtraArgs={
-                    "ContentType": "image/jpeg",
-                    "CacheControl": "public, max-age=604800",
-                    "Metadata": {"sha256": work["image"]["sha256"]},
-                },
-            )
+        for folder, source_dir, info in (
+            ("images", catalog.IMAGES_DIR, work["image"]),
+            ("thumbs", THUMBS_DIR, work["image"]["thumb"]),
+        ):
+            key = f"{folder}/{info['file']}"
+            try:
+                head = s3.head_object(Bucket=bucket, Key=key)
+                if head.get("Metadata", {}).get("sha256") == info["sha256"]:
+                    continue
+            except ClientError as err:
+                if err.response["Error"]["Code"] not in ("404", "NoSuchKey", "NotFound"):
+                    raise
+            if folder == "images":
+                print(f"upload {key}")
+                uploaded += 1
+            else:
+                thumbs += 1
+            if not dry_run:
+                s3.upload_file(
+                    str(source_dir / info["file"]),
+                    bucket,
+                    key,
+                    ExtraArgs={
+                        "ContentType": "image/jpeg",
+                        "CacheControl": "public, max-age=604800",
+                        "Metadata": {"sha256": info["sha256"]},
+                    },
+                )
     body = json.dumps(index, ensure_ascii=False).encode("utf-8")
     if not dry_run:
         s3.put_object(
@@ -127,4 +167,5 @@ def to_r2(index: dict[str, Any], dry_run: bool = False) -> None:
             ContentType="application/json",
             CacheControl="public, max-age=3600",
         )
-    print(f"{uploaded} images uploaded, catalog.json with {len(index['works'])} works{' (dry run)' if dry_run else ''}")
+    note = " (dry run)" if dry_run else ""
+    print(f"{uploaded} images and {thumbs} small copies uploaded, catalog.json with {len(index['works'])} works{note}")

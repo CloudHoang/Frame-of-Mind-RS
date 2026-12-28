@@ -10,6 +10,13 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- The catalogue now comes with a small copy of each painting. The *recently
+  shown* and *up next* cards show these, so they show the paintings and not
+  only their colours, also for works not shown yet, without loading the full
+  images.
+
 ## [0.2.1b1] - 2026-12-28
 
 ### Added

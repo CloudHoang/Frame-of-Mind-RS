@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,12 @@ WEATHER = "weather.home"
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations):
     return
+
+
+@pytest.fixture(autouse=True)
+def empty_image_cache(hass: HomeAssistant):
+    """The test config folder is shared between tests: start each without cached images."""
+    shutil.rmtree(hass.config.path("www", DOMAIN), ignore_errors=True)
 
 
 def _jpeg(shade: int) -> bytes:
@@ -142,6 +149,33 @@ async def test_recent_works_and_small_copies(hass, catalog, tv, forecast):
         er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_candidates")
     ).attributes["works"]
     assert all({"id", "title", "artist", "colors", "chance", "picture"} <= set(work) for work in works)
+
+
+async def test_small_copies_from_the_catalogue(hass, catalog, tv, forecast):
+    data = json.loads((catalog / "catalog.json").read_text())
+    (catalog / "thumbs").mkdir()
+    body = _jpeg(5)
+    for work in data["works"]:
+        (catalog / "thumbs" / work["image"]["file"]).write_bytes(body)
+        work["image"]["thumb"] = {"file": work["image"]["file"], "sha256": hashlib.sha256(body).hexdigest()}
+    # One copy is damaged: its work keeps its colours on the cards, unless it is shown and a copy is made here.
+    (catalog / "thumbs" / "monet-harbour.jpg").write_bytes(b"damaged")
+    (catalog / "catalog.json").write_text(json.dumps(data))
+    entry = await setup(hass, catalog)
+    await hass.async_block_till_done()
+    works = hass.states.get(
+        er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_candidates")
+    ).attributes["works"]
+    pictures = {work["id"]: work["picture"] for work in works}
+    assert pictures
+    for work_id, picture in pictures.items():
+        if work_id == "monet-harbour" and entry.runtime_data.state.current != work_id:
+            assert picture is None
+        elif work_id == "monet-harbour":
+            assert picture is not None
+        else:
+            assert picture == f"/local/frame_of_mind/thumbs/{work_id}.jpg"
+            assert Path(hass.config.path("www", "frame_of_mind", "thumbs", f"{work_id}.jpg")).read_bytes() == body
 
 
 async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):

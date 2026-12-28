@@ -49,6 +49,7 @@ from .const import (
     THUMB_KEEP,
     THUMB_WIDTH,
     TV_KEEP,
+    UP_NEXT_THUMBS,
 )
 from .forecast import weather_types
 from .selection import (
@@ -110,6 +111,8 @@ class FrameManager:
         self.everyday_count: int | None = None  # works the settings allow on ordinary days
         self._latest_forecast: frozenset[str] = frozenset()
         self.thumbs: set[str] = set()  # ids of works with a small copy for the dashboard cards
+        self._thumb_task: asyncio.Task | None = None
+        self._thumb_failed: set[str] = set()  # not fetched this run; the cards show their colours
 
     # ----- set-up ---------------------------------------------------------
 
@@ -159,6 +162,7 @@ class FrameManager:
     @callback
     def _notify(self) -> None:
         self._update_pool()
+        self._fetch_thumbs_soon()
         for listener in list(self._listeners):
             listener()
 
@@ -478,8 +482,11 @@ class FrameManager:
         await self._tidy()
 
     async def _thumbnail(self, artwork: Artwork) -> None:
-        """Keep a small copy of a shown work for the dashboard cards."""
+        """Keep a small copy of a shown work for the dashboard cards: the catalogue's, or one made here."""
         if artwork.id in self.thumbs:
+            return
+        if await self._fetch_thumb(artwork):
+            self._notify()
             return
         try:
             made = await asyncio.to_thread(
@@ -490,6 +497,52 @@ class FrameManager:
             return
         if made is not None:
             self.thumbs = made
+            self._notify()
+
+    async def _fetch_thumb(self, artwork: Artwork) -> bool:
+        """Fetch the catalogue's small copy of a work; False if it has none or it could not be fetched."""
+        if artwork.thumb is None or artwork.id in self._thumb_failed:
+            return False
+        try:
+            fetched = await self._source.fetch_thumb(artwork, self._cache / "thumbs")
+        except CatalogError as err:
+            _LOGGER.debug("Could not fetch the small copy of %s: %s", artwork.id, err)
+            self._thumb_failed.add(artwork.id)
+            return False
+        if fetched:
+            self.thumbs = await asyncio.to_thread(_prune_thumbs, self._cache / "thumbs", THUMB_KEEP)
+        return fetched
+
+    def _wanted_thumbs(self) -> list[Artwork]:
+        """Works the cards list without a small copy yet: the recent ones and the likeliest next ones."""
+        recent = sorted(self.state.history.items(), key=lambda item: item[1], reverse=True)[:RECENT_COUNT]
+        ids = [work_id for work_id, _day in recent]
+        if self.pool:
+            chances = self.pool.chances()
+            ids += sorted(chances, key=lambda work_id: -chances[work_id])[:UP_NEXT_THUMBS]
+        wanted = []
+        for work_id in dict.fromkeys(ids):
+            artwork = self.works.get(work_id)
+            if artwork and artwork.thumb and work_id not in self.thumbs and work_id not in self._thumb_failed:
+                wanted.append(artwork)
+        return wanted
+
+    @callback
+    def _fetch_thumbs_soon(self) -> None:
+        if self._thumb_task is not None or not self._wanted_thumbs():
+            return
+        self._thumb_task = self.entry.async_create_background_task(
+            self.hass, self._fetch_thumbs(), f"{DOMAIN} small copies"
+        )
+
+    async def _fetch_thumbs(self) -> None:
+        fetched = False
+        try:
+            for artwork in self._wanted_thumbs():
+                fetched |= await self._fetch_thumb(artwork)
+        finally:
+            self._thumb_task = None
+        if fetched:
             self._notify()
 
     def thumbnail_url(self, artwork_id: str) -> str | None:
@@ -595,6 +648,11 @@ def _make_thumbnail(source: Path, folder: Path, artwork_id: str, width: int, kee
         image.thumbnail((width, width))
         image.convert("RGB").save(temporary, "JPEG", quality=82, optimize=True)
     temporary.replace(target)
+    return _prune_thumbs(folder, keep)
+
+
+def _prune_thumbs(folder: Path, keep: int) -> set[str]:
+    """Drop the oldest small copies beyond ``keep``; return the ids kept."""
     files = sorted(folder.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
     for path in files[keep:]:
         path.unlink(missing_ok=True)

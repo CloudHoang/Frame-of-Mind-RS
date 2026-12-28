@@ -47,6 +47,12 @@ class Artwork:
     def sha256(self) -> str | None:
         return self.data["image"].get("sha256")
 
+    @property
+    def thumb(self) -> dict[str, Any] | None:
+        """The small copy published with the catalogue (``file`` and ``sha256``), if any."""
+        thumb = self.data["image"].get("thumb")
+        return thumb if isinstance(thumb, dict) and thumb.get("file") else None
+
     def description(self, language: str = "en") -> str | None:
         texts = self.data.get("description") or {}
         return texts.get(language) or texts.get("en")
@@ -60,8 +66,9 @@ class Artwork:
 class CatalogSource:
     """Reads the catalogue from a web address or a local folder.
 
-    The source holds ``catalog.json`` and an ``images/`` folder with one
-    file per work.
+    The source holds ``catalog.json``, an ``images/`` folder with one
+    file per work and, in newer catalogues, a ``thumbs/`` folder with a small
+    copy of each.
     """
 
     def __init__(self, session: aiohttp.ClientSession, location: str) -> None:
@@ -105,6 +112,18 @@ class CatalogSource:
             raise CatalogError(f"checksum mismatch for {artwork.file}")
         await asyncio.to_thread(_write, path, body)
         return path
+
+    async def fetch_thumb(self, artwork: Artwork, folder: Path) -> bool:
+        """Download a work's small copy into ``folder`` as ``<id>.jpg``; False if it has none."""
+        thumb = artwork.thumb
+        if thumb is None:
+            return False
+        path = folder / f"{artwork.id}.jpg"
+        body = await self._read(f"thumbs/{thumb['file']}")
+        if thumb.get("sha256") and hashlib.sha256(body).hexdigest() != thumb["sha256"]:
+            raise CatalogError(f"checksum mismatch for thumbs/{thumb['file']}")
+        await asyncio.to_thread(_write, path, body)
+        return True
 
 
 def _sha256(path: Path) -> str:

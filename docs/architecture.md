@@ -12,7 +12,7 @@ Frame of Mind has three parts:
    uploads it to the TV and exposes controls.
 
 ```
-catalog/artworks/*.yaml ──fom publish──▶ bucket: catalog.json + images/<id>.jpg
+catalog/artworks/*.yaml ──fom publish──▶ bucket: catalog.json + images/<id>.jpg + thumbs/<id>.jpg
                                               │
                                               ▼
                           Home Assistant: frame_of_mind
@@ -130,7 +130,7 @@ evening) is mapped as follows:
 | Sensors *Artist*, *Description* | The artist (with life dates as attributes) and a short description of the work on screen, for dashboards. |
 | Repair issue *Few artworks left to choose from* | Shown under Settings → Repairs when the settings allow fewer works on ordinary days than the repeat window has days (and never fewer than 20), so works would come back sooner than the window says. It lists how many works are left and how to widen the choice, and goes away by itself once the settings allow enough. It can be ignored in the Repairs panel; it then stays hidden, also after a restart, until the settings allow enough works and later become too restrictive again. |
 | Dashboard card *Frame of Mind* | `custom:frame-of-mind-card`, served from `frontend/` and loaded in every dashboard by the integration. Shows the Artwork sensor's picture and attributes as a museum-style label. |
-| Dashboard cards *recently shown*, *up next*, *settings* | `custom:frame-of-mind-recent-card` reads the Artwork sensor's `recent` attribute (the last 12 works shown, newest first, with the day each was last shown). `custom:frame-of-mind-up-next-card` reads the Candidates sensor of the same entry. `custom:frame-of-mind-settings-card` finds the entry's settings on its main device and the devices linked to it, and shows them in a standard entities card under General, Occasions, Seasons and Weather. Shown works get a small copy (480 pixels wide) in `/config/www/frame_of_mind/thumbs/`; the newest 90 are kept. |
+| Dashboard cards *recently shown*, *up next*, *settings* | `custom:frame-of-mind-recent-card` reads the Artwork sensor's `recent` attribute (the last 12 works shown, newest first, with the day each was last shown). `custom:frame-of-mind-up-next-card` reads the Candidates sensor of the same entry. `custom:frame-of-mind-settings-card` finds the entry's settings on its main device and the devices linked to it, and shows them in a standard entities card under General, Occasions, Seasons and Weather. The integration fetches the catalogue's small copies of the recent works and the 20 likeliest next ones into `/config/www/frame_of_mind/thumbs/`, keeping up to 400. For a work the catalogue has no small copy of, it makes one from the full image once that work is shown. |
 | Sensor *Candidates* | How many works the next change would be drawn from. The `works` attribute lists each with its title, artist and chance in percent (most likely first); `rules` says which rules shaped the pool; `everyday_works` is how many works the settings allow on ordinary days, whatever the season, weather or history. It uses the same rules as the change itself, and is updated when settings or the catalogue change, after each change, and hourly with the forecast. The list is not stored in the recorder. |
 | Button *Next artwork* | Choose another work now, by the same rules. |
 | Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
@@ -189,3 +189,8 @@ updating the integration.
 Cloudflare R2 bucket. `fom publish --folder <path>` writes the same to a
 local folder instead; with `--include-pending` that folder also holds the
 pending works, for private use.
+
+Each image also gets a small copy, 480 pixels wide, in `thumbs/`, made by
+`fom publish` in `library/thumbs/` whenever the image is new or changed and
+listed in `catalog.json` as `image.thumb` with its checksum. The dashboard
+cards show these instead of the full images.

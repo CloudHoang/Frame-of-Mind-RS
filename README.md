@@ -121,9 +121,10 @@ entity: sensor.frame_of_mind_artwork
 groups: [general, occasions, seasons, weather]  # leave out the groups you don't need
 ```
 
-Works that have been on screen show a small picture; the integration keeps
-those in `/config/www/frame_of_mind/thumbs/`. Works not shown yet appear as
-their main colours.
+The cards show small copies of the paintings, published with the catalogue
+and kept by the integration in `/config/www/frame_of_mind/thumbs/`, so the
+full images are never loaded on the dashboard. While a copy is not there yet,
+the work appears as its main colours.
 
 ## The catalogue
 
