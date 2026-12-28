@@ -128,3 +128,47 @@ def test_content_rules():
 
 def test_nothing_allowed_returns_none():
     assert choose([], Settings(), today=TODAY, season="winter") is None
+
+
+def topical_works():
+    return [Work("rainy-street", weather=frozenset({"rain"}), topical=True), Work("harbour")]
+
+
+def test_topical_work_needs_its_weather():
+    rng = random.Random(1)
+    chosen = {
+        choose(topical_works(), Settings(), today=TODAY, season="winter", forecast=frozenset({"sunny"}), rng=rng).id
+        for _ in range(100)
+    }
+    assert chosen == {"harbour"}
+
+
+def test_topical_work_shown_when_forecast():
+    rng = random.Random(1)
+    chosen = {
+        choose(topical_works(), Settings(), today=TODAY, season="winter", forecast=frozenset({"rain"}), rng=rng).id
+        for _ in range(100)
+    }
+    assert "rainy-street" in chosen
+
+
+def test_topical_work_with_always():
+    s = Settings()
+    s.weather["rain"] = Preference.ALWAYS
+    rng = random.Random(1)
+    chosen = {choose(topical_works(), s, today=TODAY, season="winter", rng=rng).id for _ in range(100)}
+    assert "rainy-street" in chosen
+
+
+def test_topical_work_ignored_when_weather_mode_off():
+    rng = random.Random(1)
+    chosen = {
+        choose(topical_works(), Settings(weather_mode=False), today=TODAY, season="winter", rng=rng).id
+        for _ in range(100)
+    }
+    assert chosen == {"rainy-street", "harbour"}
+
+
+def test_topical_never_empties_the_pool():
+    only = [Work("rainy-street", weather=frozenset({"rain"}), topical=True)]
+    assert choose(only, Settings(), today=TODAY, season="winter").id == "rainy-street"

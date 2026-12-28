@@ -16,6 +16,8 @@ new release.
   matte through the SamsungTV Smart integration.
 - Selection by season and weather forecast, with season mode and weather mode
   switches and Auto / Always / Never for each season and weather type.
+- Topical works, such as rainy street scenes, which only appear when their
+  weather is forecast.
 - No repeats within a configurable number of days.
 - Entities: Artwork, Artist and Description sensors; Next artwork and Never
   show this artwork buttons; an Artwork select to pick a work by hand; switches

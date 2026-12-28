@@ -62,6 +62,7 @@ tags:
   seasons: []
   weather:
     - rain
+  topical: true
 content:
   nudity: false
   violence: false

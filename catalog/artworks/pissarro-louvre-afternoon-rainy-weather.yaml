@@ -61,6 +61,7 @@ tags:
     - winter
   weather:
     - rain
+  topical: true
 content:
   nudity: false
   violence: false

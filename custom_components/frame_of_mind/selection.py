@@ -55,6 +55,7 @@ class Work:
     weather: frozenset[str] = frozenset()
     nudity: bool = False
     violence: bool = False
+    topical: bool = False  # only shown when its weather is forecast
 
     @classmethod
     def from_catalog(cls, entry: Mapping) -> Work:
@@ -66,6 +67,7 @@ class Work:
             weather=frozenset(tags.get("weather", ())),
             nudity=bool(content.get("nudity")),
             violence=bool(content.get("violence")),
+            topical=bool(tags.get("topical")),
         )
 
 
@@ -148,10 +150,14 @@ def choose(
             pool = in_season
             reasons.append(season)
 
-    # 3. Weather adjusts the odds and leaves out contradictions.
+    # 3. Weather adjusts the odds and leaves out contradictions. Topical works
+    #    (a rainy street, a thunderstorm) only appear when their weather is forecast.
     weights = [1.0] * len(pool)
     if settings.weather_mode:
         active = (set(forecast) | {t for t, p in settings.weather.items() if p is Preference.ALWAYS}) - never_weather
+        untopical = [w for w in pool if not w.topical or w.weather & active]
+        if untopical:
+            pool = untopical
         if active:
             fitting = [w for w in pool if not any(CONFLICTS.get(tag, frozenset()) & active for tag in w.weather)]
             if fitting:

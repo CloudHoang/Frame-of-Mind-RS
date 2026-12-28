@@ -64,6 +64,7 @@ colors:                        # filled in by `fom analyze`
 tags:
   seasons: [winter]            # empty: suits any season
   weather: [freezing]          # empty: neutral
+  topical: false               # optional; true: only when this weather is forecast
 content:
   nudity: false
   violence: false
@@ -104,6 +105,12 @@ when the season does not show, as in many harbour and city scenes.
 | freezing | ice, skaters, frozen rivers |
 | hot | glaring midday heat |
 | clear_night | moonlight, starry skies, dusk after sunset |
+
+**Topical.** Most weather tags only make a work more likely on a matching day; on
+other days it is neutral. Set `topical: true` for a work that is *about* its
+weather and looks out of place otherwise, such as umbrellas in the rain. It is
+then shown only when one of its weather types is forecast. Use it sparingly: a
+snowy landscape suits any winter day, so it should not be topical.
 
 **Content.** Set `nudity` or `violence` to true when the work shows them, even
 in small figures. Such works are left out by default.

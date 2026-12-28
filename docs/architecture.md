@@ -59,8 +59,11 @@ hot and clear night.
    into weather types. Works tagged with a matching type are much more likely to
    be chosen; works whose tags contradict the forecast (snow on a hot day) are
    left out; untagged works keep their normal chance. A weather type set to
-   *Always* is treated as if it were always forecast. Weather never empties the
-   pool: if nothing is left, the rule is dropped for that day.
+   *Always* is treated as if it were always forecast. Works marked *topical*
+   (a rainy street, say) are only chosen when one of their weather types is
+   forecast or set to *Always*. Weather never empties the pool: if nothing is
+   left, the rule is dropped for that day. With weather mode off, none of this
+   applies and topical works are treated like any other.
 4. **No repeats.** Works shown within the repeat window are left out. If that
    would empty the pool, the oldest shown work is allowed back.
 5. **Hand-picked works win.** A work you choose manually is shown until the

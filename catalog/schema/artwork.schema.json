@@ -152,6 +152,10 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "enum": ["sunny", "calm", "wind", "storm", "rain", "fog", "snow", "freezing", "hot", "clear_night"] }
+        },
+        "topical": {
+          "description": "The work is about its weather: show it only when one of its weather types is forecast (or set to Always).",
+          "type": "boolean"
         }
       }
     },
