@@ -29,9 +29,15 @@ new release.
 - *Show religious works* (off by default) and *Show mythology* (on), which work
   like the nudity and violence switches, and *Show religious works on
   occasions* (on, so Christmas keeps its nativities).
-- Catalogue tiers and a *Selection* setting: *Curated* (tier A), *Broad*
-  (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
-  less often than A.
+- Catalogue tiers and a *Selection* setting: *Curated* (tiers S and A),
+  *Broad* (S, A and B; the default) or *Everything* (every tier). S works, the
+  catalogue's top picks, are chosen twice as often as A; B and C works less
+  often.
+- Favourites: a *Favourite* switch for the work on screen, a star on the
+  dashboard card, and `frame_of_mind.favorite` and `frame_of_mind.unfavorite`
+  actions. A favourite is chosen like a tier S work. The catalogue's S works
+  start as favourites and can be unstarred; the choice survives new releases
+  and catalogue updates.
 - A *Palette* setting: *Warm*, *Cool*, *Light* or *Dark* makes works with that
   mood of colour three times as likely, without leaving any out.
 - A dashboard card, *Frame of Mind*, that shows the painting with its title,

@@ -106,6 +106,12 @@
         "state": {
           "on": "mdi:church"
         }
+      },
+      "favorite": {
+        "default": "mdi:star-outline",
+        "state": {
+          "on": "mdi:star"
+        }
       }
     },
     "number": {
@@ -131,6 +137,12 @@
     },
     "hide": {
       "service": "mdi:eye-off"
+    },
+    "favorite": {
+      "service": "mdi:star"
+    },
+    "unfavorite": {
+      "service": "mdi:star-off-outline"
     }
   }
 }

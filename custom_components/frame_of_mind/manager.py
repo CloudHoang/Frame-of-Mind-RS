@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import dataclasses
 import datetime as dt
 import logging
 from collections.abc import Callable
@@ -81,6 +82,8 @@ class State:
     history: dict[str, str] = field(default_factory=dict)  # id -> ISO date last shown
     uploads: dict[str, str] = field(default_factory=dict)  # id -> TV content id, oldest first
     hidden: list[str] = field(default_factory=list)
+    favorites: list[str] = field(default_factory=list)  # starred by the user; treated as tier S
+    unfavorites: list[str] = field(default_factory=list)  # tier S works the user unstarred; treated as tier A
     settings: dict[str, Any] = field(default_factory=dict)
 
 
@@ -298,6 +301,28 @@ class FrameManager:
             hot_c=float(self._option(CONF_HOT, DEFAULT_HOT)),
         )
 
+    def is_favorite(self, artwork_id: str | None) -> bool:
+        """A work is a favourite when the user starred it, or when it is tier S and not unstarred."""
+        artwork = self.works.get(artwork_id) if artwork_id else None
+        if artwork is None:
+            return False
+        if artwork_id in self.state.favorites:
+            return True
+        return artwork.data.get("tier") == "s" and artwork_id not in self.state.unfavorites
+
+    def tier(self, artwork_id: str) -> str:
+        """The tier a work is chosen with here: S for a favourite, A for an unstarred S work."""
+        catalogue_tier = self.works[artwork_id].data.get("tier", "a")
+        if self.is_favorite(artwork_id):
+            return "s"
+        return "a" if catalogue_tier == "s" else catalogue_tier
+
+    def _work(self, artwork: Artwork) -> Work:
+        """The selection's view of a work, with the user's favourites applied."""
+        work = Work.from_catalog(artwork.data)
+        tier = self.tier(artwork.id)
+        return work if tier == work.tier else dataclasses.replace(work, tier=tier)
+
     def _rules(self, forecast: frozenset[str]) -> dict[str, Any]:
         """The arguments the selection rules need, as things stand now."""
         today = dt_util.now().date()
@@ -305,7 +330,7 @@ class FrameManager:
         if self.state.current:
             exclude.add(self.state.current)
         return {
-            "works": [Work.from_catalog(w.data) for w in self.works.values()],
+            "works": [self._work(w) for w in self.works.values()],
             "settings": self.settings,
             "today": today,
             "season": season_for(today, southern=self.hass.config.latitude < 0),
@@ -358,8 +383,30 @@ class FrameManager:
         self.state.forecast = sorted(forecast)
         await self.async_show(choice.id, manual=False, reason=choice.reason)
 
+    async def async_set_favorite(self, artwork_id: str, favorite: bool) -> None:
+        """Mark or unmark a work as a favourite; favourites are chosen like tier S works."""
+        if artwork_id not in self.works:
+            raise HomeAssistantError(f"Unknown artwork {artwork_id}")
+        top_pick = self.works[artwork_id].data.get("tier") == "s"
+        favorites, unfavorites = self.state.favorites, self.state.unfavorites
+        if favorite:
+            if artwork_id in unfavorites:
+                unfavorites.remove(artwork_id)
+            if not top_pick and artwork_id not in favorites:
+                favorites.append(artwork_id)
+            if artwork_id in self.state.hidden:
+                self.state.hidden.remove(artwork_id)
+        else:
+            if artwork_id in favorites:
+                favorites.remove(artwork_id)
+            if top_pick and artwork_id not in unfavorites:
+                unfavorites.append(artwork_id)
+        await self._save()
+
     async def async_hide(self, artwork_id: str) -> None:
         """Never choose this work again, and move on if it is on screen."""
+        if self.is_favorite(artwork_id):
+            await self.async_set_favorite(artwork_id, False)
         if artwork_id not in self.state.hidden:
             self.state.hidden.append(artwork_id)
         if self.state.current == artwork_id:

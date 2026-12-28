@@ -27,7 +27,8 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
   people), choose whether to see religious works and mythology, prefer a warm,
   cool, light or dark palette, and choose between the curated core of the
   catalogue or a broader selection.
-- **You stay in charge.** Skip today's work, pick one by hand, or pause the rotation.
+- **You stay in charge.** Skip today's work, pick one by hand, star your
+  favourites so they come back more often, or pause the rotation.
   A *Candidates* sensor lists the works the next change would choose from, with
   each one's chance, so you can see what your settings do.
 - **Know what you're looking at.** Each work comes with its title, artist, date
@@ -93,10 +94,12 @@ frame: none             # or modern (black frame, white mat) or classical (gilde
 show_description: true
 show_palette: true      # a strip of the painting's main colours
 show_credit: false      # the collection and credit line
+show_favorite: true     # a star to add the work to your favourites
 ```
 
 It shows the painting, optionally hung in a modern or a classical frame, with a museum-style label: title, artist and life dates,
-date and medium, and the description. Tap the picture for the sensor's details.
+date and medium, and the description. Tap the picture for the sensor's details,
+or the star to make the work a favourite: favourites are chosen twice as often.
 
 ## The catalogue
 

@@ -21,6 +21,7 @@ async def async_setup_entry(
     async_add_entities(
         [
             RotationSwitch(manager, "rotation"),
+            FavoriteSwitch(manager, "favorite"),
             ModeSwitch(manager, "season_mode"),
             ModeSwitch(manager, "weather_mode"),
             ModeSwitch(manager, "allow_nudity"),
@@ -108,3 +109,23 @@ class SubjectSwitch(FrameOfMindEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.manager.async_update_settings(subject=(self._name, False))
+
+
+class FavoriteSwitch(FrameOfMindEntity, SwitchEntity):
+    """Whether the work on screen is a favourite; turn it on to add it."""
+
+    @property
+    def available(self) -> bool:
+        return self.manager.state.current is not None
+
+    @property
+    def is_on(self) -> bool:
+        return self.manager.is_favorite(self.manager.state.current)
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        if self.manager.state.current:
+            await self.manager.async_set_favorite(self.manager.state.current, True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        if self.manager.state.current:
+            await self.manager.async_set_favorite(self.manager.state.current, False)

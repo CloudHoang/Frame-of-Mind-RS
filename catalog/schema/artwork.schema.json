@@ -149,8 +149,8 @@
       }
     },
     "tier": {
-      "description": "Curation tier: a is the core selection; b and c are chosen less often and can be left out with the Selection setting.",
-      "enum": ["a", "b", "c"]
+      "description": "Curation tier: s holds the top picks, chosen most often; a is the core selection; b and c are chosen less often and can be left out with the Selection setting.",
+      "enum": ["s", "a", "b", "c"]
     },
     "tags": {
       "type": "object",

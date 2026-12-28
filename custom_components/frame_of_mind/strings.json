@@ -140,6 +140,9 @@
       },
       "occasion_religious": {
         "name": "Show religious works on occasions"
+      },
+      "favorite": {
+        "name": "Favourite"
       }
     },
     "number": {
@@ -301,6 +304,34 @@
     "hide": {
       "name": "Never show artwork",
       "description": "Leave a work out of the rotation from now on.",
+      "fields": {
+        "artwork_id": {
+          "name": "Artwork ID",
+          "description": "The id of the work."
+        },
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
+    },
+    "favorite": {
+      "name": "Add to favourites",
+      "description": "Mark a work as a favourite. Favourites are chosen twice as often as other works, like the catalogue's top picks.",
+      "fields": {
+        "artwork_id": {
+          "name": "Artwork ID",
+          "description": "The id of the work."
+        },
+        "config_entry_id": {
+          "name": "Frame of Mind entry",
+          "description": "Which TV, if you have more than one."
+        }
+      }
+    },
+    "unfavorite": {
+      "name": "Remove from favourites",
+      "description": "Stop treating a work as a favourite.",
       "fields": {
         "artwork_id": {
           "name": "Artwork ID",

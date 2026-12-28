@@ -319,22 +319,23 @@ def test_easter_runs_from_good_friday_to_easter_monday():
 
 
 def tiered_works():
-    return [Work("a1", tier="a"), Work("b1", tier="b"), Work("c1", tier="c")]
+    return [Work("s1", tier="s"), Work("a1", tier="a"), Work("b1", tier="b"), Work("c1", tier="c")]
 
 
 def test_selection_limits_the_tiers():
     def pool(sel):
         return ids(candidates(tiered_works(), Settings(selection=sel), today=TODAY, season="winter"))
 
-    assert pool(Selection.CURATED) == {"a1"}
-    assert pool(Selection.BROAD) == {"a1", "b1"}
-    assert pool(Selection.EVERYTHING) == {"a1", "b1", "c1"}
+    assert pool(Selection.CURATED) == {"s1", "a1"}
+    assert pool(Selection.BROAD) == {"s1", "a1", "b1"}
+    assert pool(Selection.EVERYTHING) == {"s1", "a1", "b1", "c1"}
 
 
 def test_lower_tiers_are_chosen_less_often():
     chances = candidates(
         tiered_works(), Settings(selection=Selection.EVERYTHING), today=TODAY, season="winter"
     ).chances()
+    assert chances["s1"] == pytest.approx(2 * chances["a1"])
     assert chances["a1"] == pytest.approx(2 * chances["b1"]) == pytest.approx(4 * chances["c1"])
 
 

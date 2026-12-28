@@ -31,6 +31,7 @@ def catalog(tmp_path: Path) -> Path:
         ("monet-harbour", [], [], False),
         ("van-gogh-wheat", ["summer"], ["sunny", "hot"], False),
         ("cabanel-venus", [], [], True),
+        ("bierstadt-yosemite", [], [], False),
     ]:
         body = wid.encode() * 100
         (tmp_path / "images" / f"{wid}.jpg").write_bytes(body)
@@ -42,6 +43,7 @@ def catalog(tmp_path: Path) -> Path:
                 "date": {"display": "1870"},
                 "image": {"file": f"{wid}.jpg", "sha256": hashlib.sha256(body).hexdigest()},
                 "tags": {"seasons": seasons, "weather": weather},
+                "tier": "s" if wid.startswith("bierstadt") else "a",
                 "content": {"nudity": nudity, "violence": False},
                 "description": {"en": f"About {wid}."},
             }
@@ -100,7 +102,12 @@ def sensor(hass: HomeAssistant, entry: MockConfigEntry):
 async def test_setup_shows_a_work(hass, catalog, tv, forecast):
     entry = await setup(hass, catalog)
     state = sensor(hass, entry)
-    assert state.attributes["artwork_id"] in {"avercamp-skaters", "monet-harbour", "van-gogh-wheat"}
+    assert state.attributes["artwork_id"] in {
+        "avercamp-skaters",
+        "monet-harbour",
+        "van-gogh-wheat",
+        "bierstadt-yosemite",
+    }
     assert state.attributes["description"].startswith("About")
     assert "hot" in state.attributes["forecast"]
     upload = next(c for c in tv if c.service == "art_upload")
@@ -321,3 +328,47 @@ async def test_palette_setting(hass, catalog, tv, forecast):
     assert hass.states.get(select).state == "any"
     await hass.services.async_call("select", "select_option", {"entity_id": select, "option": "warm"}, blocking=True)
     assert entry.runtime_data.state.settings["palette"] == "warm"
+
+
+async def test_favorites(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    registry = er.async_get(hass)
+    await manager.async_show("monet-harbour")
+    switch = registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_favorite")
+    sensor = registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_artwork")
+    assert hass.states.get(switch).state == "off"
+
+    await hass.services.async_call("switch", "turn_on", {"entity_id": switch}, blocking=True)
+    assert manager.state.favorites == ["monet-harbour"]
+    assert hass.states.get(sensor).attributes["favorite"] is True
+    assert hass.states.get(sensor).attributes["tier"] == "s"
+    assert next(w for w in manager._rules(frozenset())["works"] if w.id == "monet-harbour").tier == "s"
+
+    await hass.services.async_call(DOMAIN, "favorite", {"artwork_id": "van-gogh-wheat"}, blocking=True)
+    await hass.services.async_call(DOMAIN, "unfavorite", {"artwork_id": "monet-harbour"}, blocking=True)
+    assert manager.state.favorites == ["van-gogh-wheat"]
+    assert hass.states.get(switch).state == "off"
+
+    await manager.async_hide("van-gogh-wheat")  # hiding a work drops it from the favourites
+    assert manager.state.favorites == []
+
+
+async def test_top_picks_start_as_favourites(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    assert manager.is_favorite("bierstadt-yosemite")
+    assert manager.tier("bierstadt-yosemite") == "s"
+    await hass.services.async_call(DOMAIN, "unfavorite", {"artwork_id": "bierstadt-yosemite"}, blocking=True)
+    assert not manager.is_favorite("bierstadt-yosemite")
+    assert manager.tier("bierstadt-yosemite") == "a"  # an unstarred top pick is chosen as tier A
+    assert manager.state.unfavorites == ["bierstadt-yosemite"]
+
+    # The choice is kept across a reload, as a new catalogue or release would bring.
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert not entry.runtime_data.is_favorite("bierstadt-yosemite")
+
+    await hass.services.async_call(DOMAIN, "favorite", {"artwork_id": "bierstadt-yosemite"}, blocking=True)
+    assert entry.runtime_data.is_favorite("bierstadt-yosemite")
+    assert entry.runtime_data.state.unfavorites == [] and entry.runtime_data.state.favorites == []

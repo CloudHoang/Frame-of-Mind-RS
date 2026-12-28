@@ -60,6 +60,8 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
         attrs.update(
             {
                 "artwork_id": artwork.id,
+                "favorite": self.manager.is_favorite(artwork.id),
+                "tier": self.manager.tier(artwork.id),
                 "title": artwork.title,
                 "artist": artwork.artist,
                 "artist_life": _life(data["artist"]),

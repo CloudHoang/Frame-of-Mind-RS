@@ -38,22 +38,23 @@ CONFLICTS: dict[str, frozenset[str]] = {
 # Subjects a work can have; each can be switched off.
 SUBJECTS = ("nature", "cityscape", "still_life", "people")
 
-# Tiers of the catalogue: A is the core selection, B and C are chosen less often.
-TIER_WEIGHT: dict[str, float] = {"a": 1.0, "b": 0.5, "c": 0.25}
+# Tiers of the catalogue: S holds the top picks and favourites, A the core selection; B and C are
+# chosen less often.
+TIER_WEIGHT: dict[str, float] = {"s": 2.0, "a": 1.0, "b": 0.5, "c": 0.25}
 
 
 class Selection(StrEnum):
     """How much of the catalogue takes part."""
 
-    CURATED = "curated"  # tier A only
-    BROAD = "broad"  # tiers A and B
-    EVERYTHING = "everything"  # tiers A, B and C
+    CURATED = "curated"  # tiers S and A
+    BROAD = "broad"  # tiers S, A and B
+    EVERYTHING = "everything"  # every tier
 
 
 SELECTION_TIERS: dict[Selection, frozenset[str]] = {
-    Selection.CURATED: frozenset({"a"}),
-    Selection.BROAD: frozenset({"a", "b"}),
-    Selection.EVERYTHING: frozenset({"a", "b", "c"}),
+    Selection.CURATED: frozenset({"s", "a"}),
+    Selection.BROAD: frozenset({"s", "a", "b"}),
+    Selection.EVERYTHING: frozenset({"s", "a", "b", "c"}),
 }
 
 

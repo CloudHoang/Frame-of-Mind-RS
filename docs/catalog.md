@@ -119,9 +119,12 @@ weather and looks out of place otherwise, such as umbrellas in the rain. It is
 then shown only when one of its weather types is forecast. Use it sparingly: a
 snowy landscape suits any winter day, so it should not be topical.
 
-**Tier.** `a` for the core selection; `b` and `c` for works that are good but
-not at that level. B works are chosen half as often as A works, C works a
-quarter as often, and the *Selection* setting can leave them out altogether.
+**Tier.** `s` for the very best, chosen twice as often as A works; `a` for the
+core selection; `b` and `c` for works that are good but not at that level. B
+works are chosen half as often as A works, C works a quarter as often, and the
+*Selection* setting can leave them out altogether. S works start as every
+user's favourites; users can unstar them, and star other works, which are then
+chosen as S works on their installation.
 
 **Subjects.** Every work has at least one subject, and the user can switch
 each off; a work with any subject switched off is not shown.

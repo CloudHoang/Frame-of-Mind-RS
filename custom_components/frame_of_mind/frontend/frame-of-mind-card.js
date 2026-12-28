@@ -28,6 +28,14 @@ const STYLE = `
   .credit { margin-top: 4px; font-size: 0.8em; color: var(--secondary-text-color); }
   .credit a { color: inherit; }
   .empty { padding: 24px 18px; color: var(--secondary-text-color); }
+  .top { display: flex; align-items: center; gap: 8px; min-height: 14px; }
+  .top .swatches, .top .spacer { flex: 1; }
+  .star { all: unset; cursor: pointer; display: grid; place-items: center; width: 36px; height: 36px; margin: -10px -10px -10px 0;
+          border-radius: 50%; color: var(--secondary-text-color); }
+  .star:hover { background: rgba(127, 127, 127, 0.12); }
+  .star:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); }
+  .star[aria-pressed="true"] { color: var(--frame-of-mind-star-color, #e0a526); }
+  .star svg { width: 22px; height: 22px; fill: currentColor; }
 
   /* Framed: the picture hangs on the card like a painting on a wall. */
   .framed .picture { background: none; margin: 18px 18px 4px; }
@@ -95,6 +103,7 @@ class FrameOfMindCard extends HTMLElement {
             { name: "show_description", selector: { boolean: {} } },
             { name: "show_palette", selector: { boolean: {} } },
             { name: "show_credit", selector: { boolean: {} } },
+            { name: "show_favorite", selector: { boolean: {} } },
           ],
         },
       ],
@@ -106,6 +115,7 @@ class FrameOfMindCard extends HTMLElement {
           show_description: "Description",
           show_palette: "Colour strip",
           show_credit: "Collection and credit",
+          show_favorite: "Favourite button",
         })[s.name],
     };
   }
@@ -117,6 +127,7 @@ class FrameOfMindCard extends HTMLElement {
       show_description: true,
       show_palette: true,
       show_credit: false,
+      show_favorite: true,
       ...config,
     };
     this._key = null;
@@ -128,7 +139,9 @@ class FrameOfMindCard extends HTMLElement {
     this._hass = hass;
     const id = this._config?.entity || findArtworkSensor(hass);
     const state = id ? hass.states[id] : undefined;
-    const key = state ? `${state.last_changed}|${state.attributes.artwork_id}|${state.attributes.entity_picture}` : "none";
+    const key = state
+      ? `${state.last_changed}|${state.attributes.artwork_id}|${state.attributes.entity_picture}|${state.attributes.favorite}`
+      : "none";
     if (key !== this._key) {
       this._key = key;
       this._entity = id;
@@ -197,7 +210,10 @@ class FrameOfMindCard extends HTMLElement {
     frame.append(picture);
 
     const label = el("div", "label");
-    if (colors.length && frameStyle) label.append(palette);
+    const top = el("div", "top");
+    top.append(colors.length && frameStyle ? palette : el("span", "spacer"));
+    if (this._config.show_favorite) top.append(this._star(a));
+    if (top.childElementCount > 1 || (colors.length && frameStyle)) label.append(top);
     label.append(el("h2", "title", a.title ?? state.state));
     if (a.artist) {
       const artist = el("div", "artist", a.artist);
@@ -223,6 +239,37 @@ class FrameOfMindCard extends HTMLElement {
       label.append(credit);
     }
     frame.append(label);
+  }
+
+  _star(a) {
+    const on = Boolean(a.favorite);
+    const button = el("button", "star");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(on));
+    button.title = on ? "Remove from favourites" : "Add to favourites: chosen twice as often";
+    button.setAttribute("aria-label", button.title);
+    const path = on
+      ? "M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"
+      : "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z";
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      this._toggleFavorite(a, on);
+    });
+    return button;
+  }
+
+  _toggleFavorite(a, on) {
+    // Use the Favourite switch of the same Frame of Mind entry, so the right TV is changed.
+    const sensor = this._hass.entities?.[this._entity];
+    const sw = Object.values(this._hass.entities ?? {}).find(
+      (e) => e.platform === DOMAIN && e.translation_key === "favorite" && sensor && e.device_id === sensor.device_id,
+    );
+    if (sw) {
+      this._hass.callService("switch", on ? "turn_off" : "turn_on", { entity_id: sw.entity_id });
+    } else {
+      this._hass.callService(DOMAIN, on ? "unfavorite" : "favorite", { artwork_id: a.artwork_id });
+    }
   }
 
   _moreInfo() {

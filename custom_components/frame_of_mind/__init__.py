@@ -43,6 +43,15 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     hass.services.async_register(DOMAIN, "show", show, schema=SERVICE_SCHEMA)
     hass.services.async_register(DOMAIN, "hide", hide, schema=SERVICE_SCHEMA)
+
+    async def favorite(call: ServiceCall) -> None:
+        await manager_for(call).async_set_favorite(call.data["artwork_id"], True)
+
+    async def unfavorite(call: ServiceCall) -> None:
+        await manager_for(call).async_set_favorite(call.data["artwork_id"], False)
+
+    hass.services.async_register(DOMAIN, "favorite", favorite, schema=SERVICE_SCHEMA)
+    hass.services.async_register(DOMAIN, "unfavorite", unfavorite, schema=SERVICE_SCHEMA)
     await _register_card(hass)
     return True
 
