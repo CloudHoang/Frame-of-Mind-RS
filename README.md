@@ -74,6 +74,13 @@ for the entities it creates.
 
 ## Dashboard card
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/card-dark.jpg">
+  <img alt="The Frame of Mind dashboard card showing Bierstadt's Valley of the Yosemite in a modern frame, with its title, artist, date and description beside it" src="docs/screenshots/card-light.jpg">
+</picture>
+
+*The card with* `layout: side` *and* `frame: modern`*. You see its light or dark version to match your own theme.*
+
 Frame of Mind brings its own dashboard card, loaded automatically with the
 integration. Edit a dashboard, choose **Add card** and pick **Frame of Mind**,
 or add it in YAML:
