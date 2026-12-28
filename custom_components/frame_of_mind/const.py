@@ -27,7 +27,6 @@ TV_KEEP: Final = 8
 CACHE_KEEP: Final = 24
 # Small copies of shown works for the dashboard cards: how many, and how wide.
 THUMB_KEEP: Final = 400  # about 40 kB each, so the whole catalogue fits
-UP_NEXT_THUMBS: Final = 20  # small copies fetched ahead for the most likely next works
 THUMB_WIDTH: Final = 480
 RECENT_COUNT: Final = 12  # works listed in the Artwork sensor's `recent` attribute
 

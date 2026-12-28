@@ -239,6 +239,16 @@ async def test_a_work_chosen_for_next_is_shown_at_the_next_change(hass, catalog,
     assert manager.state.queued is None
 
 
+async def test_recent_works_are_newest_first_within_a_day(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    for work_id in ("monet-harbour", "avercamp-skaters", "bierstadt-yosemite", "monet-harbour"):
+        await manager.async_show(work_id)
+    await hass.async_block_till_done()
+    recent = [item["id"] for item in sensor(hass, entry).attributes["recent"]]
+    assert recent[:3] == ["monet-harbour", "bierstadt-yosemite", "avercamp-skaters"]
+
+
 async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):
     entry = await setup(hass, catalog)
     manager = entry.runtime_data

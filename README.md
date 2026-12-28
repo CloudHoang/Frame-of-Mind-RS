@@ -110,7 +110,7 @@ date and medium, and the description. Tap the picture for the sensor's details,
 or the star to make the work a favourite: favourites are chosen twice as often.
 
 Frame of Mind also adds its own page to the sidebar, with the painting on
-screen, the recently shown works, the works up next and all settings. It is
+screen and buttons to skip, hide or pick a work, the recently shown works, the works up next and all settings. It is
 also the page Settings → Devices & services opens for the integration. Each
 user can hide it from the sidebar in their profile.
 

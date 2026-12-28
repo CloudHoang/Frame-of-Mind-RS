@@ -927,12 +927,50 @@ class FrameOfMindPanel extends HTMLElement {
       // On a wide screen the settings take the right-hand column; on a phone everything follows in this order.
       main.append(
         this._card(FrameOfMindCard, { entity: sensor, layout: "stacked", frame: "modern", show_credit: true }),
+        this._controls(sensor),
         this._card(FrameOfMindUpNextCard, { entity: sensor, count: 6, show_rules: true }),
         this._card(FrameOfMindRecentCard, { entity: sensor, count: 8 }),
       );
       side.append(this._card(FrameOfMindSettingsCard, { entity: sensor, title: "Settings" }));
       content.append(main, side);
     }
+  }
+
+  /** Next artwork, Never show this and Pick an artwork, as Home Assistant's own tile cards. */
+  _controls(sensor) {
+    const holder = document.createElement("div");
+    const find = (key) => entryEntities(this._hass, sensor).find((e) => e.translation_key === key)?.entity_id;
+    const next = find("next");
+    const hide = find("hide");
+    const pick = find("artwork_select");
+    const tiles = [];
+    if (next) tiles.push({ type: "tile", entity: next, name: "Next artwork", icon: "mdi:skip-next" });
+    if (hide) {
+      tiles.push({
+        type: "tile",
+        entity: hide,
+        name: "Never show this",
+        icon: "mdi:eye-off",
+        tap_action: {
+          action: "perform-action",
+          perform_action: "button.press",
+          target: { entity_id: hide },
+          confirmation: { text: "Never show this artwork again?" },
+        },
+      });
+    }
+    const cards = [];
+    if (tiles.length) cards.push({ type: "grid", columns: tiles.length, square: false, cards: tiles });
+    if (pick) cards.push({ type: "tile", entity: pick, name: "Pick an artwork", features: [{ type: "select-options" }] });
+    if (!cards.length) return holder;
+    const list = this._cards; // replaced when the page is drawn again
+    cardHelpers().then((helpers) => {
+      const card = helpers.createCardElement({ type: "vertical-stack", cards });
+      card.hass = this._hass;
+      list.push(card);
+      holder.append(card);
+    });
+    return holder;
   }
 
   _card(element, config) {

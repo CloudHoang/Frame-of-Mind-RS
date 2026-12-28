@@ -10,6 +10,19 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- The Frame of Mind page has *Next artwork*, *Never show this* and *Pick an
+  artwork* below the painting.
+
+### Fixed
+
+- When *up next* was expanded, works further down the list had no picture.
+  Frame of Mind now fetches the small copies of every work the next change
+  could choose.
+- *Recently shown* now lists works shown on the same day in the order they
+  were shown, newest first.
+
 ## [0.2.2b1] - 2026-12-28
 
 ### Added

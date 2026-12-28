@@ -50,7 +50,6 @@ from .const import (
     THUMB_KEEP,
     THUMB_WIDTH,
     TV_KEEP,
-    UP_NEXT_THUMBS,
 )
 from .forecast import weather_types
 from .selection import (
@@ -462,6 +461,8 @@ class FrameManager:
         self.state.shown_on = today
         self.state.manual = manual
         self.state.reason = "chosen by hand" if manual else reason
+        # Keep the history in the order works were shown, so works shown on the same day stay in order.
+        self.state.history.pop(artwork_id, None)
         self.state.history[artwork_id] = today
         if artwork_id in self.state.forgotten:
             self.state.forgotten.remove(artwork_id)
@@ -573,13 +574,13 @@ class FrameManager:
 
     def _wanted_thumbs(self) -> list[Artwork]:
         """Works the cards list without a small copy yet: the recent ones and the likeliest next ones."""
-        recent = sorted(self.state.history.items(), key=lambda item: item[1], reverse=True)[:RECENT_COUNT]
-        ids = [work_id for work_id, _day in recent]
+        ids = [work_id for work_id, _day in self._shown_newest_first()[:RECENT_COUNT]]
         if self.state.queued:
             ids.append(self.state.queued)
         if self.pool:
             chances = self.pool.chances()
-            ids += sorted(chances, key=lambda work_id: -chances[work_id])[:UP_NEXT_THUMBS]
+            # Likeliest first, and every work the next change could choose, for the expanded up next list.
+            ids += sorted(chances, key=lambda work_id: -chances[work_id])
         wanted = []
         for work_id in dict.fromkeys(ids):
             artwork = self.works.get(work_id)
@@ -615,9 +616,14 @@ class FrameManager:
             return None
         return {**artwork_summary(artwork), "picture": self.thumbnail_url(artwork.id)}
 
+    def _shown_newest_first(self) -> list[tuple[str, str]]:
+        """The history, newest first: by date, and within a day in the order the works were shown."""
+        order = list(self.state.history.items())
+        return [item for _, item in sorted(enumerate(order), key=lambda pair: (pair[1][1], pair[0]), reverse=True)]
+
     def recent(self) -> list[dict[str, Any]]:
         """The works shown most recently, newest first, with the date each was last shown."""
-        shown = sorted(self.state.history.items(), key=lambda item: item[1], reverse=True)
+        shown = self._shown_newest_first()
         recent = []
         for work_id, day in shown:
             artwork = self.works.get(work_id)
