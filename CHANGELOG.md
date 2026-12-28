@@ -10,6 +10,8 @@ new release.
 
 ## [Unreleased]
 
+## [0.2.1b1] - 2026-12-28
+
 ### Added
 
 - Three more dashboard cards: *recently shown* (the works shown lately, with
@@ -92,6 +94,7 @@ behaviour may still change between 0.x versions.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b1...HEAD
+[0.2.1b1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1b1
 [0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
