@@ -58,6 +58,7 @@ tags:
   seasons:
     - winter
   weather: []
+  occasions: []
 content:
   nudity: false
   violence: false

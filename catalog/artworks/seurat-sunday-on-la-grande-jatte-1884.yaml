@@ -64,6 +64,7 @@ tags:
   weather:
     - sunny
     - hot
+  occasions: []
 content:
   nudity: false
   violence: false

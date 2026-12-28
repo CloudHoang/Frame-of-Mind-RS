@@ -59,6 +59,7 @@ tags:
     - winter
   weather:
     - snow
+  occasions: []
 content:
   nudity: false
   violence: false

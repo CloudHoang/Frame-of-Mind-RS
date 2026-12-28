@@ -50,12 +50,19 @@ hot and clear night.
 ### Rules
 
 1. **Never always wins.** A work tagged with a season or weather type set to
-   *Never* is not chosen, whatever else applies.
-2. **Season sets the pool.** With season mode on, the pool holds works tagged
+   *Never* is not chosen, whatever else applies. Nor is a hidden work, or a
+   work with nudity or violence unless it is allowed.
+2. **Occasions take over.** On an occasion that is switched on, the pool holds
+   only that occasion's works, and the season and weather rules are skipped.
+   On those days, *Show nudity on occasions* and *Show violence on occasions*
+   allow such content in occasion works, in addition to the general switches.
+   On every other day, occasion works are left out. If an occasion has no
+   allowed works, it is a normal day.
+3. **Season sets the pool.** With season mode on, the pool holds works tagged
    with the current season, works with no season tag (they suit any time of
    year), and works tagged with a season set to *Always*. With season mode off,
    every work is in the pool.
-3. **Weather adjusts the odds.** With weather mode on, today's forecast is turned
+4. **Weather adjusts the odds.** With weather mode on, today's forecast is turned
    into weather types. Works tagged with a matching type are much more likely to
    be chosen; works whose tags contradict the forecast (snow on a hot day) are
    left out; untagged works keep their normal chance. A weather type set to
@@ -64,10 +71,22 @@ hot and clear night.
    forecast or set to *Always*. Weather never empties the pool: if nothing is
    left, the rule is dropped for that day. With weather mode off, none of this
    applies and topical works are treated like any other.
-4. **No repeats.** Works shown within the repeat window are left out. If that
+5. **No repeats.** Works shown within the repeat window are left out. If that
    would empty the pool, the oldest shown work is allowed back.
-5. **Hand-picked works win.** A work you choose manually is shown until the
+6. **Hand-picked works win.** A work you choose manually is shown until the
    next daily change.
+
+Occasions and their days:
+
+| Occasion | Day |
+|---|---|
+| Christmas | 24–26 December |
+| New Year's Eve | 31 December |
+| King's Day | 27 April, or 26 April when the 27th is a Sunday |
+| Fourth of July | 4 July |
+| Bastille Day | 14 July |
+| Armistice Day | 11 November |
+| WWII remembrance | 4 and 5 May in the Netherlands (Remembrance and Liberation Day); 8 May (VE Day) elsewhere |
 
 Seasons are meteorological (spring is March to May in the northern
 hemisphere), and the hemisphere follows Home Assistant's location.
@@ -103,6 +122,8 @@ evening) is mapped as follows:
 | Switch *Daily change* | Pause or resume the daily change. |
 | Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
 | Switches *Show nudity*, *Show violence* | Off by default. Allow works marked with nudity or violence to be chosen. A work you pick by hand is always shown. |
+| Switches *Christmas*, *New Year's Eve*, *King's Day*, *Fourth of July*, *Bastille Day*, *Armistice Day*, *WWII remembrance* | Show the occasion's works on its day. Christmas and New Year's Eve are on by default everywhere; the others only when Home Assistant's country is one that marks the day: King's Day in NL, the Fourth of July in the US, Bastille Day in FR, Armistice Day in AU, BE, CA, FR, GB and NZ, WWII remembrance in BE, FR, GB and NL. |
+| Switches *Show nudity on occasions*, *Show violence on occasions* | Off by default. On an occasion, allow such content in that occasion's works, such as *Liberty Leading the People* on Bastille Day. |
 | Selects *Season: …*, *Weather: …* | Auto, Always or Never for each season and weather type. |
 | Number *Do not repeat within* | Days before a work may come back. |
 

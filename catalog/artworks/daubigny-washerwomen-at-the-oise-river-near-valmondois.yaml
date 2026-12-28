@@ -59,6 +59,7 @@ tags:
     - summer
   weather:
     - calm
+  occasions: []
 content:
   nudity: false
   violence: false

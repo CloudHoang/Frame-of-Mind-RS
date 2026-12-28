@@ -139,7 +139,7 @@
     "tags": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["seasons", "weather"],
+      "required": ["seasons", "weather", "occasions"],
       "properties": {
         "seasons": {
           "description": "Seasons the work suits. Empty = any season.",
@@ -152,6 +152,22 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "enum": ["sunny", "calm", "wind", "storm", "rain", "fog", "snow", "freezing", "hot", "clear_night"] }
+        },
+        "occasions": {
+          "description": "Occasions the work is for. It is shown only on those days, when the user has the occasion on. Empty = none.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "christmas",
+              "new_years_eve",
+              "kings_day",
+              "independence_day",
+              "bastille_day",
+              "armistice_day",
+              "ww2_remembrance"
+            ]
+          }
         },
         "topical": {
           "description": "The work is about its weather: show it only when one of its weather types is forecast (or set to Always).",

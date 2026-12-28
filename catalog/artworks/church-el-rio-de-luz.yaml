@@ -60,6 +60,7 @@ tags:
   weather:
     - fog
     - hot
+  occasions: []
 content:
   nudity: false
   violence: false

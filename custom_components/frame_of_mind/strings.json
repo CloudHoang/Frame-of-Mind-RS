@@ -89,6 +89,33 @@
       },
       "allow_violence": {
         "name": "Show violence"
+      },
+      "occasion_nudity": {
+        "name": "Show nudity on occasions"
+      },
+      "occasion_violence": {
+        "name": "Show violence on occasions"
+      },
+      "occasion_christmas": {
+        "name": "Christmas"
+      },
+      "occasion_new_years_eve": {
+        "name": "New Year's Eve"
+      },
+      "occasion_kings_day": {
+        "name": "King's Day"
+      },
+      "occasion_independence_day": {
+        "name": "Fourth of July"
+      },
+      "occasion_bastille_day": {
+        "name": "Bastille Day"
+      },
+      "occasion_armistice_day": {
+        "name": "Armistice Day"
+      },
+      "occasion_ww2_remembrance": {
+        "name": "WWII remembrance"
       }
     },
     "number": {

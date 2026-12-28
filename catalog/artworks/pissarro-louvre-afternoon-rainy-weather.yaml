@@ -61,6 +61,7 @@ tags:
     - winter
   weather:
     - rain
+  occasions: []
   topical: true
 content:
   nudity: false

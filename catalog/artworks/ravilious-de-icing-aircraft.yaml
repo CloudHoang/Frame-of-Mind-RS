@@ -1,0 +1,81 @@
+schema_version: 1
+id: ravilious-de-icing-aircraft
+title: De-Icing Aircraft
+artist:
+  name: Eric Ravilious
+  born: 1903
+  died: 1942
+  nationality: British
+date:
+  display: '1942'
+  year: 1942
+medium: null
+dimensions_cm: null
+collection:
+  institution: Imperial War Museums, London
+  accession_number: Art.IWM ART LD 1856
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:De-icing_Aircraft_(Art._IWM_ART_LD_1856).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/a/a6/De-icing_Aircraft_%28Art._IWM_ART_LD_1856%29.jpg
+  width: 8841
+  height: 6575
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted in 1942 for the War Artists' Advisory Committee. The artist died in 1942 and the
+    work is out of copyright in the UK and the EU; its Crown copyright expired in 1992.
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: ravilious-de-icing-aircraft.jpg
+  crop:
+    x: 0
+    y: 801
+    width: 8841
+    height: 4973
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2990649
+  sha256: 9503c466d79da22b7696d840d320fe95fd70bfb9e34d5fe8eb89d240f5e7d173
+colors:
+  dominant:
+    - hex: '#b1b8b6'
+      share: 0.295
+    - hex: '#eee6db'
+      share: 0.276
+    - hex: '#cacac5'
+      share: 0.228
+    - hex: '#909d9d'
+      share: 0.093
+    - hex: '#7e7b6c'
+      share: 0.062
+  brightness: 0.781
+  warmth: 0.136
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+  occasions:
+    - ww2_remembrance
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Ground crew clear snow and ice from an aircraft on a white airfield. Ravilious painted
+    it as an official war artist in 1942, the year he was lost on a flight off Iceland.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

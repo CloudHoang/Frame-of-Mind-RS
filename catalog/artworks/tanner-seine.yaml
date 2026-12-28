@@ -59,6 +59,7 @@ tags:
     - autumn
   weather:
     - calm
+  occasions: []
 content:
   nudity: false
   violence: false

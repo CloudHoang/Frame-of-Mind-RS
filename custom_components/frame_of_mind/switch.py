@@ -1,4 +1,4 @@
-"""Switches: rotation, season mode, weather mode, and whether nudity or violence may be shown."""
+"""Switches: rotation, season mode, weather mode, occasions, and whether nudity or violence may be shown."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import FrameOfMindConfigEntry
 from .entity import FrameOfMindEntity
+from .selection import OCCASIONS
 
 
 async def async_setup_entry(
@@ -24,6 +25,9 @@ async def async_setup_entry(
             ModeSwitch(manager, "weather_mode"),
             ModeSwitch(manager, "allow_nudity"),
             ModeSwitch(manager, "allow_violence"),
+            ModeSwitch(manager, "occasion_nudity"),
+            ModeSwitch(manager, "occasion_violence"),
+            *(OccasionSwitch(manager, name) for name in OCCASIONS),
         ]
     )
 
@@ -60,3 +64,23 @@ class ModeSwitch(FrameOfMindEntity, SwitchEntity):
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         await self.manager.async_update_settings(**{self._key: False})
+
+
+class OccasionSwitch(FrameOfMindEntity, SwitchEntity):
+    """Show the occasion's works on its day."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, manager, name: str) -> None:
+        super().__init__(manager, f"occasion_{name}")
+        self._name = name
+
+    @property
+    def is_on(self) -> bool:
+        return self.manager.settings.occasions.get(self._name, False)
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self.manager.async_update_settings(occasion=(self._name, True))
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        await self.manager.async_update_settings(occasion=(self._name, False))

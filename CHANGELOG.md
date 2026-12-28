@@ -15,6 +15,12 @@ new release.
 - *Show nudity* and *Show violence* switches, both off by default. Works
   marked with nudity or violence can now be part of the catalogue and are
   only chosen when the matching switch is on.
+- Occasions: Christmas, New Year's Eve, King's Day, the Fourth of July,
+  Bastille Day, Armistice Day and WWII remembrance (4 and 5 May in the
+  Netherlands, 8 May elsewhere). On an occasion, its works take the place of the usual choice;
+  on other days they are left out. Each occasion has a switch; the national
+  days are on by default in their own country. *Show nudity on occasions* and
+  *Show violence on occasions* allow such content in occasion works on their day.
 
 ## [0.1.0] - 2026-12-28
 

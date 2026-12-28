@@ -1,0 +1,79 @@
+schema_version: 1
+id: de-la-tour-the-newborn
+title: The Newborn
+artist:
+  name: Georges de La Tour
+  born: 1593
+  died: 1652
+  nationality: French
+date:
+  display: c. 1645–1648
+  year: 1646
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée des Beaux-Arts de Rennes
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/2/21/Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg
+  width: 4075
+  height: 3357
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1652; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: de-la-tour-the-newborn.jpg
+  crop:
+    x: 0
+    y: 128
+    width: 4075
+    height: 2292
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2310325
+  sha256: 76ec80762f611781d9e7e45d2f4c62e8b99b05f6e7efe1fd5beb9324f6014f63
+colors:
+  dominant:
+    - hex: '#1b1512'
+      share: 0.622
+    - hex: '#a13e14'
+      share: 0.102
+    - hex: '#6a2710'
+      share: 0.095
+    - hex: '#3a1d11'
+      share: 0.095
+    - hex: '#ae6326'
+      share: 0.057
+  brightness: 0.176
+  warmth: 0.502
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - christmas
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    By the light of a single candle, a young mother holds her swaddled newborn while an older
+    woman looks on. The scene is often read as Mary with the Christ Child and Saint Anne.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

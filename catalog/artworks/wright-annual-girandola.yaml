@@ -1,0 +1,81 @@
+schema_version: 1
+id: wright-annual-girandola
+title: The Annual Girandola at the Castel Sant'Angelo, Rome
+artist:
+  name: Joseph Wright of Derby
+  born: 1734
+  died: 1797
+  nationality: British
+date:
+  display: 1775–1776
+  year: 1776
+medium: null
+dimensions_cm: null
+collection:
+  institution: Birmingham Museum and Art Gallery
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Joseph_Wright_(of_Derby)_-_The_Annual_Girandola_at_the_Castel_Sant%E2%80%99Angelo,_Rome_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/a/a9/Joseph_Wright_%28of_Derby%29_-_The_Annual_Girandola_at_the_Castel_Sant%E2%80%99Angelo%2C_Rome_-_Google_Art_Project.jpg
+  width: 2767
+  height: 2219
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1797; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: wright-annual-girandola.jpg
+  crop:
+    x: 0
+    y: 332
+    width: 2767
+    height: 1556
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 2090309
+  sha256: 69ebf11d6eef7d23ad1d771d9e2f45806cf013145dad50f9dc1b872e37b3bfc7
+colors:
+  dominant:
+    - hex: '#31261a'
+      share: 0.276
+    - hex: '#150f0a'
+      share: 0.236
+    - hex: '#4f3a27'
+      share: 0.175
+    - hex: '#ae6a42'
+      share: 0.125
+    - hex: '#7f5034'
+      share: 0.123
+  brightness: 0.255
+  warmth: 0.576
+tags:
+  seasons: []
+  weather:
+    - clear_night
+  occasions:
+    - new_years_eve
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Fireworks burst from the Castel Sant'Angelo in Rome, lighting up the sky and the river
+    below. Wright saw this yearly display, the girandola, during his stay in Italy in the
+    1770s.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

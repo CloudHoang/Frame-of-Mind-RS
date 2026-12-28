@@ -59,6 +59,7 @@ tags:
     - autumn
   weather:
     - storm
+  occasions: []
 content:
   nudity: false
   violence: false

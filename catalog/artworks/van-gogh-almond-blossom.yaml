@@ -62,6 +62,7 @@ tags:
   seasons:
     - spring
   weather: []
+  occasions: []
 content:
   nudity: false
   violence: false

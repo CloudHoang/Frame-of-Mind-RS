@@ -59,6 +59,7 @@ tags:
   seasons:
     - summer
   weather: []
+  occasions: []
 content:
   nudity: false
   violence: false

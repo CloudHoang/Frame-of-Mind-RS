@@ -1,0 +1,79 @@
+schema_version: 1
+id: johansen-merry-christmas
+title: Merry Christmas
+artist:
+  name: Viggo Johansen
+  born: 1851
+  died: 1935
+  nationality: Danish
+date:
+  display: '1891'
+  year: 1891
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Hirschsprung Collection, Copenhagen
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/6/6b/Viggo_Johansen_-_Glade_jul_-_1891.jpg
+  width: 9167
+  height: 7382
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1935; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: johansen-merry-christmas.jpg
+  crop:
+    x: 0
+    y: 1113
+    width: 9167
+    height: 5156
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2521390
+  sha256: e06b043f304a050d0744a733723061bcabc035ae190e051241c04478b1725d1f
+colors:
+  dominant:
+    - hex: '#141517'
+      share: 0.467
+    - hex: '#222122'
+      share: 0.213
+    - hex: '#32322f'
+      share: 0.17
+    - hex: '#424039'
+      share: 0.102
+    - hex: '#5d5442'
+      share: 0.038
+  brightness: 0.14
+  warmth: 0.028
+tags:
+  seasons:
+    - winter
+  weather: []
+  occasions:
+    - christmas
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    A family dances hand in hand around a Christmas tree lit with candles, the only light
+    in the dim room. Johansen was known for quiet interiors of Danish home life.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

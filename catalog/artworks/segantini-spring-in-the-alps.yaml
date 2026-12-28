@@ -63,6 +63,7 @@ tags:
     - spring
   weather:
     - sunny
+  occasions: []
 content:
   nudity: false
   violence: false

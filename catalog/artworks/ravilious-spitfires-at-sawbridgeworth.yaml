@@ -1,0 +1,79 @@
+schema_version: 1
+id: ravilious-spitfires-at-sawbridgeworth
+title: Spitfires at Sawbridgeworth
+artist:
+  name: Eric Ravilious
+  born: 1903
+  died: 1942
+  nationality: British
+date:
+  display: '1942'
+  year: 1942
+medium: null
+dimensions_cm: null
+collection:
+  institution: Imperial War Museums, London
+  accession_number: Art.IWM ART LD 2125
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Spitfires_at_Sawbridgeworth,_Herts._(Art._IWM_ART_LD_2125).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/7/77/Spitfires_at_Sawbridgeworth%2C_Herts._%28Art._IWM_ART_LD_2125%29.jpg
+  width: 6449
+  height: 4748
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted in 1942 for the War Artists' Advisory Committee. The artist died in 1942 and the
+    work is out of copyright in the UK and the EU; its Crown copyright expired in 1992.
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: ravilious-spitfires-at-sawbridgeworth.jpg
+  crop:
+    x: 0
+    y: 560
+    width: 6449
+    height: 3628
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2729998
+  sha256: 91de40372a94d6e5bc3054d57b3bb1b17af5de141a27ccfa29987d411e86e7b3
+colors:
+  dominant:
+    - hex: '#b1afaf'
+      share: 0.236
+    - hex: '#cabdb4'
+      share: 0.204
+    - hex: '#a99d95'
+      share: 0.164
+    - hex: '#8c847e'
+      share: 0.14
+    - hex: '#999799'
+      share: 0.137
+  brightness: 0.654
+  warmth: 0.121
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - ww2_remembrance
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Spitfires taxi and take off from a rain-swept airfield behind a low brick blast wall,
+    more of them circling overhead. Ravilious painted it in 1942 as an official war artist.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

@@ -1,0 +1,80 @@
+schema_version: 1
+id: trumbull-declaration-of-independence
+title: Declaration of Independence
+artist:
+  name: John Trumbull
+  born: 1756
+  died: 1843
+  nationality: American
+date:
+  display: '1819'
+  year: 1819
+medium: null
+dimensions_cm: null
+collection:
+  institution: United States Capitol, Washington
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg
+  width: 3000
+  height: 1970
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1843; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: trumbull-declaration-of-independence.jpg
+  crop:
+    x: 0
+    y: 183
+    width: 3000
+    height: 1688
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 3139378
+  sha256: 1d50d404a89f376cbafc824fd5ea315d55db6053cd82fa529d45b6b61a23ebd9
+colors:
+  dominant:
+    - hex: '#121117'
+      share: 0.219
+    - hex: '#322c1e'
+      share: 0.19
+    - hex: '#59503f'
+      share: 0.189
+    - hex: '#867256'
+      share: 0.16
+    - hex: '#56371b'
+      share: 0.138
+  brightness: 0.298
+  warmth: 0.439
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - independence_day
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    The committee led by Thomas Jefferson presents its draft of the Declaration of Independence
+    to the Continental Congress in June 1776. Trumbull painted many of the delegates from
+    life.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

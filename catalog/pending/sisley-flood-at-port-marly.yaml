@@ -50,6 +50,7 @@ tags:
     - winter
   weather:
     - rain
+  occasions: []
 content:
   nudity: false
   violence: false

@@ -1,0 +1,80 @@
+schema_version: 1
+id: leutze-washington-crossing-the-delaware
+title: Washington Crossing the Delaware
+artist:
+  name: Emanuel Leutze
+  born: 1816
+  died: 1868
+  nationality: German
+date:
+  display: '1851'
+  year: 1851
+medium: null
+dimensions_cm: null
+collection:
+  institution: The Metropolitan Museum of Art, New York
+  accession_number: '97.34'
+  url: https://www.metmuseum.org/art/collection/search/11417
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Emanuel_Leutze_(American,_Schw%C3%A4bisch_Gm%C3%BCnd_1816%E2%80%931868_Washington,_D.C.)_-_Washington_Crossing_the_Delaware_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/f/f7/Emanuel_Leutze_%28American%2C_Schw%C3%A4bisch_Gm%C3%BCnd_1816%E2%80%931868_Washington%2C_D.C.%29_-_Washington_Crossing_the_Delaware_-_Google_Art_Project.jpg
+  width: 3874
+  height: 2269
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1868; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: leutze-washington-crossing-the-delaware.jpg
+  crop:
+    x: 0
+    y: 45
+    width: 3874
+    height: 2179
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2122667
+  sha256: c799e8bdacde0faddc1d77d757bbd1a7197ebe63d7468a2f0eb14b3efe2563b8
+colors:
+  dominant:
+    - hex: '#6c6757'
+      share: 0.268
+    - hex: '#342d26'
+      share: 0.185
+    - hex: '#4c4130'
+      share: 0.169
+    - hex: '#96896c'
+      share: 0.162
+    - hex: '#cfbf9b'
+      share: 0.144
+  brightness: 0.43
+  warmth: 0.472
+tags:
+  seasons:
+    - winter
+  weather: []
+  occasions:
+    - independence_day
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    General George Washington stands in a boat crossing the icy Delaware River on the night
+    of 25 December 1776, before his surprise attack on Trenton. Leutze painted it in Düsseldorf.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

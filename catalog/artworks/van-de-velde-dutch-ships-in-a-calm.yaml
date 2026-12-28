@@ -1,0 +1,80 @@
+schema_version: 1
+id: van-de-velde-dutch-ships-in-a-calm
+title: Dutch Ships in a Calm Sea
+artist:
+  name: Willem van de Velde II
+  born: 1633
+  died: 1707
+  nationality: Dutch
+date:
+  display: c. 1665
+  year: 1665
+medium: null
+dimensions_cm: null
+collection:
+  institution: Rijksmuseum, Amsterdam
+  accession_number: SK-C-1707
+  url: https://www.rijksmuseum.nl/en/collection/SK-C-1707
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Willem_van_de_Velde_II_-_Dutch_men-o%27-war_and_other_shipping_in_a_calm.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/4/4e/Willem_van_de_Velde_II_-_Dutch_men-o%27-war_and_other_shipping_in_a_calm.jpg
+  width: 7290
+  height: 5284
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1707; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: van-de-velde-dutch-ships-in-a-calm.jpg
+  crop:
+    x: 0
+    y: 946
+    width: 7290
+    height: 4101
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2235609
+  sha256: 36d4b6a5a85077bb813f642e0c07ec8427591b47e30da813f1d4dc58e29b3cd9
+colors:
+  dominant:
+    - hex: '#b9bcbe'
+      share: 0.367
+    - hex: '#98b4ca'
+      share: 0.188
+    - hex: '#d3c8b4'
+      share: 0.163
+    - hex: '#978d76'
+      share: 0.138
+    - hex: '#665a47'
+      share: 0.072
+  brightness: 0.671
+  warmth: 0.086
+tags:
+  seasons: []
+  weather:
+    - calm
+  occasions:
+    - kings_day
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Dutch warships and other vessels lie becalmed on a glassy sea under towering clouds. Van
+    de Velde was the leading marine painter of his day and later worked for the English kings.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

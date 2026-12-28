@@ -149,16 +149,27 @@ class FrameManager:
             repeat_days=raw.get("repeat_days", DEFAULT_REPEAT_DAYS),
             allow_nudity=raw.get("allow_nudity", False),
             allow_violence=raw.get("allow_violence", False),
+            # A new occasion, or a new installation, starts with the default for this country.
+            occasions={
+                name: raw.get("occasions", {}).get(name, default)
+                for name, default in Settings.occasion_defaults(self.hass.config.country).items()
+            },
+            occasion_nudity=raw.get("occasion_nudity", False),
+            occasion_violence=raw.get("occasion_violence", False),
         )
 
     async def async_update_settings(self, **changes: Any) -> None:
-        """Change settings: season_mode, weather_mode, repeat_days, season=(name, pref), weather=(name, pref)."""
+        """Change settings: season_mode, weather_mode, repeat_days, allow_nudity, allow_violence,
+        occasion_nudity, occasion_violence, season=(name, pref), weather=(name, pref), occasion=(name, on)."""
         if "season" in changes:
             name, pref = changes.pop("season")
             self.settings.seasons[name] = Preference(pref)
         if "weather" in changes:
             name, pref = changes.pop("weather")
             self.settings.weather[name] = Preference(pref)
+        if "occasion" in changes:
+            name, on = changes.pop("occasion")
+            self.settings.occasions[name] = on
         for key, value in changes.items():
             setattr(self.settings, key, value)
         if "weather_mode" in changes:
@@ -169,6 +180,9 @@ class FrameManager:
             "repeat_days": self.settings.repeat_days,
             "allow_nudity": self.settings.allow_nudity,
             "allow_violence": self.settings.allow_violence,
+            "occasion_nudity": self.settings.occasion_nudity,
+            "occasion_violence": self.settings.occasion_violence,
+            "occasions": dict(self.settings.occasions),
             "seasons": {k: v.value for k, v in self.settings.seasons.items()},
             "weather": {k: v.value for k, v in self.settings.weather.items()},
         }
@@ -260,6 +274,7 @@ class FrameManager:
             "forecast": forecast,
             "history": {k: dt.date.fromisoformat(v) for k, v in self.state.history.items()},
             "exclude": exclude,
+            "country": self.hass.config.country,
         }
 
     @callback

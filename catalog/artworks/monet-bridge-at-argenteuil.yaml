@@ -61,6 +61,7 @@ tags:
   weather:
     - wind
     - sunny
+  occasions: []
 content:
   nudity: false
   violence: false

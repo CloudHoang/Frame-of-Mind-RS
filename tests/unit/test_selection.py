@@ -3,7 +3,7 @@ import random
 
 import pytest
 
-from frame_of_mind.selection import Preference, Settings, Work, candidates, choose, season_for
+from frame_of_mind.selection import Preference, Settings, Work, candidates, choose, occasions_on, season_for
 
 TODAY = dt.date(2027, 1, 15)
 
@@ -187,3 +187,99 @@ def test_candidates_match_choose():
         for _ in range(200)
     }
     assert chosen == {"a", "b"}
+
+
+@pytest.mark.parametrize(
+    ("day", "expected"),
+    [
+        (dt.date(2026, 12, 24), {"christmas"}),
+        (dt.date(2026, 12, 26), {"christmas"}),
+        (dt.date(2026, 12, 27), set()),
+        (dt.date(2026, 12, 31), {"new_years_eve"}),
+        (dt.date(2027, 4, 27), {"kings_day"}),
+        (dt.date(2025, 4, 26), {"kings_day"}),  # the 27th was a Sunday
+        (dt.date(2025, 4, 27), set()),
+        (dt.date(2027, 7, 4), {"independence_day"}),
+        (dt.date(2027, 7, 14), {"bastille_day"}),
+        (dt.date(2027, 11, 11), {"armistice_day"}),
+        (dt.date(2027, 5, 8), {"ww2_remembrance"}),
+        (dt.date(2027, 5, 4), set()),
+    ],
+)
+def test_occasions_on(day, expected):
+    assert occasions_on(day) == expected
+
+
+def test_ww2_remembrance_in_the_netherlands():
+    assert occasions_on(dt.date(2027, 5, 4), "NL") == {"ww2_remembrance"}
+    assert occasions_on(dt.date(2027, 5, 5), "NL") == {"ww2_remembrance"}
+    assert occasions_on(dt.date(2027, 5, 8), "NL") == set()
+
+
+def festive_works():
+    return [
+        Work("nativity", frozenset({"winter"}), occasions=frozenset({"christmas"})),
+        Work("liberty", occasions=frozenset({"bastille_day"}), nudity=True, violence=True),
+        Work("harbour"),
+        Work("skaters", frozenset({"winter"})),
+    ]
+
+
+def ids(pool):
+    return {w.id for w in pool.works}
+
+
+def test_occasion_works_take_over_on_their_day():
+    s = Settings(occasions={"christmas": True})
+    pool = candidates(festive_works(), s, today=dt.date(2026, 12, 25), season="winter")
+    assert ids(pool) == {"nativity"}
+    assert pool.reasons == ["christmas"]
+
+
+def test_occasion_works_stay_out_on_other_days():
+    s = Settings(occasions={"christmas": True})
+    assert ids(candidates(festive_works(), s, today=dt.date(2026, 12, 28), season="winter")) == {"harbour", "skaters"}
+
+
+def test_occasion_off():
+    s = Settings(occasions={"christmas": False})
+    assert ids(candidates(festive_works(), s, today=dt.date(2026, 12, 25), season="winter")) == {"harbour", "skaters"}
+
+
+def test_occasion_content_switches():
+    day = dt.date(2027, 7, 14)
+    on = {"bastille_day": True}
+    assert "liberty" not in ids(candidates(festive_works(), Settings(occasions=on), today=day, season="summer"))
+    only_nudity = Settings(occasions=on, occasion_nudity=True)
+    assert "liberty" not in ids(candidates(festive_works(), only_nudity, today=day, season="summer"))
+    both = Settings(occasions=on, occasion_nudity=True, occasion_violence=True)
+    assert ids(candidates(festive_works(), both, today=day, season="summer")) == {"liberty"}
+    general = Settings(occasions=on, allow_nudity=True, occasion_violence=True)
+    assert ids(candidates(festive_works(), general, today=day, season="summer")) == {"liberty"}
+    # The occasion switches do not apply on other days.
+    assert "liberty" not in ids(candidates(festive_works(), both, today=dt.date(2027, 7, 15), season="summer"))
+
+
+def test_occasion_works_do_not_repeat_within_the_occasion():
+    works = [Work(f"xmas-{i}", occasions=frozenset({"christmas"})) for i in range(3)] + [Work("harbour")]
+    s = Settings(occasions={"christmas": True})
+    history = {"xmas-0": dt.date(2026, 12, 24), "xmas-1": dt.date(2025, 12, 25)}
+    assert ids(candidates(works, s, today=dt.date(2026, 12, 25), season="winter", history=history)) == {
+        "xmas-1",
+        "xmas-2",
+    }  # last year is fine
+
+
+def test_occasion_defaults_by_country():
+    nl = Settings.occasion_defaults("NL")
+    assert nl == {
+        "christmas": True,
+        "new_years_eve": True,
+        "kings_day": True,
+        "independence_day": False,
+        "bastille_day": False,
+        "armistice_day": False,
+        "ww2_remembrance": True,
+    }
+    assert Settings.occasion_defaults(None)["kings_day"] is False
+    assert Settings.occasion_defaults("US")["independence_day"] is True

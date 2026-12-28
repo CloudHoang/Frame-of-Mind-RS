@@ -65,6 +65,7 @@ tags:
     - summer
   weather:
     - fog
+  occasions: []
 content:
   nudity: false
   violence: false

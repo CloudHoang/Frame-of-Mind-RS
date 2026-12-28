@@ -235,3 +235,20 @@ async def test_nudity_switch(hass, catalog, tv, forecast):
     if manager.state.current != "cabanel-venus":
         assert "cabanel-venus" in {w.id for w in manager.pool.works}
     assert registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_allow_violence")
+
+
+async def test_occasion_switches(hass, catalog, tv, forecast):
+    hass.config.country = "NL"
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    registry = er.async_get(hass)
+
+    def switch(key):
+        return registry.async_get_entity_id("switch", DOMAIN, f"{entry.entry_id}_{key}")
+
+    assert hass.states.get(switch("occasion_kings_day")).state == "on"
+    assert hass.states.get(switch("occasion_bastille_day")).state == "off"
+    assert hass.states.get(switch("occasion_nudity")).state == "off"
+    await hass.services.async_call("switch", "turn_off", {"entity_id": switch("occasion_christmas")}, blocking=True)
+    assert manager.settings.occasions["christmas"] is False
+    assert manager.state.settings["occasions"]["christmas"] is False

@@ -1,0 +1,78 @@
+schema_version: 1
+id: nash-the-menin-road
+title: The Menin Road
+artist:
+  name: Paul Nash
+  born: 1889
+  died: 1946
+  nationality: British
+date:
+  display: '1919'
+  year: 1919
+medium: null
+dimensions_cm: null
+collection:
+  institution: Imperial War Museums, London
+  accession_number: Art.IWM ART 2242
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:The_Menin_Road.jpg
+  file_url: https://upload.wikimedia.org/wikipedia/commons/4/4f/The_Menin_Road.jpg
+  width: 5338
+  height: 3078
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1946; the work is out of copyright in the UK and the EU (life plus
+    70 years). It was commissioned by the British government, and its Crown copyright has
+    expired.
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: nash-the-menin-road.jpg
+  crop:
+    x: 0
+    y: 38
+    width: 5338
+    height: 3003
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2600386
+  sha256: 45ff3f282a99abd38fb1b3a5610e981c01dda5841eddee9795d0aafda561f507
+colors:
+  dominant:
+    - hex: '#4f4332'
+      share: 0.263
+    - hex: '#857252'
+      share: 0.255
+    - hex: '#b5ae96'
+      share: 0.17
+    - hex: '#726f67'
+      share: 0.134
+    - hex: '#251f23'
+      share: 0.093
+  brightness: 0.424
+  warmth: 0.383
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - armistice_day
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Flooded shell holes and shattered tree stumps fill a ruined battlefield near Ypres, lit
+    by shafts of light from a stormy sky. Nash painted it in 1919 for a planned Hall of Remembrance.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

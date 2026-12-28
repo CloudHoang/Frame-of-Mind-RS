@@ -59,6 +59,7 @@ tags:
   seasons:
     - autumn
   weather: []
+  occasions: []
 content:
   nudity: false
   violence: false

@@ -47,6 +47,7 @@ tags:
     - autumn
   weather:
     - wind
+  occasions: []
 content:
   nudity: false
   violence: false

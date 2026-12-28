@@ -1,0 +1,80 @@
+schema_version: 1
+id: honthorst-adoration-of-the-shepherds
+title: Adoration of the Shepherds
+artist:
+  name: Gerard van Honthorst
+  born: 1592
+  died: 1656
+  nationality: Dutch
+date:
+  display: '1622'
+  year: 1622
+medium: null
+dimensions_cm: null
+collection:
+  institution: Wallraf-Richartz-Museum, Cologne
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/0/05/Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg
+  width: 2057
+  height: 1690
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1656; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: honthorst-adoration-of-the-shepherds.jpg
+  crop:
+    x: 0
+    y: 266
+    width: 2057
+    height: 1157
+  upscaled: true
+  width: 3840
+  height: 2160
+  bytes: 1379448
+  sha256: 7015d1288e65174bf97c5ca371d1f0ccb2a3940bc0ca399e85f64f9fbdc5d487
+colors:
+  dominant:
+    - hex: '#1b100d'
+      share: 0.543
+    - hex: '#431f12'
+      share: 0.189
+    - hex: '#822e1c'
+      share: 0.1
+    - hex: '#d6a973'
+      share: 0.071
+    - hex: '#7d4d25'
+      share: 0.065
+  brightness: 0.181
+  warmth: 0.458
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - christmas
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Shepherds crowd around the manger as Mary lifts the cloth from the newborn Christ, who
+    seems to give off the only light. Honthorst learned this candlelit drama in Rome from
+    the work of Caravaggio.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

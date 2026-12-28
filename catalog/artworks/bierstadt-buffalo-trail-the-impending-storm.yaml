@@ -61,6 +61,7 @@ tags:
     - summer
   weather:
     - storm
+  occasions: []
   topical: true
 content:
   nudity: false

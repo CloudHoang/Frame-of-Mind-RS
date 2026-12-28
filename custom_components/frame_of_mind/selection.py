@@ -35,6 +35,18 @@ CONFLICTS: dict[str, frozenset[str]] = {
     "storm": frozenset({"calm"}),
 }
 
+# Occasions, with the countries (ISO 3166 codes) whose installations have them on by default.
+# None: on by default everywhere.
+OCCASIONS: dict[str, frozenset[str] | None] = {
+    "christmas": None,
+    "new_years_eve": None,
+    "kings_day": frozenset({"NL"}),
+    "independence_day": frozenset({"US"}),
+    "bastille_day": frozenset({"FR"}),
+    "armistice_day": frozenset({"AU", "BE", "CA", "FR", "GB", "NZ"}),
+    "ww2_remembrance": frozenset({"BE", "FR", "GB", "NL"}),
+}
+
 MATCH_WEIGHT = 5.0  # how much more likely a work is when its weather matches the forecast
 
 
@@ -56,6 +68,7 @@ class Work:
     nudity: bool = False
     violence: bool = False
     topical: bool = False  # only shown when its weather is forecast
+    occasions: frozenset[str] = frozenset()  # only shown on these occasions
 
     @classmethod
     def from_catalog(cls, entry: Mapping) -> Work:
@@ -68,6 +81,7 @@ class Work:
             nudity=bool(content.get("nudity")),
             violence=bool(content.get("violence")),
             topical=bool(tags.get("topical")),
+            occasions=frozenset(tags.get("occasions", ())),
         )
 
 
@@ -82,6 +96,14 @@ class Settings:
     repeat_days: int = 60
     allow_nudity: bool = False
     allow_violence: bool = False
+    occasions: dict[str, bool] = field(default_factory=lambda: dict.fromkeys(OCCASIONS, False))
+    occasion_nudity: bool = False  # allow nudity in occasion works on their day
+    occasion_violence: bool = False
+
+    @classmethod
+    def occasion_defaults(cls, country: str | None) -> dict[str, bool]:
+        """Which occasions are on for a new installation in this country."""
+        return {name: homes is None or country in homes for name, homes in OCCASIONS.items()}
 
 
 @dataclass(frozen=True)
@@ -91,6 +113,32 @@ class Choice:
     id: str
     reason: str
     pool_size: int
+
+
+def occasions_on(day: dt.date, country: str | None = None) -> frozenset[str]:
+    """Return the occasions that fall on a date, in a country where the date depends on it."""
+    found = set()
+    if day.month == 12 and 24 <= day.day <= 26:
+        found.add("christmas")
+    if day.month == 12 and day.day == 31:
+        found.add("new_years_eve")
+    # King's Day is on 27 April, or on the 26th when the 27th is a Sunday.
+    kings_day = dt.date(day.year, 4, 27)
+    if kings_day.weekday() == 6:
+        kings_day = dt.date(day.year, 4, 26)
+    if day == kings_day:
+        found.add("kings_day")
+    if day.month == 7 and day.day == 4:
+        found.add("independence_day")
+    if day.month == 7 and day.day == 14:
+        found.add("bastille_day")
+    if day.month == 11 and day.day == 11:
+        found.add("armistice_day")
+    # The Netherlands remembers on 4 May and celebrates liberation on 5 May; elsewhere VE Day, 8 May.
+    ww2_days = (4, 5) if country == "NL" else (8,)
+    if day.month == 5 and day.day in ww2_days:
+        found.add("ww2_remembrance")
+    return frozenset(found)
 
 
 def season_for(day: dt.date, southern: bool = False) -> str:
@@ -124,6 +172,7 @@ def candidates(
     forecast: frozenset[str] = frozenset(),
     history: Mapping[str, dt.date] | None = None,
     exclude: Iterable[str] = (),
+    country: str | None = None,
 ) -> Pool | None:
     """Return the works a choice would be drawn from, or None when no work is allowed at all.
 
@@ -138,21 +187,37 @@ def candidates(
     never_weather = {w for w, p in settings.weather.items() if p is Preference.NEVER}
 
     # 1. Never always wins, and so do the content rules.
+    base = [
+        w for w in works if w.id not in excluded and not (w.seasons & never_seasons) and not (w.weather & never_weather)
+    ]
+
+    # 2. On an occasion, its works take over. Their day may relax the content rules.
+    today_occasions = {o for o in occasions_on(today, country) if settings.occasions.get(o)}
+    if today_occasions:
+        festive = [
+            w
+            for w in base
+            if w.occasions & today_occasions
+            and (settings.allow_nudity or settings.occasion_nudity or not w.nudity)
+            and (settings.allow_violence or settings.occasion_violence or not w.violence)
+        ]
+        if festive:
+            names = sorted({o for w in festive for o in w.occasions & today_occasions})
+            return _unrepeated(festive, [1.0] * len(festive), names, history, today, settings.repeat_days)
+
     allowed = [
-        w
-        for w in works
-        if w.id not in excluded
-        and not (w.seasons & never_seasons)
-        and not (w.weather & never_weather)
-        and (settings.allow_nudity or not w.nudity)
-        and (settings.allow_violence or not w.violence)
+        w for w in base if (settings.allow_nudity or not w.nudity) and (settings.allow_violence or not w.violence)
     ]
     if not allowed:
         return None
+    # Occasion works stay out on other days.
+    ordinary = [w for w in allowed if not w.occasions]
+    if ordinary:
+        allowed = ordinary
 
     reasons: list[str] = []
 
-    # 2. Season sets the pool.
+    # 3. Season sets the pool.
     pool = allowed
     if settings.season_mode:
         wanted = {season} | {s for s, p in settings.seasons.items() if p is Preference.ALWAYS}
@@ -162,7 +227,7 @@ def candidates(
             pool = in_season
             reasons.append(season)
 
-    # 3. Weather adjusts the odds and leaves out contradictions. Topical works
+    # 4. Weather adjusts the odds and leaves out contradictions. Topical works
     #    (a rainy street, a thunderstorm) only appear when their weather is forecast.
     weights = [1.0] * len(pool)
     if settings.weather_mode:
@@ -176,8 +241,19 @@ def candidates(
                 pool = fitting
             weights = [MATCH_WEIGHT if w.weather & active else 1.0 for w in pool]
 
-    # 4. No repeats within the window; fall back to the least recently shown.
-    cutoff = today - dt.timedelta(days=settings.repeat_days)
+    return _unrepeated(pool, weights, reasons, history, today, settings.repeat_days)
+
+
+def _unrepeated(
+    pool: list[Work],
+    weights: list[float],
+    reasons: list[str],
+    history: Mapping[str, dt.date],
+    today: dt.date,
+    repeat_days: int,
+) -> Pool:
+    """5. No repeats within the window; fall back to the least recently shown."""
+    cutoff = today - dt.timedelta(days=repeat_days)
     fresh = [i for i, w in enumerate(pool) if history.get(w.id, dt.date.min) <= cutoff]
     if fresh:
         chosen_from = [pool[i] for i in fresh]
@@ -199,11 +275,21 @@ def choose(
     forecast: frozenset[str] = frozenset(),
     history: Mapping[str, dt.date] | None = None,
     exclude: Iterable[str] = (),
+    country: str | None = None,
     rng: random.Random | None = None,
 ) -> Choice | None:
     """Choose a work from the candidates, or return None when no work is allowed at all."""
     rng = rng or random.Random()
-    pool = candidates(works, settings, today=today, season=season, forecast=forecast, history=history, exclude=exclude)
+    pool = candidates(
+        works,
+        settings,
+        today=today,
+        season=season,
+        forecast=forecast,
+        history=history,
+        exclude=exclude,
+        country=country,
+    )
     if pool is None:
         return None
     chosen = rng.choices(pool.works, weights=pool.weights, k=1)[0]

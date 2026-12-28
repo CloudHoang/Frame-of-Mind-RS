@@ -1,0 +1,82 @@
+schema_version: 1
+id: bruegel-census-at-bethlehem
+title: The Census at Bethlehem
+artist:
+  name: Pieter Bruegel the Elder
+  born: 1525
+  died: 1569
+  nationality: Flemish
+date:
+  display: '1566'
+  year: 1566
+medium: null
+dimensions_cm: null
+collection:
+  institution: Royal Museums of Fine Arts of Belgium, Brussels
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Numbering_at_Bethlehem_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/e/ea/Pieter_Bruegel_the_Elder_-_The_Numbering_at_Bethlehem_-_Google_Art_Project.jpg
+  width: 15647
+  height: 10843
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1569; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: bruegel-census-at-bethlehem.jpg
+  crop:
+    x: 0
+    y: 1021
+    width: 15647
+    height: 8801
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3528978
+  sha256: c12d2fd22da939809f0b5abee0b395ac1df1e92c73923448ff7e2d4601a3c1b1
+colors:
+  dominant:
+    - hex: '#504234'
+      share: 0.206
+    - hex: '#9c9071'
+      share: 0.205
+    - hex: '#807860'
+      share: 0.173
+    - hex: '#3b332d'
+      share: 0.161
+    - hex: '#64604c'
+      share: 0.155
+  brightness: 0.405
+  warmth: 0.477
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+  occasions:
+    - christmas
+content:
+  nudity: false
+  violence: false
+  notes: null
+description:
+  en: >-
+    Mary, on a donkey led by Joseph, arrives in a snowbound Flemish village where people crowd
+    an inn to be registered and pay their taxes. Bruegel set the census of the Christmas story
+    in his own time and country.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

@@ -43,6 +43,39 @@
         "state": {
           "on": "mdi:sword-cross"
         }
+      },
+      "occasion_nudity": {
+        "default": "mdi:eye-off-outline",
+        "state": {
+          "on": "mdi:eye-outline"
+        }
+      },
+      "occasion_violence": {
+        "default": "mdi:shield-check-outline",
+        "state": {
+          "on": "mdi:sword-cross"
+        }
+      },
+      "occasion_christmas": {
+        "default": "mdi:pine-tree"
+      },
+      "occasion_new_years_eve": {
+        "default": "mdi:party-popper"
+      },
+      "occasion_kings_day": {
+        "default": "mdi:crown"
+      },
+      "occasion_independence_day": {
+        "default": "mdi:flag"
+      },
+      "occasion_bastille_day": {
+        "default": "mdi:flag-variant"
+      },
+      "occasion_armistice_day": {
+        "default": "mdi:flower-poppy"
+      },
+      "occasion_ww2_remembrance": {
+        "default": "mdi:candle"
       }
     },
     "number": {

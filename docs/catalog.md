@@ -65,6 +65,7 @@ tags:
   seasons: [winter]            # empty: suits any season
   weather: [freezing]          # empty: neutral
   topical: false               # optional; true: only when this weather is forecast
+  occasions: []                # e.g. [christmas]: only on that day; empty: none
 content:
   nudity: false
   violence: false
@@ -111,6 +112,16 @@ other days it is neutral. Set `topical: true` for a work that is *about* its
 weather and looks out of place otherwise, such as umbrellas in the rain. It is
 then shown only when one of its weather types is forecast. Use it sparingly: a
 snowy landscape suits any winter day, so it should not be topical.
+
+**Occasions.** Tag a work with an occasion (`christmas`, `new_years_eve`,
+`kings_day`, `independence_day`, `bastille_day`, `armistice_day`,
+`ww2_remembrance`) when it is made for that day,
+such as a nativity scene or *Washington Crossing the Delaware*. It is then
+shown only on that day, and never on others. Leave a merely wintry scene
+untagged: it can appear any winter day. Give each occasion several works, so
+that an occasion of more than one day, like Christmas, can show a different one
+each day, and so that a milder work is available when an occasion's best-known
+work shows nudity or violence.
 
 **Content.** Set `nudity` or `violence` to true when the work shows them, even
 in small figures. Such works may be in the catalogue, but they are left out

@@ -1,0 +1,78 @@
+schema_version: 1
+id: sargent-gassed
+title: Gassed
+artist:
+  name: John Singer Sargent
+  born: 1856
+  died: 1925
+  nationality: American
+date:
+  display: '1919'
+  year: 1919
+medium: null
+dimensions_cm: null
+collection:
+  institution: Imperial War Museums, London
+  accession_number: Art.IWM ART 1460
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: https://commons.wikimedia.org/wiki/File:Gassed_Art.IWMART1460.jpg
+  file_url: https://upload.wikimedia.org/wikipedia/commons/1/1f/Gassed_Art.IWMART1460.jpg
+  width: 13565
+  height: 5044
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1925; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: sargent-gassed.jpg
+  crop:
+    x: 2299
+    y: 0
+    width: 8967
+    height: 5044
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3844371
+  sha256: 63f538807015b565041ad5f7f9859ad026d253bcb74f2bc1be240ff8da3143e9
+colors:
+  dominant:
+    - hex: '#d6cb99'
+      share: 0.345
+    - hex: '#826d39'
+      share: 0.188
+    - hex: '#655129'
+      share: 0.187
+    - hex: '#46341b'
+      share: 0.111
+    - hex: '#a58c41'
+      share: 0.1
+  brightness: 0.568
+  warmth: 0.813
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - armistice_day
+content:
+  nudity: false
+  violence: true
+  notes: Wounded and gassed soldiers lie on the ground around the line of blinded men.
+description:
+  en: >-
+    Soldiers blinded by mustard gas, their eyes bandaged, are led in a line towards a dressing
+    station while wounded men lie on the ground around them. Sargent painted it after visiting
+    the Western Front as an official war artist in 1918.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

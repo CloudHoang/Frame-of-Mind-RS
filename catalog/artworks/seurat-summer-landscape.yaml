@@ -60,6 +60,7 @@ tags:
     - summer
   weather:
     - sunny
+  occasions: []
 content:
   nudity: false
   violence: false

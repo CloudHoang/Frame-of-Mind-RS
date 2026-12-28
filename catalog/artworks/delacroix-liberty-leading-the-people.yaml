@@ -1,0 +1,80 @@
+schema_version: 1
+id: delacroix-liberty-leading-the-people
+title: Liberty Leading the People
+artist:
+  name: Eugène Delacroix
+  born: 1798
+  died: 1863
+  nationality: French
+date:
+  display: '1830'
+  year: 1830
+medium: null
+dimensions_cm: null
+collection:
+  institution: Musée du Louvre, Paris
+  accession_number: null
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/5/5d/Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg
+  width: 5946
+  height: 4771
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1863; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: null
+image:
+  file: delacroix-liberty-leading-the-people.jpg
+  crop:
+    x: 0
+    y: 0
+    width: 5946
+    height: 3345
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2671819
+  sha256: bb2653fc81306c0fee39592daef5dbd15d97b61d62738223deabe212891956cb
+colors:
+  dominant:
+    - hex: '#57452b'
+      share: 0.241
+    - hex: '#878473'
+      share: 0.213
+    - hex: '#22211a'
+      share: 0.205
+    - hex: '#bab49a'
+      share: 0.171
+    - hex: '#8c7b55'
+      share: 0.089
+  brightness: 0.418
+  warmth: 0.439
+tags:
+  seasons:
+    - summer
+  weather: []
+  occasions:
+    - bastille_day
+content:
+  nudity: true
+  violence: true
+  notes: Liberty is bare-breasted; the dead lie on the barricade in the foreground.
+description:
+  en: >-
+    Liberty, holding the tricolour high, leads Parisians of every class over a barricade during
+    the July Revolution of 1830. The painting has become a symbol of the French Republic.
+review:
+  identity: probable
+  source: verified
+  notes: >-
+    Added for occasions. Title, artist and collection taken from Wikimedia Commons; not yet
+    checked against the collection record.

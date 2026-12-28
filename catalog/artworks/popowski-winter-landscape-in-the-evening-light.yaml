@@ -61,6 +61,7 @@ tags:
   weather:
     - snow
     - freezing
+  occasions: []
 content:
   nudity: false
   violence: false
