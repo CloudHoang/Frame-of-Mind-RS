@@ -162,3 +162,30 @@ see [docs/licensing.md](docs/licensing.md) for the status of each reproduction.
 
 Frame of Mind is not affiliated with Samsung. "The Frame" is a trademark of
 Samsung Electronics.
+
+## Thank you
+
+Frame of Mind exists because museums and open projects share their work
+freely.
+
+**Collections**, for the high-resolution reproductions they make openly
+available:
+
+- The [National Gallery of Art](https://www.nga.gov/), Washington, whose
+  [open data](https://github.com/NationalGalleryOfArt/opendata) and CC0 images
+  are the source of most of the catalogue
+- The [Rijksmuseum](https://www.rijksmuseum.nl/), Amsterdam
+- The [Metropolitan Museum of Art](https://www.metmuseum.org/), New York
+- The [Imperial War Museums](https://www.iwm.org.uk/), London
+- [Google Arts & Culture](https://artsandculture.google.com/)
+- The many other museums whose works appear in the catalogue; each work's
+  entry names its collection
+
+**Open projects and their volunteers**:
+
+- [Wikimedia Commons](https://commons.wikimedia.org/) and
+  [Wikidata](https://www.wikidata.org/), and everyone who uploads, describes and
+  checks their reproductions, for many of the other works and for help in
+  identifying them
+- [SamsungTV Smart](https://github.com/TheFab21/ha-samsungtv-smart), the
+  Home Assistant integration that makes Art Mode work
