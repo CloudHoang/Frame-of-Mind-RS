@@ -1,0 +1,89 @@
+schema_version: 1
+id: bierstadt-among-the-sierra-nevada-california
+title: Among the Sierra Nevada, California
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: '1868'
+  year: 1868
+medium: oil on canvas
+dimensions_cm:
+  height: 183.0
+  width: 305.0
+collection:
+  institution: Smithsonian American Art Museum, Washington
+  accession_number: 1977.107.1
+  url: null
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/5/5f/Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 10500
+  height: 6298
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: >-
+    Smithsonian American Art Museum, Bequest of Helen Huntington Hull, granddaughter of William
+    Brown Dinsmore, who acquired the painting in 1873 for “The Locusts,” the family estate
+    in Dutchess County, New York
+image:
+  file: bierstadt-among-the-sierra-nevada-california.jpg
+  crop:
+    x: 0
+    y: 235
+    width: 10500
+    height: 5906
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2536836
+  sha256: 4a23494e888a3fa0a63e328f77321d81b3ec73fa9ae847517196f3aee96f0b9b
+colors:
+  dominant:
+    - hex: '#252624'
+      share: 0.257
+    - hex: '#72716e'
+      share: 0.188
+    - hex: '#9e9988'
+      share: 0.174
+    - hex: '#504f4f'
+      share: 0.15
+    - hex: '#413d2d'
+      share: 0.144
+  brightness: 0.396
+  key: 0.571
+  shadows: 0.136
+  warmth: 0.21
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Sunlight breaks through storm clouds over snowy peaks and waterfalls, onto a mountain
+    lake where deer come down to drink. Bierstadt painted this grand, idealised view of the
+    Sierra in Rome in 1868 and showed it in Europe before it came to America.
+review:
+  identity: verified
+  source: verified
+  notes: Added from Wikimedia Commons; details checked against the collection's record.

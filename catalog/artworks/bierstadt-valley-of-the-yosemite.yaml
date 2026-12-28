@@ -1,0 +1,88 @@
+schema_version: 1
+id: bierstadt-valley-of-the-yosemite
+title: Valley of the Yosemite
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: '1864'
+  year: 1864
+medium: oil on paperboard
+dimensions_cm:
+  height: 30.2
+  width: 48.9
+collection:
+  institution: Museum of Fine Arts, Boston
+  accession_number: null
+  url: http://www.mfa.org/collections/object/valley-of-the-yosemite-33107
+source:
+  provider: wikimedia_commons
+  page_url: >-
+    https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Valley_of_the_Yosemite_-_Google_Art_Project.jpg
+  file_url: >-
+    https://upload.wikimedia.org/wikipedia/commons/e/e6/Albert_Bierstadt_-_Valley_of_the_Yosemite_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  width: 6301
+  height: 3898
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: pd_art
+  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
+  credit: >-
+    Museum of Fine Arts, Boston, Gift of Martha C. Karolik for the M. and M. Karolik Collection
+    of American Paintings, 1815–1865
+image:
+  file: bierstadt-valley-of-the-yosemite.jpg
+  crop:
+    x: 0
+    y: 177
+    width: 6301
+    height: 3544
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3448602
+  sha256: 0e13705d6d23285f3dd07061e9b255bcf5a09910ff800a79129aaa0cca4327a0
+colors:
+  dominant:
+    - hex: '#605441'
+      share: 0.213
+    - hex: '#9c9381'
+      share: 0.189
+    - hex: '#a2865e'
+      share: 0.169
+    - hex: '#44301d'
+      share: 0.159
+    - hex: '#986a2b'
+      share: 0.148
+  brightness: 0.489
+  key: 0.712
+  shadows: 0.242
+  warmth: 0.684
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Golden evening light pours into Yosemite Valley between towering granite cliffs, while
+    deer drink at the edge of the river. Bierstadt painted this small oil on board from sketches
+    made on his first visit to Yosemite in 1863.
+review:
+  identity: verified
+  source: verified
+  notes: Added from Wikimedia Commons; details checked against the collection's record.
