@@ -10,50 +10,25 @@ new release.
 
 ## [Unreleased]
 
-### Added
-
-- A star on each work in the *recently shown* card, to add it to or remove it
-  from your favourites.
-
-### Changed
-
-- On the Frame of Mind page, the works up next and the recently shown works
-  follow the painting on screen, and the settings take the right-hand column.
-  On a phone, the works up next come before the recently shown ones.
-
-### Fixed
-
-- When the small copies of the paintings cannot be fetched, Frame of Mind now
-  says so once in the log, and tries again each time it loads the catalogue.
-- The occasion, season and weather devices are now linked to the main device
-  in the way Home Assistant 2026.12 expects, which removes a deprecation
-  warning.
-
-## [0.2.1b2] - 2026-12-28
+## [0.2.1] - 2026-12-28
 
 ### Added
 
-- The catalogue now comes with a small copy of each painting. The *recently
-  shown* and *up next* cards show these, so they show the paintings and not
-  only their colours, also for works not shown yet, without loading the full
-  images.
-- A Frame of Mind page in the sidebar with the painting on screen, the
-  recently shown works, the works up next and all settings. Settings →
-  Devices & services opens it for the integration.
-- The Frame of Mind device page links to the Frame of Mind page, and the
-  integration's options say where the other settings are.
-
-## [0.2.1b1] - 2026-12-28
-
-### Added
-
-- Three more dashboard cards: *recently shown* (the works shown lately, with
-  small pictures), *up next* (the works most likely to come next, with their
-  chances) and *settings* (every setting, grouped as general, occasions,
-  seasons and weather).
+- A Frame of Mind page in the sidebar with the painting on screen, the works
+  up next, the recently shown works and all settings. Settings → Devices &
+  services opens it for the integration, the Frame of Mind device page links to
+  it, and the integration's options say where the other settings are.
+- Three more dashboard cards: *recently shown* (the works shown lately, each
+  with a star to add it to or remove it from your favourites), *up next* (the
+  works most likely to come next, with their chances) and *settings* (every
+  setting, grouped as general, occasions, seasons and weather).
+- The catalogue now comes with a small copy of each painting, which the cards
+  show without loading the full images. When the copies cannot be fetched,
+  Frame of Mind says so once in the log and the cards show the paintings'
+  colours.
 - The Artwork sensor has a `recent` attribute with the works shown lately, and
-  each work in the Candidates sensor's `works` now has its main colours and,
-  once shown, a small picture.
+  each work in the Candidates sensor's `works` now has its main colours and a
+  small picture.
 
 ### Changed
 
@@ -127,8 +102,7 @@ behaviour may still change between 0.x versions.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b2...HEAD
-[0.2.1b2]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b1...v0.2.1b2
-[0.2.1b1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1b1
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
