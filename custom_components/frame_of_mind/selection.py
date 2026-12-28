@@ -101,7 +101,21 @@ def season_for(day: dt.date, southern: bool = False) -> str:
     return ("winter", "spring", "summer", "autumn")[index]
 
 
-def choose(
+@dataclass
+class Pool:
+    """The works the next choice is drawn from, each with its relative weight."""
+
+    works: list[Work]
+    weights: list[float]
+    reasons: list[str]
+
+    def chances(self) -> dict[str, float]:
+        """The chance of each work being chosen, from 0 to 1."""
+        total = sum(self.weights)
+        return {w.id: weight / total for w, weight in zip(self.works, self.weights, strict=True)}
+
+
+def candidates(
     works: Iterable[Work],
     settings: Settings,
     *,
@@ -110,15 +124,13 @@ def choose(
     forecast: frozenset[str] = frozenset(),
     history: Mapping[str, dt.date] | None = None,
     exclude: Iterable[str] = (),
-    rng: random.Random | None = None,
-) -> Choice | None:
-    """Choose a work, or return None when no work is allowed at all.
+) -> Pool | None:
+    """Return the works a choice would be drawn from, or None when no work is allowed at all.
 
     ``history`` maps work ids to the date each was last shown. ``exclude``
     holds ids that must not be chosen (the work on screen now, works the
     user has hidden).
     """
-    rng = rng or random.Random()
     history = history or {}
     excluded = set(exclude)
 
@@ -168,15 +180,34 @@ def choose(
     cutoff = today - dt.timedelta(days=settings.repeat_days)
     fresh = [i for i, w in enumerate(pool) if history.get(w.id, dt.date.min) <= cutoff]
     if fresh:
-        candidates = [pool[i] for i in fresh]
+        chosen_from = [pool[i] for i in fresh]
         weights = [weights[i] for i in fresh]
     else:
         oldest = min(history.get(w.id, dt.date.min) for w in pool)
         indices = [i for i, w in enumerate(pool) if history.get(w.id, dt.date.min) == oldest]
-        candidates = [pool[i] for i in indices]
+        chosen_from = [pool[i] for i in indices]
         weights = [weights[i] for i in indices]
+    return Pool(works=chosen_from, weights=weights, reasons=reasons)
 
-    chosen = rng.choices(candidates, weights=weights, k=1)[0]
+
+def choose(
+    works: Iterable[Work],
+    settings: Settings,
+    *,
+    today: dt.date,
+    season: str,
+    forecast: frozenset[str] = frozenset(),
+    history: Mapping[str, dt.date] | None = None,
+    exclude: Iterable[str] = (),
+    rng: random.Random | None = None,
+) -> Choice | None:
+    """Choose a work from the candidates, or return None when no work is allowed at all."""
+    rng = rng or random.Random()
+    pool = candidates(works, settings, today=today, season=season, forecast=forecast, history=history, exclude=exclude)
+    if pool is None:
+        return None
+    chosen = rng.choices(pool.works, weights=pool.weights, k=1)[0]
+    reasons = list(pool.reasons)
     if settings.weather_mode and forecast and chosen.weather & set(forecast):
         reasons.append("matches the forecast: " + ", ".join(sorted(chosen.weather & set(forecast))))
-    return Choice(id=chosen.id, reason="; ".join(reasons) or "any", pool_size=len(candidates))
+    return Choice(id=chosen.id, reason="; ".join(reasons) or "any", pool_size=len(pool.works))

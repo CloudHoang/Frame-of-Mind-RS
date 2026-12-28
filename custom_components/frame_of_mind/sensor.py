@@ -1,10 +1,10 @@
-"""Sensors for the work on screen: title, artist and description."""
+"""Sensors for the work on screen (title, artist, description) and the works the next choice is drawn from."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -19,7 +19,9 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: FrameOfMindConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     manager = entry.runtime_data
-    async_add_entities([ArtworkSensor(manager), ArtistSensor(manager), DescriptionSensor(manager)])
+    async_add_entities(
+        [ArtworkSensor(manager), ArtistSensor(manager), DescriptionSensor(manager), CandidatesSensor(manager)]
+    )
 
 
 class ArtworkSensor(FrameOfMindEntity, SensorEntity):
@@ -109,6 +111,37 @@ class DescriptionSensor(FrameOfMindEntity, SensorEntity):
             return None
         # A state holds at most 255 characters; the full text stays on the Artwork sensor.
         return text if len(text) <= MAX_STATE else text[: MAX_STATE - 1].rstrip() + "…"
+
+
+class CandidatesSensor(FrameOfMindEntity, SensorEntity):
+    """How many works the next choice is drawn from, with the list as an attribute."""
+
+    _attr_native_unit_of_measurement = "works"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    # The list is long and changes daily: keep it out of the recorder.
+    _unrecorded_attributes = frozenset({"works"})
+
+    def __init__(self, manager) -> None:
+        super().__init__(manager, "candidates")
+
+    @property
+    def native_value(self) -> int | None:
+        pool = self.manager.pool
+        return len(pool.works) if pool else 0
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        pool = self.manager.pool
+        if pool is None:
+            return {"rules": None, "works": []}
+        chances = pool.chances()
+        works = []
+        for work_id, chance in sorted(chances.items(), key=lambda item: (-item[1], item[0])):
+            artwork = self.manager.works[work_id]
+            works.append(
+                {"id": work_id, "title": artwork.title, "artist": artwork.artist, "chance": round(chance * 100, 1)}
+            )
+        return {"rules": "; ".join(pool.reasons) or "any", "works": works}
 
 
 def _life(artist: dict[str, Any]) -> str | None:

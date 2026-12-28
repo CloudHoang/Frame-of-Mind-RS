@@ -27,5 +27,6 @@ TV_KEEP: Final = 8
 CACHE_KEEP: Final = 24
 
 CATALOG_REFRESH_HOURS: Final = 24
+FORECAST_INTERVAL: Final = dt.timedelta(hours=1)  # keeps the candidates sensor current
 RETRY_INTERVAL: Final = dt.timedelta(minutes=15)
 STORAGE_VERSION: Final = 1

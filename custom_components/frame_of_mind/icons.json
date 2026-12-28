@@ -9,6 +9,9 @@
       },
       "description": {
         "default": "mdi:text-box-outline"
+      },
+      "candidates": {
+        "default": "mdi:cards-outline"
       }
     },
     "button": {

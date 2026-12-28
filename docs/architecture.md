@@ -96,6 +96,7 @@ evening) is mapped as follows:
 |---|---|
 | Sensor *Artwork* | The title of the work on screen. Attributes hold the artist, date, collection, credit, description, colours, tags, the forecast used and why the work was chosen. Its picture is the work itself. |
 | Sensors *Artist*, *Description* | The artist (with life dates as attributes) and a short description of the work on screen, for dashboards. |
+| Sensor *Candidates* | How many works the next change would be drawn from. The `works` attribute lists each with its title, artist and chance in percent (most likely first); `rules` says which rules shaped the pool. It uses the same rules as the change itself, and is updated when settings or the catalogue change, after each change, and hourly with the forecast. The list is not stored in the recorder. |
 | Button *Next artwork* | Choose another work now, by the same rules. |
 | Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
 | Select *Artwork* | Show a work of your choice until the next daily change. |

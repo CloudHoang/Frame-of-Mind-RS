@@ -39,13 +39,14 @@ from .const import (
     DEFAULT_HOT,
     DEFAULT_REPEAT_DAYS,
     DOMAIN,
+    FORECAST_INTERVAL,
     RETRY_INTERVAL,
     SAMSUNG_DOMAIN,
     STORAGE_VERSION,
     TV_KEEP,
 )
 from .forecast import weather_types
-from .selection import SEASONS, WEATHER_TYPES, Preference, Settings, Work, choose, season_for
+from .selection import SEASONS, WEATHER_TYPES, Pool, Preference, Settings, Work, candidates, choose, season_for
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -83,6 +84,8 @@ class FrameManager:
         self.settings = Settings()
         self.works: dict[str, Artwork] = {}
         self.last_error: str | None = None
+        self.pool: Pool | None = None  # what the next choice would be drawn from
+        self._latest_forecast: frozenset[str] = frozenset()
 
     # ----- set-up ---------------------------------------------------------
 
@@ -94,6 +97,7 @@ class FrameManager:
         if stored:
             self.state = State(**{k: v for k, v in stored.items() if k in State.__dataclass_fields__})
         self._load_settings()
+        self._latest_forecast = await self._forecast()
         await self.async_refresh_catalog()
 
         hour, minute, second = (int(part) for part in self._option(CONF_CHANGE_TIME, DEFAULT_CHANGE_TIME).split(":"))
@@ -102,6 +106,7 @@ class FrameManager:
             async_track_time_interval(self.hass, self._scheduled_refresh, dt.timedelta(hours=CATALOG_REFRESH_HOURS)),
             async_track_state_change_event(self.hass, [self._option(CONF_TV)], self._tv_changed),
             async_track_time_interval(self.hass, self._retry, RETRY_INTERVAL),
+            async_track_time_interval(self.hass, self._scheduled_forecast, FORECAST_INTERVAL),
         ]
         # Catch up on a change missed while Home Assistant was down.
         if self.state.rotation and self._change_due():
@@ -128,6 +133,7 @@ class FrameManager:
 
     @callback
     def _notify(self) -> None:
+        self._update_pool()
         for listener in list(self._listeners):
             listener()
 
@@ -153,6 +159,8 @@ class FrameManager:
             self.settings.weather[name] = Preference(pref)
         for key, value in changes.items():
             setattr(self.settings, key, value)
+        if "weather_mode" in changes:
+            self._latest_forecast = await self._forecast()
         self.state.settings = {
             "season_mode": self.settings.season_mode,
             "weather_mode": self.settings.weather_mode,
@@ -234,25 +242,38 @@ class FrameManager:
             hot_c=float(self._option(CONF_HOT, DEFAULT_HOT)),
         )
 
+    def _rules(self, forecast: frozenset[str]) -> dict[str, Any]:
+        """The arguments the selection rules need, as things stand now."""
+        today = dt_util.now().date()
+        exclude = set(self.state.hidden)
+        if self.state.current:
+            exclude.add(self.state.current)
+        return {
+            "works": [Work.from_catalog(w.data) for w in self.works.values()],
+            "settings": self.settings,
+            "today": today,
+            "season": season_for(today, southern=self.hass.config.latitude < 0),
+            "forecast": forecast,
+            "history": {k: dt.date.fromisoformat(v) for k, v in self.state.history.items()},
+            "exclude": exclude,
+        }
+
+    @callback
+    def _update_pool(self) -> None:
+        self.pool = candidates(**self._rules(self._latest_forecast)) if self.works else None
+
+    async def _scheduled_forecast(self, _now: dt.datetime) -> None:
+        """Keep the candidates in step with the forecast and the date."""
+        self._latest_forecast = await self._forecast()
+        self._notify()
+
     async def async_next(self) -> None:
         """Choose a new work by the rules and show it."""
         if not self.works:
             raise HomeAssistantError("The Frame of Mind catalogue is not loaded")
-        today = dt_util.now().date()
         forecast = await self._forecast()
-        history = {k: dt.date.fromisoformat(v) for k, v in self.state.history.items()}
-        exclude = set(self.state.hidden)
-        if self.state.current:
-            exclude.add(self.state.current)
-        choice = choose(
-            [Work.from_catalog(w.data) for w in self.works.values()],
-            self.settings,
-            today=today,
-            season=season_for(today, southern=self.hass.config.latitude < 0),
-            forecast=forecast,
-            history=history,
-            exclude=exclude,
-        )
+        self._latest_forecast = forecast
+        choice = choose(**self._rules(forecast))
         if choice is None:
             raise HomeAssistantError("No artwork is allowed by the current settings")
         self.state.forecast = sorted(forecast)

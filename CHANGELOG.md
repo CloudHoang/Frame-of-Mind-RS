@@ -19,7 +19,7 @@ new release.
 - Topical works, such as rainy street scenes, which only appear when their
   weather is forecast.
 - No repeats within a configurable number of days.
-- Entities: Artwork, Artist and Description sensors; Next artwork and Never
+- Entities: Artwork, Artist, Description and Candidates sensors; Next artwork and Never
   show this artwork buttons; an Artwork select to pick a work by hand; switches
   for the daily change, season mode and weather mode.
 - Actions `frame_of_mind.show` and `frame_of_mind.hide`.

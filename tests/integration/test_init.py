@@ -200,3 +200,20 @@ async def test_artist_and_description_sensors(hass, catalog, tv, forecast):
     assert artist.state == "Monet"
     assert artist.attributes["life"] == "1800–1880"
     assert description.state == "About monet-harbour."
+
+
+async def test_candidates_sensor(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    await manager.async_show("monet-harbour")
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_candidates")
+    state = hass.states.get(entity_id)
+    works = state.attributes["works"]
+    assert int(state.state) == len(works) >= 1
+    assert "monet-harbour" not in {w["id"] for w in works}  # the work on screen is never a candidate
+    assert round(sum(w["chance"] for w in works)) == 100
+
+    await manager.async_hide(works[0]["id"])
+    hidden = works[0]["id"]
+    assert hidden not in {w["id"] for w in hass.states.get(entity_id).attributes["works"]}

@@ -3,7 +3,7 @@ import random
 
 import pytest
 
-from frame_of_mind.selection import Preference, Settings, Work, choose, season_for
+from frame_of_mind.selection import Preference, Settings, Work, candidates, choose, season_for
 
 TODAY = dt.date(2027, 1, 15)
 
@@ -172,3 +172,18 @@ def test_topical_work_ignored_when_weather_mode_off():
 def test_topical_never_empties_the_pool():
     only = [Work("rainy-street", weather=frozenset({"rain"}), topical=True)]
     assert choose(only, Settings(), today=TODAY, season="winter").id == "rainy-street"
+
+
+def test_candidates_match_choose():
+    works = [Work("a", weather=frozenset({"sunny"})), Work("b"), Work("c", weather=frozenset({"snow"}))]
+    pool = candidates(works, Settings(), today=TODAY, season="summer", forecast=frozenset({"sunny", "hot"}))
+    assert [w.id for w in pool.works] == ["a", "b"]  # snow contradicts a hot day
+    chances = pool.chances()
+    assert chances["a"] > chances["b"]
+    assert abs(sum(chances.values()) - 1) < 1e-9
+    rng = random.Random(3)
+    chosen = {
+        choose(works, Settings(), today=TODAY, season="summer", forecast=frozenset({"sunny", "hot"}), rng=rng).id
+        for _ in range(200)
+    }
+    assert chosen == {"a", "b"}

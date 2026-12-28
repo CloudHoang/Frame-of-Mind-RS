@@ -20,6 +20,8 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
   spring, a stormy sky when a storm is forecast. Both modes can be switched off,
   and every season and weather type can be set to *Auto*, *Always* or *Never*.
 - **You stay in charge.** Skip today's work, pick one by hand, or pause the rotation.
+  A *Candidates* sensor lists the works the next change would choose from, with
+  each one's chance, so you can see what your settings do.
 - **Know what you're looking at.** Each work comes with its title, artist, date
   and a short description, exposed as sensor attributes and in an optional
   morning notification.
