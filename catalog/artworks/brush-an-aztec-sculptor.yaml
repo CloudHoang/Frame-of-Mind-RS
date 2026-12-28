@@ -1,0 +1,85 @@
+schema_version: 1
+id: brush-an-aztec-sculptor
+title: An Aztec Sculptor
+artist:
+  name: George de Forest Brush
+  born: 1854
+  died: 1941
+  nationality: American
+date:
+  display: '1887'
+  year: 1887
+medium: oil on wood
+dimensions_cm:
+  height: 31.8
+  width: 58.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2005.107.1
+  url: https://www.nga.gov/collection/art-object-page.133518.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.133518.html
+  file_url: >-
+    https://api.nga.gov/iiif/d084076a-25c7-471b-adba-ee2506b0fadb/full/max/0/default.jpg
+  width: 5130
+  height: 2745
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1941; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of the Ann and Tom Barwick Family Collection
+image:
+  file: brush-an-aztec-sculptor.jpg
+  crop:
+    x: 125
+    y: 0
+    width: 4880
+    height: 2745
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3196002
+  sha256: 70e71456717fda7a16af1f71e74a66a626335000eff86192a8ddf7fa6caddb0c
+colors:
+  dominant:
+    - hex: '#b2a480'
+      share: 0.362
+    - hex: '#86795c'
+      share: 0.179
+    - hex: '#9f9477'
+      share: 0.171
+    - hex: '#6c6145'
+      share: 0.136
+    - hex: '#373623'
+      share: 0.107
+  brightness: 0.539
+  warmth: 0.633
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    An Aztec sculptor kneels on a mat, carving a relief into a block of white marble. Brush
+    painted Native American and imagined ancient American subjects.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

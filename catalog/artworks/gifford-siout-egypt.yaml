@@ -1,0 +1,87 @@
+schema_version: 1
+id: gifford-siout-egypt
+title: Siout, Egypt
+artist:
+  name: Sanford Robinson Gifford
+  born: 1823
+  died: 1880
+  nationality: American
+date:
+  display: '1874'
+  year: 1874
+medium: oil on canvas
+dimensions_cm:
+  height: 53.3
+  width: 101.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1999.7.1
+  url: https://www.nga.gov/collection/art-object-page.107525.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.107525.html
+  file_url: >-
+    https://api.nga.gov/iiif/aa4304ee-6168-4bde-99fd-d3416dd4b527/full/max/0/default.jpg
+  width: 43490
+  height: 22490
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1880; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, New Century Fund, Gift of Joan and David
+    Maxwell
+image:
+  file: gifford-siout-egypt.jpg
+  crop:
+    x: 1755
+    y: 0
+    width: 39985
+    height: 22492
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2887436
+  sha256: 6b3daa7ccfb8365380595c11386689019a3e5a0c2615f711131d3ac7b2dbd6b6
+colors:
+  dominant:
+    - hex: '#e7d2ba'
+      share: 0.345
+    - hex: '#dbd0bc'
+      share: 0.209
+    - hex: '#cda38a'
+      share: 0.147
+    - hex: '#b67933'
+      share: 0.146
+    - hex: '#d0956d'
+      share: 0.09
+  brightness: 0.742
+  warmth: 0.706
+tier: b
+tags:
+  seasons: []
+  weather:
+    - sunny
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Hazy sunlight hangs over the Nile valley at Siout in Egypt, with a path leading through
+    fields towards the town.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,86 @@
+schema_version: 1
+id: heade-giant-magnolias-on-a-blue-velvet-cloth
+title: Giant Magnolias on a Blue Velvet Cloth
+artist:
+  name: Martin Johnson Heade
+  born: 1819
+  died: 1904
+  nationality: American
+date:
+  display: c. 1890
+  year: 1890
+medium: oil on canvas
+dimensions_cm:
+  height: 38.4
+  width: 61.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1996.14.1
+  url: https://www.nga.gov/collection/art-object-page.93464.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.93464.html
+  file_url: >-
+    https://api.nga.gov/iiif/e29393c7-cdc5-431b-b3ca-7999e7205d05/full/max/0/default.jpg
+  width: 14658
+  height: 9029
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1904; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of The Circle of the National Gallery
+    of Art in Commemoration of its 10th Anniversary
+image:
+  file: heade-giant-magnolias-on-a-blue-velvet-cloth.jpg
+  crop:
+    x: 0
+    y: 393
+    width: 14658
+    height: 8245
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3130827
+  sha256: 97b8f39d4c50b53663b4b146d0a382326a024d80b1230def1d16da15bd9ca98a
+colors:
+  dominant:
+    - hex: '#16292b'
+      share: 0.285
+    - hex: '#161514'
+      share: 0.254
+    - hex: '#586732'
+      share: 0.174
+    - hex: '#c5bc99'
+      share: 0.148
+    - hex: '#4f3f1f'
+      share: 0.087
+  brightness: 0.29
+  warmth: 0.323
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Two great magnolia blossoms lie on a blue velvet cloth, among the most sensuous of Heade's
+    flower paintings.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

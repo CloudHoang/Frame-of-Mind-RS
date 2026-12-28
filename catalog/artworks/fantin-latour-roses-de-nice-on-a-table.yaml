@@ -1,0 +1,85 @@
+schema_version: 1
+id: fantin-latour-roses-de-nice-on-a-table
+title: Roses de Nice on a Table
+artist:
+  name: Henri Fantin-Latour
+  born: 1836
+  died: 1904
+  nationality: French
+date:
+  display: '1882'
+  year: 1882
+medium: oil on canvas
+dimensions_cm:
+  height: 26.4
+  width: 41.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2004.110.4
+  url: https://www.nga.gov/collection/art-object-page.131027.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.131027.html
+  file_url: >-
+    https://api.nga.gov/iiif/98627c1a-eb19-4c97-b1b0-193c4586dd9a/full/max/0/default.jpg
+  width: 11663
+  height: 7082
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1904; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: fantin-latour-roses-de-nice-on-a-table.jpg
+  crop:
+    x: 0
+    y: 261
+    width: 11663
+    height: 6560
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4367310
+  sha256: 33e66a20bc7d6064fac94a1cd5f3e9a1ce5052b07fec6a25f43a691ac1c3d208
+colors:
+  dominant:
+    - hex: '#37261c'
+      share: 0.621
+    - hex: '#d3b480'
+      share: 0.109
+    - hex: '#414628'
+      share: 0.085
+    - hex: '#af7f62'
+      share: 0.079
+    - hex: '#65692b'
+      share: 0.063
+  brightness: 0.294
+  warmth: 0.557
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Pink, red and white roses from Nice lie loosely on a table, painted with Fantin-Latour's
+    soft touch.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

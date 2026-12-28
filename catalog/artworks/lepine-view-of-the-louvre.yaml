@@ -1,0 +1,83 @@
+schema_version: 1
+id: lepine-view-of-the-louvre
+title: View of the Louvre
+artist:
+  name: Stanislas Lépine
+  born: 1835
+  died: 1892
+  nationality: French
+date:
+  display: 1880/1886
+  year: 1883
+medium: oil on board
+dimensions_cm:
+  height: 14.6
+  width: 23.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1994.59.9
+  url: https://www.nga.gov/collection/art-object-page.89681.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.89681.html
+  file_url: >-
+    https://api.nga.gov/iiif/3238d41c-6d94-49dc-8b3a-3d069210d022/full/max/0/default.jpg
+  width: 7892
+  height: 4848
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1892; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: lepine-view-of-the-louvre.jpg
+  crop:
+    x: 0
+    y: 204
+    width: 7892
+    height: 4439
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2437486
+  sha256: 05469f3b018f5858fe230a6c0603193d2bca729edd195cbafe53c379fdf02b14
+colors:
+  dominant:
+    - hex: '#bfb99f'
+      share: 0.475
+    - hex: '#dbcba6'
+      share: 0.21
+    - hex: '#988f6d'
+      share: 0.113
+    - hex: '#726b4a'
+      share: 0.107
+    - hex: '#4a4630'
+      share: 0.057
+  brightness: 0.687
+  warmth: 0.597
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: Carts and workmen are busy on the quay in front of the Louvre in Paris.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

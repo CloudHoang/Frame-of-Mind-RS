@@ -1,0 +1,86 @@
+schema_version: 1
+id: wouwerman-battle-scene
+title: Battle Scene
+artist:
+  name: Philips Wouwerman
+  born: 1619
+  died: 1668
+  nationality: Dutch
+date:
+  display: c. 1645/1646
+  year: 1646
+medium: oil on panel
+dimensions_cm:
+  height: 48.0
+  width: 82.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2000.159.1
+  url: https://www.nga.gov/collection/art-object-page.117959.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.117959.html
+  file_url: >-
+    https://api.nga.gov/iiif/82c13da6-3e14-408a-ac04-7d4f2eebfc0c/full/max/0/default.jpg
+  width: 10180
+  height: 5906
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1668; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Joseph F. McCrindle in memory of
+    Frederick A. den Broeder
+image:
+  file: wouwerman-battle-scene.jpg
+  crop:
+    x: 0
+    y: 90
+    width: 10180
+    height: 5726
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3088530
+  sha256: 6f4e1bbea2073e2bc7423c2dc91b1d98b210e3b0b094cb48f021b6446a7c2746
+colors:
+  dominant:
+    - hex: '#372e18'
+      share: 0.237
+    - hex: '#d0c4a0'
+      share: 0.233
+    - hex: '#5e4928'
+      share: 0.181
+    - hex: '#b59f73'
+      share: 0.142
+    - hex: '#957442'
+      share: 0.109
+  brightness: 0.518
+  warmth: 0.668
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: true
+  religious: false
+  mythology: false
+  notes: A cavalry battle.
+description:
+  en: >-
+    Cavalrymen clash in a cloud of smoke and dust on a hillside, the kind of battle scene
+    that made Wouwerman popular.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

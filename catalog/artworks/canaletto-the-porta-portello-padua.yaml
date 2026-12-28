@@ -1,0 +1,84 @@
+schema_version: 1
+id: canaletto-the-porta-portello-padua
+title: The Porta Portello, Padua
+artist:
+  name: Canaletto
+  born: 1697
+  died: 1768
+  nationality: Italian
+date:
+  display: c. 1741/1742
+  year: 1742
+medium: oil on canvas
+dimensions_cm:
+  height: 62.0
+  width: 109.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.9.53
+  url: https://www.nga.gov/collection/art-object-page.46152.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46152.html
+  file_url: >-
+    https://api.nga.gov/iiif/dc5b44e5-2145-4e4c-b700-28194dff91d7/full/max/0/default.jpg
+  width: 19535
+  height: 11085
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1768; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: canaletto-the-porta-portello-padua.jpg
+  crop:
+    x: 0
+    y: 48
+    width: 19535
+    height: 10988
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2949933
+  sha256: 9e9af2f86a6681d2434a2f3441e9cb6d7fe3e9cdafcd21f17b81e6e6c36dcddb
+colors:
+  dominant:
+    - hex: '#a5b5ad'
+      share: 0.248
+    - hex: '#969b92'
+      share: 0.247
+    - hex: '#524327'
+      share: 0.195
+    - hex: '#715c33'
+      share: 0.142
+    - hex: '#392f21'
+      share: 0.121
+  brightness: 0.502
+  warmth: 0.447
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A canal leads to the Porta Portello, one of the old city gates of Padua, with boats moored
+    along its banks.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

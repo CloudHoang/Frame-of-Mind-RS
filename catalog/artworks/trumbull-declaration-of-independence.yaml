@@ -58,14 +58,19 @@ colors:
       share: 0.138
   brightness: 0.298
   warmth: 0.439
+tier: a
 tags:
   seasons: []
   weather: []
   occasions:
     - independence_day
+  subjects:
+    - people
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

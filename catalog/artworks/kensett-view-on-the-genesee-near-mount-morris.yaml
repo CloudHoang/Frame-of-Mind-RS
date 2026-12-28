@@ -1,0 +1,86 @@
+schema_version: 1
+id: kensett-view-on-the-genesee-near-mount-morris
+title: View on the Genesee near Mount Morris
+artist:
+  name: John Frederick Kensett
+  born: 1816
+  died: 1872
+  nationality: American
+date:
+  display: '1857'
+  year: 1857
+medium: oil on canvas
+dimensions_cm:
+  height: 76.2
+  width: 123.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.118
+  url: https://www.nga.gov/collection/art-object-page.178026.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.178026.html
+  file_url: >-
+    https://api.nga.gov/iiif/fbeae8d8-16ff-4796-b7df-0d4474f1fbba/full/max/0/default.jpg
+  width: 19601
+  height: 12074
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1872; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1877)
+image:
+  file: kensett-view-on-the-genesee-near-mount-morris.jpg
+  crop:
+    x: 0
+    y: 526
+    width: 19601
+    height: 11026
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3646042
+  sha256: 8c70eda9a953d1618feaec5c54790a6bc6e7a08b7612dd5e56b7a0e8ca4cee8d
+colors:
+  dominant:
+    - hex: '#d9d3ad'
+      share: 0.46
+    - hex: '#4c3e1c'
+      share: 0.185
+    - hex: '#312917'
+      share: 0.141
+    - hex: '#6a5620'
+      share: 0.091
+    - hex: '#aca277'
+      share: 0.077
+  brightness: 0.569
+  warmth: 0.71
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The Genesee River winds through a deep wooded valley near Mount Morris in New York, painted
+    with Kensett's calm, clear light.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

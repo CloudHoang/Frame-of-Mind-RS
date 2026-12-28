@@ -55,15 +55,20 @@ colors:
       share: 0.074
   brightness: 0.574
   warmth: 0.496
+tier: a
 tags:
   seasons:
     - summer
   weather:
     - wind
   occasions: []
+  subjects:
+    - cityscape
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

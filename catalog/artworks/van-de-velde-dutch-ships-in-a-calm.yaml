@@ -58,15 +58,20 @@ colors:
       share: 0.072
   brightness: 0.671
   warmth: 0.086
+tier: a
 tags:
   seasons: []
   weather:
     - calm
   occasions:
     - kings_day
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

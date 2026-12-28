@@ -1,0 +1,85 @@
+schema_version: 1
+id: cropsey-view-of-mt-washington
+title: View of Mt. Washington
+artist:
+  name: Jasper Francis Cropsey
+  born: 1823
+  died: 1900
+  nationality: American
+date:
+  display: '1881'
+  year: 1881
+medium: oil on canvas
+dimensions_cm: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.157
+  url: https://www.nga.gov/collection/art-object-page.195026.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195026.html
+  file_url: >-
+    https://api.nga.gov/iiif/f65285b9-3e25-4762-9f6e-3515cb551a05/full/max/0/default.jpg
+  width: 35431
+  height: 19252
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1900; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of Mr. & Mrs.
+    John C. Newington, 1977)
+image:
+  file: cropsey-view-of-mt-washington.jpg
+  crop:
+    x: 600
+    y: 0
+    width: 34227
+    height: 19252
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3872745
+  sha256: 2172e1cfd800bd927bba6971537daf649084627d374b2fc600b6dfdf28651927
+colors:
+  dominant:
+    - hex: '#653e19'
+      share: 0.245
+    - hex: '#766b5e'
+      share: 0.225
+    - hex: '#432916'
+      share: 0.203
+    - hex: '#9d8973'
+      share: 0.177
+    - hex: '#8f5d26'
+      share: 0.113
+  brightness: 0.397
+  warmth: 0.691
+tier: a
+tags:
+  seasons:
+    - autumn
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Autumn colours spread across the valley below Mount Washington in New Hampshire, a favourite
+    subject of Cropsey's.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

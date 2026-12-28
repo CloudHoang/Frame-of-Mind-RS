@@ -1,0 +1,84 @@
+schema_version: 1
+id: bellotto-the-fortress-of-konigstein
+title: The Fortress of Königstein
+artist:
+  name: Bernardo Bellotto
+  born: 1722
+  died: 1780
+  nationality: Italian
+date:
+  display: 1756-1758
+  year: 1757
+medium: oil on canvas
+dimensions_cm:
+  height: 133.0
+  width: 235.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1993.8.1
+  url: https://www.nga.gov/collection/art-object-page.80924.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.80924.html
+  file_url: >-
+    https://api.nga.gov/iiif/8b3b5c3e-0b36-4229-bbcf-645cd16126f9/full/max/0/default.jpg
+  width: 33518
+  height: 18638
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1780; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund
+image:
+  file: bellotto-the-fortress-of-konigstein.jpg
+  crop:
+    x: 192
+    y: 0
+    width: 33138
+    height: 18640
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2503313
+  sha256: dc5d537b18cce911c33f2e2639341d5b52a71287f775d6bc6932354b5d69a9c6
+colors:
+  dominant:
+    - hex: '#9eacae'
+      share: 0.194
+    - hex: '#2c2a23'
+      share: 0.191
+    - hex: '#b8c2bf'
+      share: 0.187
+    - hex: '#7f8785'
+      share: 0.158
+    - hex: '#534c37'
+      share: 0.158
+  brightness: 0.507
+  warmth: 0.199
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The fortress of Königstein crowns a rocky hill above the Elbe valley in Saxony, one of
+    a series of views Bellotto painted of the stronghold.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

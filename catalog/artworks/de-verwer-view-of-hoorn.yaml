@@ -1,0 +1,87 @@
+schema_version: 1
+id: de-verwer-view-of-hoorn
+title: View of Hoorn
+artist:
+  name: Abraham de Verwer
+  born: 1585
+  died: 1650
+  nationality: Dutch
+date:
+  display: c. 1650
+  year: 1650
+medium: oil on panel
+dimensions_cm:
+  height: 51.1
+  width: 94.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2008.32.1
+  url: https://www.nga.gov/collection/art-object-page.140376.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.140376.html
+  file_url: >-
+    https://api.nga.gov/iiif/787d420b-974d-4949-8564-df84a9a12816/full/max/0/default.jpg
+  width: 21936
+  height: 11851
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1650; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Fund given in honor of Derald Ruttenberg’s
+    Grandchildren
+image:
+  file: de-verwer-view-of-hoorn.jpg
+  crop:
+    x: 651
+    y: 0
+    width: 21068
+    height: 11851
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2350526
+  sha256: 34f1f7e1a04c63a300661119a54d160b1c138131350914f9fa7e937e75d3eaed
+colors:
+  dominant:
+    - hex: '#a99274'
+      share: 0.331
+    - hex: '#baa489'
+      share: 0.272
+    - hex: '#cab99e'
+      share: 0.16
+    - hex: '#74573b'
+      share: 0.086
+    - hex: '#553d26'
+      share: 0.077
+  brightness: 0.605
+  warmth: 0.617
+tier: a
+tags:
+  seasons: []
+  weather:
+    - calm
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Ships lie at anchor on still water off Hoorn, whose towers and roofs run in a thin line
+    along the horizon. The town was one of the great ports of the Dutch Golden Age.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

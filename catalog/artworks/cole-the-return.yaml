@@ -1,0 +1,85 @@
+schema_version: 1
+id: cole-the-return
+title: The Return
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1837'
+  year: 1837
+medium: oil on canvas
+dimensions_cm:
+  height: 100.3
+  width: 161.4
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.12
+  url: https://www.nga.gov/collection/art-object-page.166438.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166438.html
+  file_url: >-
+    https://api.nga.gov/iiif/a716d2d8-147d-4a90-b4cb-c7c98750dc95/full/max/0/default.jpg
+  width: 25386
+  height: 15687
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of William Wilson
+    Corcoran, 1869)
+image:
+  file: cole-the-return.jpg
+  crop:
+    x: 0
+    y: 704
+    width: 25386
+    height: 14280
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3117487
+  sha256: 36694689dc9c344ad351d3f5fbd85c1e9710b8b8732763687b0748655840f886
+colors:
+  dominant:
+    - hex: '#321e0f'
+      share: 0.294
+    - hex: '#563616'
+      share: 0.212
+    - hex: '#a4bbc2'
+      share: 0.191
+    - hex: '#8b6122'
+      share: 0.107
+    - hex: '#decbaa'
+      share: 0.101
+  brightness: 0.428
+  warmth: 0.547
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Riders return towards a church at sunset, in the companion to Cole's The Departure.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

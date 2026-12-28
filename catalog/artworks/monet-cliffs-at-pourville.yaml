@@ -14,58 +14,64 @@ dimensions_cm: null
 collection:
   institution: National Gallery of Art, Washington
   accession_number: 1985.64.27
-  url: null
+  url: https://www.nga.gov/collection/art-object-page.66425.html
 source:
-  provider: wikimedia_commons
-  page_url: https://commons.wikimedia.org/wiki/File:Cliffs_at_Pourville_A21450.jpg
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.66425.html
   file_url: >-
-    https://upload.wikimedia.org/wikipedia/commons/4/46/Cliffs_at_Pourville_A21450.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  width: 4000
-  height: 2386
-  retrieved: '2026-12-27'
+    https://api.nga.gov/iiif/31a2c319-1d47-4119-82c1-dbe8f9ed2e58/full/max/0/default.jpg
+  width: 20692
+  height: 12341
+  retrieved: '2026-12-28'
 rights:
   artwork: public_domain
   artwork_basis: >-
     The artist died in 1926; the work is out of copyright worldwide (life plus 70 years or
     shorter).
-  reproduction: pd_art
-  license_url: https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs
-  credit: National Gallery of Art, Washington
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
 image:
   file: monet-cliffs-at-pourville.jpg
   crop:
     x: 0
-    y: 126
-    width: 4000
-    height: 2252
+    y: 490
+    width: 20692
+    height: 11639
   width: 3840
   height: 2160
-  bytes: 2382464
-  sha256: 514526e9964f474940e2723e03d7b8c51c0ab5180b3224a5af31b71d62d2ca99
+  bytes: 3477463
+  sha256: 492708866ed498354dfa74c86ebf8c369597fe733d0c3191a06cde70c27f7586
   upscaled: false
 colors:
   dominant:
-    - hex: '#b2bda6'
-      share: 0.411
-    - hex: '#97b1a1'
-      share: 0.264
+    - hex: '#b2bca6'
+      share: 0.419
+    - hex: '#98b1a1'
+      share: 0.269
     - hex: '#607d53'
-      share: 0.123
+      share: 0.122
     - hex: '#848752'
-      share: 0.088
+      share: 0.08
     - hex: '#3e6031'
-      share: 0.066
-  brightness: 0.647
-  warmth: 0.461
+      share: 0.062
+  brightness: 0.65
+  warmth: 0.455
+tier: a
 tags:
   seasons:
     - spring
   weather:
     - wind
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

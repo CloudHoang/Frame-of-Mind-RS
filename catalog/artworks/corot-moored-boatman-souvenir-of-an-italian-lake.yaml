@@ -56,6 +56,7 @@ colors:
       share: 0.111
   brightness: 0.463
   warmth: 0.41
+tier: a
 tags:
   seasons:
     - spring
@@ -63,9 +64,13 @@ tags:
     - fog
     - calm
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

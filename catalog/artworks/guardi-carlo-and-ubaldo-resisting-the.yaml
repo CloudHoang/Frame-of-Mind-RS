@@ -1,0 +1,84 @@
+schema_version: 1
+id: guardi-carlo-and-ubaldo-resisting-the
+title: Carlo and Ubaldo Resisting the Enchantments of Armida's Nymphs
+artist:
+  name: Gian Antonio Guardi and Francesco Guardi
+  born: null
+  died: 1793
+  nationality: Italian
+date:
+  display: 1750/1755
+  year: 1752
+medium: oil on canvas
+dimensions_cm:
+  height: 250.2
+  width: 459.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1964.21.1
+  url: https://www.nga.gov/collection/art-object-page.50255.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50255.html
+  file_url: >-
+    https://api.nga.gov/iiif/2eea6d86-1364-44ee-a4fe-cbada9e33087/full/max/0/default.jpg
+  width: 6589
+  height: 3513
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1793; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Fund
+image:
+  file: guardi-carlo-and-ubaldo-resisting-the.jpg
+  crop:
+    x: 172
+    y: 0
+    width: 6245
+    height: 3513
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4285208
+  sha256: ffce9c5074cb5909f0058e5582f2243871ec7995f1312554bee2a50204b38b5c
+colors:
+  dominant:
+    - hex: '#c0c396'
+      share: 0.21
+    - hex: '#b69d56'
+      share: 0.193
+    - hex: '#312d27'
+      share: 0.174
+    - hex: '#7c9479'
+      share: 0.173
+    - hex: '#5f542b'
+      share: 0.168
+  brightness: 0.516
+  warmth: 0.72
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: true
+  violence: false
+  religious: false
+  mythology: true
+  notes: Nude bathing nymphs.
+description:
+  en: >-
+    Two knights resist the nymphs who try to lure them into Armida's enchanted garden, a scene
+    from Tasso's poem Jerusalem Delivered.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

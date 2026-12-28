@@ -1,0 +1,89 @@
+schema_version: 1
+id: american-new-england-farm-in-winter
+title: New England Farm in Winter
+artist:
+  name: American 19th Century
+  born: null
+  died: null
+  nationality: American
+date:
+  display: 1850 or after
+  year: 1850
+medium: oil on canvas
+dimensions_cm:
+  height: 59.7
+  width: 97.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1953.5.87
+  url: https://www.nga.gov/collection/art-object-page.42490.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.42490.html
+  file_url: >-
+    https://api.nga.gov/iiif/b69a8ea5-3a2a-4ad2-aae2-b9866594868e/full/max/0/default.jpg
+  width: 7139
+  height: 4261
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted 1850 or after by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Edgar William and Bernice Chrysler
+    Garbisch
+image:
+  file: american-new-england-farm-in-winter.jpg
+  crop:
+    x: 0
+    y: 122
+    width: 7139
+    height: 4016
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3680738
+  sha256: 68bfca71a0528605831db75f7fce09e9d0c6debbb3fe4f54c55fc011c7538a7e
+colors:
+  dominant:
+    - hex: '#e9ead2'
+      share: 0.27
+    - hex: '#5d6451'
+      share: 0.206
+    - hex: '#403b33'
+      share: 0.183
+    - hex: '#75948d'
+      share: 0.143
+    - hex: '#cdd1bc'
+      share: 0.115
+  brightness: 0.612
+  warmth: 0.32
+tier: b
+tags:
+  seasons:
+    - winter
+  weather:
+    - snow
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Snow lies thick on the roofs and haystack of a small farm, where a child, chickens and
+    a dog are about in the yard. The unknown painter worked in the flat, careful manner of
+    American folk art.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,84 @@
+schema_version: 1
+id: bellotto-nymphenburg-palace-munich
+title: Nymphenburg Palace, Munich
+artist:
+  name: Bernardo Bellotto and Workshop
+  born: null
+  died: 1780
+  nationality: Italian
+date:
+  display: c. 1761
+  year: 1761
+medium: oil on canvas
+dimensions_cm:
+  height: 68.4
+  width: 119.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.9.63
+  url: https://www.nga.gov/collection/art-object-page.46162.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46162.html
+  file_url: >-
+    https://api.nga.gov/iiif/10bcac78-56cd-4f6c-8e42-886cee06c931/full/max/0/default.jpg
+  width: 5979
+  height: 3381
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1780; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: bellotto-nymphenburg-palace-munich.jpg
+  crop:
+    x: 0
+    y: 9
+    width: 5979
+    height: 3363
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3729469
+  sha256: ca0a8ef38e4d3cf78bfe3b81db894cec5f531256f6adef3ab339967a430582ce
+colors:
+  dominant:
+    - hex: '#c1cfcd'
+      share: 0.254
+    - hex: '#9fa286'
+      share: 0.182
+    - hex: '#c7c8b1'
+      share: 0.165
+    - hex: '#2c2e23'
+      share: 0.149
+    - hex: '#555639'
+      share: 0.141
+  brightness: 0.593
+  warmth: 0.411
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Nymphenburg Palace near Munich stretches behind formal gardens and a long canal where
+    boats glide past, painted by Bellotto and his workshop.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

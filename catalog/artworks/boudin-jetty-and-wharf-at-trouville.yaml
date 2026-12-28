@@ -1,0 +1,86 @@
+schema_version: 1
+id: boudin-jetty-and-wharf-at-trouville
+title: Jetty and Wharf at Trouville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1863'
+  year: 1863
+medium: oil on wood
+dimensions_cm:
+  height: 34.8
+  width: 58.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.9
+  url: https://www.nga.gov/collection/art-object-page.61359.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61359.html
+  file_url: >-
+    https://api.nga.gov/iiif/4a3e29f1-a598-4902-b75e-f1061d4f5543/full/max/0/default.jpg
+  width: 13047
+  height: 7876
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: boudin-jetty-and-wharf-at-trouville.jpg
+  crop:
+    x: 0
+    y: 268
+    width: 13047
+    height: 7339
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2798484
+  sha256: 5d1f4e417e5c0600214fe21c8ee43b1e5a7d7d2913f214d871216aec553a6b87
+colors:
+  dominant:
+    - hex: '#aab8a8'
+      share: 0.388
+    - hex: '#8f9585'
+      share: 0.204
+    - hex: '#bec1a6'
+      share: 0.158
+    - hex: '#6a6f5c'
+      share: 0.092
+    - hex: '#9c7c50'
+      share: 0.087
+  brightness: 0.641
+  warmth: 0.388
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Visitors stroll along the jetty and wharf at Trouville as a paddle steamer sends up a
+    plume of smoke.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

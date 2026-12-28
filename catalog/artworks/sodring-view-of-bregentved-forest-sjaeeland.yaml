@@ -1,0 +1,86 @@
+schema_version: 1
+id: sodring-view-of-bregentved-forest-sjaeeland
+title: View of Bregentved Forest, Sjaeeland
+artist:
+  name: Frederik Sødring
+  born: 1809
+  died: 1862
+  nationality: Danish
+date:
+  display: mid 1830s
+  year: 1834
+medium: oil on canvas
+dimensions_cm:
+  height: 40.6
+  width: 67.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2008.98.1
+  url: https://www.nga.gov/collection/art-object-page.140728.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.140728.html
+  file_url: >-
+    https://api.nga.gov/iiif/62b4f26d-a628-4f4e-b4fe-56123fc61999/full/max/0/default.jpg
+  width: 4942
+  height: 2964
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1862; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Jean-Francois and Veronique Heim
+    in memory of Philip Conisbee
+image:
+  file: sodring-view-of-bregentved-forest-sjaeeland.jpg
+  crop:
+    x: 0
+    y: 92
+    width: 4942
+    height: 2780
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3939823
+  sha256: d26c25733e6a784b6c1809c81cba5715791638a490756c71114f089f8756fdf9
+colors:
+  dominant:
+    - hex: '#3d2d1a'
+      share: 0.238
+    - hex: '#43381b'
+      share: 0.203
+    - hex: '#55361b'
+      share: 0.173
+    - hex: '#5b4923'
+      share: 0.162
+    - hex: '#281f15'
+      share: 0.155
+  brightness: 0.24
+  warmth: 0.64
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Gnarled old trees spread over a shaded forest floor at Bregentved, an estate on the Danish
+    island of Zealand.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,85 @@
+schema_version: 1
+id: boudin-the-beach-at-villerville
+title: The Beach at Villerville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1864'
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 45.7
+  width: 76.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.4
+  url: https://www.nga.gov/collection/art-object-page.46479.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46479.html
+  file_url: >-
+    https://api.nga.gov/iiif/b94db39d-9c08-4e31-9373-a042b662ead6/full/max/0/default.jpg
+  width: 20392
+  height: 12096
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: boudin-the-beach-at-villerville.jpg
+  crop:
+    x: 0
+    y: 313
+    width: 20392
+    height: 11470
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3312869
+  sha256: fff8f64785745636e96adba0dff10c72c4b3b0235616320e607948694a790641
+colors:
+  dominant:
+    - hex: '#948e84'
+      share: 0.287
+    - hex: '#7c766c'
+      share: 0.238
+    - hex: '#916f4a'
+      share: 0.145
+    - hex: '#b1a693'
+      share: 0.145
+    - hex: '#3d2d26'
+      share: 0.105
+  brightness: 0.545
+  warmth: 0.438
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A crowd of holidaymakers stands on the beach at Villerville as evening light breaks through
+    the clouds.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,86 @@
+schema_version: 1
+id: bellotto-the-fortress-of-konigstein-courtyard
+title: 'The Fortress of Königstein: Courtyard with the Magdalenenburg'
+artist:
+  name: Bernardo Bellotto
+  born: 1722
+  died: 1780
+  nationality: Italian
+date:
+  display: 1756-1758
+  year: 1757
+medium: oil on canvas
+dimensions_cm:
+  height: 48.3
+  width: 78.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1996.64.1
+  url: https://www.nga.gov/collection/art-object-page.95657.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.95657.html
+  file_url: >-
+    https://api.nga.gov/iiif/50ffb28d-01f3-407c-a05a-18db09870abc/full/max/0/default.jpg
+  width: 6641
+  height: 3972
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1780; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Donated by Lolo Sarnoff in memory of her
+    grandfather, Louis Koch
+image:
+  file: bellotto-the-fortress-of-konigstein-courtyard.jpg
+  crop:
+    x: 0
+    y: 118
+    width: 6641
+    height: 3736
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3579615
+  sha256: 96b4d806357097fc6c1c4134133ce31da8b773c799023226289913c4e4bea7eb
+colors:
+  dominant:
+    - hex: '#3c3a16'
+      share: 0.284
+    - hex: '#dedcb9'
+      share: 0.267
+    - hex: '#78662a'
+      share: 0.167
+    - hex: '#b2c0a9'
+      share: 0.143
+    - hex: '#cdb16b'
+      share: 0.091
+  brightness: 0.583
+  warmth: 0.723
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Inside the walls of Königstein, soldiers and visitors cross a sunny courtyard in front
+    of the Magdalenenburg, one of the fortress's buildings.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

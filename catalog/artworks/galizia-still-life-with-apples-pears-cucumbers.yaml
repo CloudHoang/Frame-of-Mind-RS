@@ -1,0 +1,86 @@
+schema_version: 1
+id: galizia-still-life-with-apples-pears-cucumbers
+title: Still Life with Apples, Pears, Cucumbers, Figs, Plums, and a Melon
+artist:
+  name: Fede Galizia
+  born: 1578
+  died: 1630
+  nationality: Italian
+date:
+  display: c. 1625 - 1630
+  year: 1625
+medium: oil on panel
+dimensions_cm:
+  height: 35.3
+  width: 59.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2023.3.2
+  url: https://www.nga.gov/collection/art-object-page.226411.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.226411.html
+  file_url: >-
+    https://api.nga.gov/iiif/92f2f8c5-9fad-4664-bb1d-8cfe4e496079/full/max/0/default.jpg
+  width: 15588
+  height: 9030
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1630; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Funds from Roger Sant, Patrons’
+    Permanent Fund, and Gift of Funds from Deborah Burklund
+image:
+  file: galizia-still-life-with-apples-pears-cucumbers.jpg
+  crop:
+    x: 0
+    y: 130
+    width: 15588
+    height: 8768
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3163266
+  sha256: 585c4d1dfc9ba130689db0f0d2b2c19096f1086c810a998c9141358445378aae
+colors:
+  dominant:
+    - hex: '#291815'
+      share: 0.41
+    - hex: '#502c1a'
+      share: 0.216
+    - hex: '#7d5431'
+      share: 0.132
+    - hex: '#51482d'
+      share: 0.101
+    - hex: '#ab8f53'
+      share: 0.087
+  brightness: 0.248
+  warmth: 0.573
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Apples, pears, cucumbers, figs, plums and a split melon spill from a basket and across
+    a table. Fede Galizia was a pioneer of still-life painting in Italy.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

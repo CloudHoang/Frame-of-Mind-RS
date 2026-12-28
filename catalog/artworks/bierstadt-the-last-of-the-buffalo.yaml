@@ -1,0 +1,87 @@
+schema_version: 1
+id: bierstadt-the-last-of-the-buffalo
+title: The Last of the Buffalo
+artist:
+  name: Albert Bierstadt
+  born: 1830
+  died: 1902
+  nationality: American
+date:
+  display: 1888-1889
+  year: 1888
+medium: oil on canvas
+dimensions_cm:
+  height: 180.3
+  width: 301.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.5
+  url: https://www.nga.gov/collection/art-object-page.124525.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.124525.html
+  file_url: >-
+    https://api.nga.gov/iiif/d5d978ed-61c4-4c14-8c5d-1c2444d76301/full/max/0/default.jpg
+  width: 10602
+  height: 6252
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1902; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of Mary Stewart
+    Bierstadt [Mrs. Albert Bierstadt], 1909)
+image:
+  file: bierstadt-the-last-of-the-buffalo.jpg
+  crop:
+    x: 0
+    y: 144
+    width: 10602
+    height: 5964
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3588525
+  sha256: 47c9dc01cb6a8fe0a651f63b4c94e27e20dd5923dd0f42d8242d923c44e3e92e
+colors:
+  dominant:
+    - hex: '#9ab2a9'
+      share: 0.227
+    - hex: '#6a401b'
+      share: 0.209
+    - hex: '#bfba94'
+      share: 0.169
+    - hex: '#3b2112'
+      share: 0.162
+    - hex: '#a68c65'
+      share: 0.123
+  brightness: 0.506
+  warmth: 0.677
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: true
+  religious: false
+  mythology: false
+  notes: A bison hunt, with dead and wounded animals on the plain.
+description:
+  en: >-
+    A Native American rider fights a charging bison on a plain strewn with dead animals. Bierstadt
+    painted this lament for the vanished herds when they had all but disappeared from the
+    West.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

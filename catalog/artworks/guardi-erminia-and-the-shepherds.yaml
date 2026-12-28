@@ -1,0 +1,84 @@
+schema_version: 1
+id: guardi-erminia-and-the-shepherds
+title: Erminia and the Shepherds
+artist:
+  name: Gian Antonio Guardi and Francesco Guardi
+  born: null
+  died: 1793
+  nationality: Italian
+date:
+  display: 1750/1755
+  year: 1752
+medium: oil on canvas
+dimensions_cm:
+  height: 251.5
+  width: 442.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1964.21.2
+  url: https://www.nga.gov/collection/art-object-page.50256.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50256.html
+  file_url: >-
+    https://api.nga.gov/iiif/9bac5daf-11c8-4a6d-a834-0f0ad6406fd2/full/max/0/default.jpg
+  width: 6205
+  height: 3479
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1793; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Fund
+image:
+  file: guardi-erminia-and-the-shepherds.jpg
+  crop:
+    x: 10
+    y: 0
+    width: 6185
+    height: 3479
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4066749
+  sha256: 124835a4670fdce1b171f9f21b1f4a98c3500a0dde2e70f70d4f437c5cee896b
+colors:
+  dominant:
+    - hex: '#a3c5b1'
+      share: 0.335
+    - hex: '#343436'
+      share: 0.21
+    - hex: '#564932'
+      share: 0.162
+    - hex: '#797a49'
+      share: 0.129
+    - hex: '#8c632c'
+      share: 0.085
+  brightness: 0.513
+  warmth: 0.512
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: true
+  notes: null
+description:
+  en: >-
+    Erminia, in armour, comes upon a family of shepherds in the countryside, a scene from
+    Tasso's poem Jerusalem Delivered.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

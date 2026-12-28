@@ -56,16 +56,21 @@ colors:
       share: 0.128
   brightness: 0.639
   warmth: 0.386
+tier: a
 tags:
   seasons:
     - winter
   weather:
     - rain
   occasions: []
+  subjects:
+    - cityscape
   topical: true
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

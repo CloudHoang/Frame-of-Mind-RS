@@ -1,0 +1,87 @@
+schema_version: 1
+id: reinhart-an-evening-halt-emigrants-moving-to-the
+title: An Evening Halt - Emigrants Moving to the West in 1840
+artist:
+  name: Benjamin Franklin Reinhart
+  born: 1829
+  died: 1885
+  nationality: American
+date:
+  display: '1867'
+  year: 1867
+medium: oil on canvas
+dimensions_cm:
+  height: 101.6
+  width: 177.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.86
+  url: https://www.nga.gov/collection/art-object-page.195800.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195800.html
+  file_url: >-
+    https://api.nga.gov/iiif/dba496a4-2789-4a21-9076-5ad0de13006b/full/max/0/default.jpg
+  width: 42804
+  height: 24217
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1885; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of Mr. and Mrs.
+    Lansdell K. Christie, 1959)
+image:
+  file: reinhart-an-evening-halt-emigrants-moving-to-the.jpg
+  crop:
+    x: 0
+    y: 67
+    width: 42804
+    height: 24077
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2440856
+  sha256: a83d8238dd5b3826225e2678458885ad86d989f4ea5d1b6c1222b1f1970c8b8e
+colors:
+  dominant:
+    - hex: '#999f97'
+      share: 0.24
+    - hex: '#432e1a'
+      share: 0.201
+    - hex: '#c5aa9b'
+      share: 0.154
+    - hex: '#5b321b'
+      share: 0.15
+    - hex: '#705542'
+      share: 0.146
+  brightness: 0.456
+  warmth: 0.508
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Settlers bound for the West make camp for the night on the prairie, with families, livestock
+    and covered wagons gathered in the evening light.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

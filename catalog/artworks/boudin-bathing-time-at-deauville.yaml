@@ -1,0 +1,86 @@
+schema_version: 1
+id: boudin-bathing-time-at-deauville
+title: Bathing Time at Deauville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1865'
+  year: 1865
+medium: oil on wood
+dimensions_cm:
+  height: 34.7
+  width: 57.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.1.8
+  url: https://www.nga.gov/collection/art-object-page.61358.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.61358.html
+  file_url: >-
+    https://api.nga.gov/iiif/a4ebcfef-d85e-4cdb-984d-e4e78d517fa1/full/max/0/default.jpg
+  width: 35844
+  height: 21768
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: boudin-bathing-time-at-deauville.jpg
+  crop:
+    x: 0
+    y: 803
+    width: 35844
+    height: 20162
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2916503
+  sha256: 823b13441aaa2cab65ccd95d59cdccfaa3b3609727af7a136669b356af224b73
+colors:
+  dominant:
+    - hex: '#777e7f'
+      share: 0.37
+    - hex: '#969c99'
+      share: 0.308
+    - hex: '#978b70'
+      share: 0.102
+    - hex: '#bc9a6f'
+      share: 0.077
+    - hex: '#76624d'
+      share: 0.072
+  brightness: 0.55
+  warmth: 0.198
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Fashionable holidaymakers sit and stroll by the bathing huts on the beach at Deauville
+    under a wide grey sky.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

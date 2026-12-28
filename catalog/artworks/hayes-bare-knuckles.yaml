@@ -1,0 +1,86 @@
+schema_version: 1
+id: hayes-bare-knuckles
+title: Bare Knuckles
+artist:
+  name: George A. Hayes
+  born: 1805
+  died: 1930
+  nationality: American
+date:
+  display: c. 1870/1885
+  year: 1878
+medium: oil on paperboard on wood
+dimensions_cm:
+  height: 30.5
+  width: 48.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1980.62.9
+  url: https://www.nga.gov/collection/art-object-page.59902.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.59902.html
+  file_url: >-
+    https://api.nga.gov/iiif/6a36e96e-dc93-4fac-a9e4-b203751db520/full/max/0/default.jpg
+  width: 6638
+  height: 4077
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1930; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Edgar William and Bernice Chrysler
+    Garbisch
+image:
+  file: hayes-bare-knuckles.jpg
+  crop:
+    x: 0
+    y: 172
+    width: 6638
+    height: 3734
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3710481
+  sha256: a97a934b255eea381ad02100f1c31c7b05994479a717a1565461389ceb7b65d3
+colors:
+  dominant:
+    - hex: '#cbc1a2'
+      share: 0.268
+    - hex: '#5b502e'
+      share: 0.249
+    - hex: '#292e23'
+      share: 0.209
+    - hex: '#81825f'
+      share: 0.195
+    - hex: '#ab8138'
+      share: 0.062
+  brightness: 0.479
+  warmth: 0.621
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Two bare-knuckle boxers square up inside a roped ring, surrounded by a crowd of men in
+    hats, in a lively piece of American folk painting.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,86 @@
+schema_version: 1
+id: daubigny-sunset-on-the-river
+title: Sunset on the River
+artist:
+  name: Charles-François Daubigny
+  born: 1817
+  died: 1878
+  nationality: French
+date:
+  display: '1874'
+  year: 1874
+medium: oil on wood
+dimensions_cm:
+  height: 38.7
+  width: 66.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.28
+  url: https://www.nga.gov/collection/art-object-page.195142.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195142.html
+  file_url: >-
+    https://api.nga.gov/iiif/6cee81b7-71a6-4cc4-9446-2ada168eebc2/full/max/0/default.jpg
+  width: 30920
+  height: 17880
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: daubigny-sunset-on-the-river.jpg
+  crop:
+    x: 0
+    y: 242
+    width: 30920
+    height: 17392
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3086244
+  sha256: 5cf355da4674604aba019fcc2c1afbe1c743ed4d1a76d28c2e3465da59caf1b3
+colors:
+  dominant:
+    - hex: '#9e8c76'
+      share: 0.362
+    - hex: '#7c6a4f'
+      share: 0.218
+    - hex: '#45391c'
+      share: 0.152
+    - hex: '#604d2a'
+      share: 0.12
+    - hex: '#322a17'
+      share: 0.115
+  brightness: 0.429
+  warmth: 0.607
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The last light of evening fades behind the trees on a flat riverbank, where a few ducks
+    swim on the dark water.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

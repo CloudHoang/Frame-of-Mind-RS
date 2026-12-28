@@ -1,0 +1,84 @@
+schema_version: 1
+id: bassano-the-miraculous-draught-of-fishes
+title: The Miraculous Draught of Fishes
+artist:
+  name: Jacopo Bassano
+  born: 1510
+  died: 1592
+  nationality: Italian
+date:
+  display: '1545'
+  year: 1545
+medium: oil on canvas
+dimensions_cm:
+  height: 143.5
+  width: 243.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1997.21.1
+  url: https://www.nga.gov/collection/art-object-page.96688.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.96688.html
+  file_url: >-
+    https://api.nga.gov/iiif/f090d0ad-5d3d-4faf-a63c-8fddd765fb23/full/max/0/default.jpg
+  width: 27309
+  height: 15966
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1592; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund
+image:
+  file: bassano-the-miraculous-draught-of-fishes.jpg
+  crop:
+    x: 0
+    y: 302
+    width: 27309
+    height: 15361
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2847954
+  sha256: 0985270429e3ed10ee25013b51c6fd1d27cfc03da0d81493d00bfa78e8c5096e
+colors:
+  dominant:
+    - hex: '#2b261b'
+      share: 0.366
+    - hex: '#576650'
+      share: 0.175
+    - hex: '#a3b2a6'
+      share: 0.152
+    - hex: '#693628'
+      share: 0.139
+    - hex: '#b27d63'
+      share: 0.094
+  brightness: 0.363
+  warmth: 0.487
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Fishermen haul in nets so full that their boats almost sink, while Peter falls to his
+    knees before Christ, as told in the Gospel of Luke.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

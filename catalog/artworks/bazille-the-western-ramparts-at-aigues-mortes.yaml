@@ -1,0 +1,86 @@
+schema_version: 1
+id: bazille-the-western-ramparts-at-aigues-mortes
+title: The Western Ramparts at Aigues-Mortes
+artist:
+  name: Frédéric Bazille
+  born: 1841
+  died: 1870
+  nationality: French
+date:
+  display: '1867'
+  year: 1867
+medium: oil on canvas
+dimensions_cm:
+  height: 60.0
+  width: 100.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1985.64.1
+  url: https://www.nga.gov/collection/art-object-page.66399.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.66399.html
+  file_url: >-
+    https://api.nga.gov/iiif/97460341-dbc0-4d49-84fa-cf52b6ca7324/full/max/0/default.jpg
+  width: 23403
+  height: 13873
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1870; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: bazille-the-western-ramparts-at-aigues-mortes.jpg
+  crop:
+    x: 0
+    y: 353
+    width: 23403
+    height: 13164
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2839569
+  sha256: 5d34130b818d5bcedde835b09c321c6bbdacacd0d795e68f4f5f7611f5d7004e
+colors:
+  dominant:
+    - hex: '#7daecc'
+      share: 0.403
+    - hex: '#8c9780'
+      share: 0.221
+    - hex: '#869a9c'
+      share: 0.138
+    - hex: '#dab886'
+      share: 0.115
+    - hex: '#a18d5c'
+      share: 0.094
+  brightness: 0.652
+  warmth: 0.014
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The long walls of Aigues-Mortes, the medieval town in the Camargue, stretch along the
+    water under a clear blue sky. Bazille painted it in 1867, three years before he was killed
+    in the Franco-Prussian War.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

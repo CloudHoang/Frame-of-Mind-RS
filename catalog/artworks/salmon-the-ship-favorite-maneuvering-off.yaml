@@ -1,0 +1,84 @@
+schema_version: 1
+id: salmon-the-ship-favorite-maneuvering-off
+title: The Ship "Favorite" Maneuvering Off Greenock
+artist:
+  name: Robert Salmon
+  born: 1775
+  died: 1845
+  nationality: American
+date:
+  display: '1819'
+  year: 1819
+medium: oil on canvas
+dimensions_cm:
+  height: 76.2
+  width: 128.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1981.54.1
+  url: https://www.nga.gov/collection/art-object-page.60817.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.60817.html
+  file_url: >-
+    https://api.nga.gov/iiif/b9795a65-89e1-4763-b61f-f7b1d2e3fd67/full/max/0/default.jpg
+  width: 7263
+  height: 4197
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1845; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Paul Mellon Collection
+image:
+  file: salmon-the-ship-favorite-maneuvering-off.jpg
+  crop:
+    x: 0
+    y: 56
+    width: 7263
+    height: 4085
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2760839
+  sha256: 9ef7b3602f1061edd9fadb13ff8532d04370ad52549ebf1d7bb80bfe2c5fef70
+colors:
+  dominant:
+    - hex: '#d7d0ba'
+      share: 0.314
+    - hex: '#99a6a0'
+      share: 0.255
+    - hex: '#767360'
+      share: 0.154
+    - hex: '#a29982'
+      share: 0.116
+    - hex: '#171123'
+      share: 0.104
+  brightness: 0.604
+  warmth: 0.251
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The ship Favorite manoeuvres off Greenock on the Clyde under a blue sky, one of Salmon's
+    precise portraits of ships.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

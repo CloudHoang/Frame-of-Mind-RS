@@ -58,14 +58,19 @@ colors:
       share: 0.065
   brightness: 0.181
   warmth: 0.458
+tier: a
 tags:
   seasons: []
   weather: []
   occasions:
     - christmas
+  subjects:
+    - people
 content:
   nudity: false
   violence: false
+  religious: true
+  mythology: false
   notes: null
 description:
   en: >-

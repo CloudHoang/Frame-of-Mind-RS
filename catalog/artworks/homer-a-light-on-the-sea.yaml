@@ -1,0 +1,87 @@
+schema_version: 1
+id: homer-a-light-on-the-sea
+title: A Light on the Sea
+artist:
+  name: Winslow Homer
+  born: 1836
+  died: 1910
+  nationality: American
+date:
+  display: '1897'
+  year: 1897
+medium: oil on canvas
+dimensions_cm:
+  height: 71.6
+  width: 122.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.48
+  url: https://www.nga.gov/collection/art-object-page.166501.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166501.html
+  file_url: >-
+    https://api.nga.gov/iiif/45bad99c-e7c3-49bc-be81-dc1baccaef48/full/max/0/default.jpg
+  width: 22922
+  height: 13329
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1910; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1907)
+image:
+  file: homer-a-light-on-the-sea.jpg
+  crop:
+    x: 0
+    y: 218
+    width: 22922
+    height: 12894
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2431508
+  sha256: 4792a776bb646e580b373773a4324900dd28fec36b68a74997c48d8c0b5991d5
+colors:
+  dominant:
+    - hex: '#828477'
+      share: 0.367
+    - hex: '#2e2722'
+      share: 0.239
+    - hex: '#5d463b'
+      share: 0.114
+    - hex: '#9f997f'
+      share: 0.113
+    - hex: '#656558'
+      share: 0.095
+  brightness: 0.443
+  warmth: 0.307
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A young woman with a fishing net stands on the rocks against the sea and sky in this late
+    painting by Homer.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

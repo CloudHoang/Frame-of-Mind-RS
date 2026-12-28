@@ -1,0 +1,87 @@
+schema_version: 1
+id: lane-becalmed-off-halfway-rock
+title: Becalmed off Halfway Rock
+artist:
+  name: Fitz Henry Lane
+  born: 1804
+  died: 1865
+  nationality: American
+date:
+  display: '1860'
+  year: 1860
+medium: oil on canvas
+dimensions_cm:
+  height: 70.4
+  width: 120.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1992.51.8
+  url: https://www.nga.gov/collection/art-object-page.76213.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.76213.html
+  file_url: >-
+    https://api.nga.gov/iiif/ab18bc0e-2b0e-48db-bf7a-d57f24f9c6a3/full/max/0/default.jpg
+  width: 6618
+  height: 3813
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1865; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon,
+    in Honor of the 50th Anniversary of the National Gallery of Art
+image:
+  file: lane-becalmed-off-halfway-rock.jpg
+  crop:
+    x: 0
+    y: 45
+    width: 6618
+    height: 3723
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2990251
+  sha256: f6af3f49ba68f209a00e14ccced8cc005029300ed96009758091e8b25b188127
+colors:
+  dominant:
+    - hex: '#eedcc4'
+      share: 0.36
+    - hex: '#d5c7c3'
+      share: 0.246
+    - hex: '#c4ae9a'
+      share: 0.189
+    - hex: '#826547'
+      share: 0.086
+    - hex: '#a88c6c'
+      share: 0.085
+  brightness: 0.755
+  warmth: 0.462
+tier: a
+tags:
+  seasons: []
+  weather:
+    - calm
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Sailing vessels lie becalmed on a glassy sea off Halfway Rock under a pale golden haze,
+    the still light Lane painted like no one else.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

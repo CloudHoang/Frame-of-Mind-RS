@@ -1,0 +1,84 @@
+schema_version: 1
+id: guigou-washerwomen-on-the-banks-of-the-durance
+title: Washerwomen on the Banks of the Durance
+artist:
+  name: Paul Guigou
+  born: 1834
+  died: 1871
+  nationality: French
+date:
+  display: '1866'
+  year: 1866
+medium: oil on canvas
+dimensions_cm:
+  height: 66.0
+  width: 115.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2007.73.1
+  url: https://www.nga.gov/collection/art-object-page.138735.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.138735.html
+  file_url: >-
+    https://api.nga.gov/iiif/9c0e94a1-09ed-47fd-ad50-8a364d45f3e1/full/max/0/default.jpg
+  width: 24077
+  height: 13413
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1871; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Fund
+image:
+  file: guigou-washerwomen-on-the-banks-of-the-durance.jpg
+  crop:
+    x: 119
+    y: 0
+    width: 23842
+    height: 13412
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2666064
+  sha256: 5ce12e116be0ee3c054f1a383a07a568022614cb6edb171b5c7f209af3ad2c03
+colors:
+  dominant:
+    - hex: '#afccc0'
+      share: 0.515
+    - hex: '#c0c0a9'
+      share: 0.183
+    - hex: '#91a299'
+      share: 0.174
+    - hex: '#dbb686'
+      share: 0.05
+    - hex: '#ab8054'
+      share: 0.049
+  brightness: 0.743
+  warmth: 0.286
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Washerwomen are small figures on the bright, stony banks of the river Durance in Provence
+    under a clear sky.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

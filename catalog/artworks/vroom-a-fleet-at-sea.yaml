@@ -1,0 +1,84 @@
+schema_version: 1
+id: vroom-a-fleet-at-sea
+title: A Fleet at Sea
+artist:
+  name: Hendrick Cornelisz Vroom
+  born: 1566
+  died: 1640
+  nationality: Dutch
+date:
+  display: '1614'
+  year: 1614
+medium: oil on canvas
+dimensions_cm: null
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2021.97.1
+  url: https://www.nga.gov/collection/art-object-page.157388.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.157388.html
+  file_url: >-
+    https://api.nga.gov/iiif/2c50a33e-f24b-4a36-a27d-ccc2f46e0a92/full/max/0/default.jpg
+  width: 18962
+  height: 10964
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1640; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Albert and Madzy Beveridge
+image:
+  file: vroom-a-fleet-at-sea.jpg
+  crop:
+    x: 0
+    y: 148
+    width: 18962
+    height: 10666
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3313708
+  sha256: 953744dee9b5f016ced19998407ce66031c2e29004cf97f140ef999ef188521d
+colors:
+  dominant:
+    - hex: '#99a3a1'
+      share: 0.275
+    - hex: '#182120'
+      share: 0.232
+    - hex: '#c5c3b8'
+      share: 0.207
+    - hex: '#6a8184'
+      share: 0.139
+    - hex: '#273c38'
+      share: 0.107
+  brightness: 0.494
+  warmth: 0.042
+tier: a
+tags:
+  seasons: []
+  weather:
+    - wind
+  occasions:
+    - kings_day
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A Dutch merchant ship flying the flags of the Republic sails through choppy water with
+    a small fleet around it. Vroom was the first Dutch painter to specialise in ships at sea.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

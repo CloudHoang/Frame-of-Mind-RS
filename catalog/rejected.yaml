@@ -192,3 +192,203 @@
   revisit: false
   decided: '2026-12-28'
   notes: Considered for WWII remembrance. A photograph, and its copyright status is unclear.
+
+# National Gallery of Art open data, reviewed 2026-12-28
+
+- id: century-landscape-with-buildings
+  title: 'Landscape with Buildings'
+  artist: 'American 18th Century'
+  date: 'fourth quarter 18th century'
+  reason: quality
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 43638, 1956.13.10), 10900 × 6318 px. Seemingly poor quality.'
+
+- id: century-the-congdon-brothers
+  title: 'The Congdon Brothers'
+  artist: 'American 19th Century'
+  date: 'c. 1830'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 56740, 1978.80.13), 6579 × 3840 px. Not to taste.'
+
+- id: century-village-by-the-river
+  title: 'Village by the River'
+  artist: 'American 19th Century'
+  date: 'fourth quarter 19th century'
+  reason: quality
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 45865, 1958.9.14), 6953 × 4107 px. Low quality.'
+
+- id: century-the-martyrdom-of-saint-catherine
+  title: 'The Martyrdom of Saint Catherine'
+  artist: 'Antwerp 16th Century (Possibly Matthys Cock)'
+  date: 'c. 1540'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 41601, 1952.2.18), 23497 × 12442 px. Too religious.'
+
+- id: huet-singerie-the-concert
+  title: 'Singerie: The Concert'
+  artist: 'Christophe Huet'
+  date: 'c. 1739'
+  reason: format
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 43682, 1957.7.1), 5145 × 3027 px. Does not fit the frame well.'
+
+- id: huet-singerie-the-picnic
+  title: 'Singerie: The Picnic'
+  artist: 'Christophe Huet'
+  date: 'c. 1739'
+  reason: format
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 43685, 1957.7.4), 5080 × 3029 px. Does not fit the frame well.'
+
+- id: giorgione-venus-and-cupid-in-a-landscape
+  title: 'Venus and Cupid in a Landscape'
+  artist: 'Circle of Giorgione'
+  date: 'c. 1505/1515'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 283, 1939.1.142), 12188 × 6588 px.'
+
+- id: lippi-the-annunciation
+  title: 'The Annunciation'
+  artist: 'Fra Filippo Lippi'
+  date: 'c. 1435/1440'
+  reason: format
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 12133, 1943.4.35), 6000 × 3698 px. Does not fit the frame well.'
+
+- id: bellows-the-germans-arrive
+  title: 'The Germans Arrive'
+  artist: 'George Bellows'
+  date: '1918'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 133761, 2021.48.3), 19881 × 12355 px. Too violent.'
+
+- id: seurat-study-of-figures-for-la-grande-jatte
+  title: 'Study of Figures for "La Grande Jatte"'
+  artist: 'Georges Seurat'
+  date: '1884/1885'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 164967, 2014.18.57), 7687 × 4698 px. A study.'
+
+- id: seurat-the-seine-with-clothing-on-the-bank-study-for-bathers
+  title: 'The Seine with Clothing on the Bank (Study for "Bathers at Asnières")'
+  artist: 'Georges Seurat'
+  date: '1883/1884'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 164966, 2014.18.56), 6064 × 3781 px. A study.'
+
+- id: seurat-the-stone-breaker
+  title: 'The Stone Breaker'
+  artist: 'Georges Seurat'
+  date: 'c. 1882'
+  reason: quality
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 164960, 2014.18.50), 7562 × 4687 px. Poor quality.'
+
+- id: tiepolo-study-for-a-ceiling-with-the-personification-of-coun
+  title: 'Study for a Ceiling with the Personification of Counsel'
+  artist: 'Giovanni Battista Tiepolo'
+  date: 'before c. 1762'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 241, 1939.1.100), 30901 × 17501 px. A study.'
+
+- id: tintoretto-doge-alvise-mocenigo-and-family-before-the-madonn
+  title: 'Doge Alvise Mocenigo and Family before the Madonna and Child'
+  artist: 'Jacopo Tintoretto'
+  date: 'c. 1575'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 46143, 1961.9.44), 38956 × 20646 px.'
+
+- id: tintoretto-summer
+  title: 'Summer'
+  artist: 'Jacopo Tintoretto'
+  date: 'c. 1546/1548'
+  reason: format
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 46189, 1961.9.90), 27297 × 14612 px. Poor fit in the frame.'
+
+- id: bard-steamer-st-lawrence
+  title: 'Steamer "St. Lawrence"'
+  artist: 'James Bard'
+  date: '1850'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 42405, 1953.5.2), 16530 × 9981 px.'
+
+- id: bard-towboat-john-birkbeck
+  title: 'Towboat "John Birkbeck"'
+  artist: 'James Bard'
+  date: '1854'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 52947, 1971.83.1), 7383 × 4136 px.'
+
+- id: park-flax-scutching-bee
+  title: 'Flax Scutching Bee'
+  artist: 'Linton Park'
+  date: '1885'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 42429, 1953.5.26), 6115 × 3756 px.'
+
+- id: valenciennes-study-of-clouds-over-the-roman-campagna
+  title: 'Study of Clouds over the Roman Campagna'
+  artist: 'Pierre-Henri de Valenciennes'
+  date: 'c. 1782/1785'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 98872, 1997.23.1), 7483 × 4365 px. A study.'
+
+- id: lepine-a-plow-horse-in-a-field
+  title: 'A Plow Horse in a Field'
+  artist: 'Stanislas Lépine'
+  date: '1870/1874'
+  reason: quality
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 89680, 1994.59.8), 6317 × 3544 px. Poor quality.'
+
+- id: lepine-view-on-the-outskirts-of-caen
+  title: 'View on the Outskirts of Caen'
+  artist: 'Stanislas Lépine'
+  date: '1872/1875'
+  reason: quality
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 66421, 1985.64.23), 6056 × 3520 px. Poor quality.'
+
+- id: tintoretto-the-worship-of-the-golden-calf
+  title: 'The Worship of the Golden Calf'
+  artist: 'Workshop of Jacopo Tintoretto'
+  date: 'c. 1594'
+  reason: choice
+  revisit: false
+  decided: '2026-12-28'
+  notes: 'From the NGA open data (object 321, 1939.1.180), 6007 × 3489 px.'

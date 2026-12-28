@@ -1,0 +1,86 @@
+schema_version: 1
+id: honthorst-the-concert
+title: The Concert
+artist:
+  name: Gerrit van Honthorst
+  born: 1592
+  died: 1656
+  nationality: Dutch
+date:
+  display: '1623'
+  year: 1623
+medium: oil on canvas
+dimensions_cm:
+  height: 123.5
+  width: 205.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2013.38.1
+  url: https://www.nga.gov/collection/art-object-page.163184.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.163184.html
+  file_url: >-
+    https://api.nga.gov/iiif/c66840d0-00b2-47d1-a4de-d157ad5712c2/full/max/0/default.jpg
+  width: 32438
+  height: 19332
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1656; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund and Florian Carr
+    Fund
+image:
+  file: honthorst-the-concert.jpg
+  crop:
+    x: 0
+    y: 541
+    width: 32438
+    height: 18246
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3062926
+  sha256: c85acdaa80e62622e0206545b34ae7dd1c92bb8fa54553f71c3b60bd6fcd2016
+colors:
+  dominant:
+    - hex: '#1f1712'
+      share: 0.327
+    - hex: '#8a6746'
+      share: 0.232
+    - hex: '#622e1e'
+      share: 0.185
+    - hex: '#bda387'
+      share: 0.129
+    - hex: '#c9923e'
+      share: 0.072
+  brightness: 0.337
+  warmth: 0.585
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Musicians and singers crowd around a table, lit as if by candlelight, in a lively scene
+    Honthorst brought back from his years in Rome.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

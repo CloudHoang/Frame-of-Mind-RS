@@ -1,0 +1,86 @@
+schema_version: 1
+id: daubigny-auvers-washerwomen
+title: Auvers (Washerwomen)
+artist:
+  name: Charles-François Daubigny
+  born: 1817
+  died: 1878
+  nationality: French
+date:
+  display: '1861'
+  year: 1861
+medium: oil on wood
+dimensions_cm:
+  height: 24.4
+  width: 46.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.57
+  url: https://www.nga.gov/collection/art-object-page.195117.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195117.html
+  file_url: >-
+    https://api.nga.gov/iiif/d0e73fbc-b10f-4ea8-a9a0-04dddc0636c9/full/max/0/default.jpg
+  width: 30531
+  height: 16025
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1878; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Edward C. and Mary
+    Walker Collection, 1937)
+image:
+  file: daubigny-auvers-washerwomen.jpg
+  crop:
+    x: 1022
+    y: 0
+    width: 28488
+    height: 16025
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2519971
+  sha256: e80e22c741f249e3e2c1c67c863b8b6dc3ad5cd83656d7c09c80168945a996bb
+colors:
+  dominant:
+    - hex: '#776f5e'
+      share: 0.316
+    - hex: '#857763'
+      share: 0.201
+    - hex: '#3a3123'
+      share: 0.152
+    - hex: '#2a251d'
+      share: 0.119
+    - hex: '#4e4433'
+      share: 0.106
+  brightness: 0.375
+  warmth: 0.408
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Washerwomen work at the edge of the river Oise at Auvers under a grey sky. Daubigny often
+    painted this stretch of river from his studio boat.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

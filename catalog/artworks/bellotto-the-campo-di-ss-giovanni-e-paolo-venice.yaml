@@ -1,0 +1,85 @@
+schema_version: 1
+id: bellotto-the-campo-di-ss-giovanni-e-paolo-venice
+title: The Campo di SS. Giovanni e Paolo, Venice
+artist:
+  name: Bernardo Bellotto
+  born: 1722
+  died: 1780
+  nationality: Italian
+date:
+  display: 1743/1747
+  year: 1745
+medium: oil on canvas
+dimensions_cm:
+  height: 70.8
+  width: 111.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.7
+  url: https://www.nga.gov/collection/art-object-page.1144.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1144.html
+  file_url: >-
+    https://api.nga.gov/iiif/d37bc3dc-c3e0-4019-9725-f33404d7d5bc/full/max/0/default.jpg
+  width: 7516
+  height: 4668
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1780; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: bellotto-the-campo-di-ss-giovanni-e-paolo-venice.jpg
+  crop:
+    x: 0
+    y: 220
+    width: 7516
+    height: 4228
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3524947
+  sha256: 60d39d9cefb28ca09e9c4a21c41411c30a0cd0838f23264ae456264e0abd5463
+colors:
+  dominant:
+    - hex: '#87c4e5'
+      share: 0.218
+    - hex: '#372f1a'
+      share: 0.214
+    - hex: '#b5d2df'
+      share: 0.202
+    - hex: '#6e5d32'
+      share: 0.19
+    - hex: '#bd8d45'
+      share: 0.106
+  brightness: 0.567
+  warmth: 0.303
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The Gothic church of Santi Giovanni e Paolo and Verrocchio's equestrian statue of Colleoni
+    dominate a sunny square in Venice. Bellotto learned to paint such views from his uncle,
+    Canaletto.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

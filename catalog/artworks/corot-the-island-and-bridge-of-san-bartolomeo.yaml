@@ -1,0 +1,84 @@
+schema_version: 1
+id: corot-the-island-and-bridge-of-san-bartolomeo
+title: The Island and Bridge of San Bartolomeo, Rome
+artist:
+  name: Jean-Baptiste-Camille Corot
+  born: 1796
+  died: 1875
+  nationality: French
+date:
+  display: 1825/1828
+  year: 1826
+medium: oil on paper on canvas
+dimensions_cm:
+  height: 27.0
+  width: 43.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2001.23.1
+  url: https://www.nga.gov/collection/art-object-page.88615.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.88615.html
+  file_url: >-
+    https://api.nga.gov/iiif/b65ea558-0cd2-4abc-8a76-56d9b6c44f7f/full/max/0/default.jpg
+  width: 11567
+  height: 7193
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund
+image:
+  file: corot-the-island-and-bridge-of-san-bartolomeo.jpg
+  crop:
+    x: 0
+    y: 343
+    width: 11567
+    height: 6506
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3402482
+  sha256: 2f9911dd3c37f23196689883d63c39ce62b711a86145c3b5e60de638c20b7513
+colors:
+  dominant:
+    - hex: '#93b0bc'
+      share: 0.262
+    - hex: '#897257'
+      share: 0.228
+    - hex: '#bfc9c3'
+      share: 0.174
+    - hex: '#9f907a'
+      share: 0.137
+    - hex: '#634f3d'
+      share: 0.105
+  brightness: 0.618
+  warmth: 0.304
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The Tiber island in Rome and its old bridges glow in warm light, painted by Corot on his
+    first stay in Italy.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

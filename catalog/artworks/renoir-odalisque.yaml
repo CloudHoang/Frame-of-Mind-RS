@@ -1,0 +1,84 @@
+schema_version: 1
+id: renoir-odalisque
+title: Odalisque
+artist:
+  name: Auguste Renoir
+  born: 1841
+  died: 1919
+  nationality: French
+date:
+  display: '1870'
+  year: 1870
+medium: oil on canvas
+dimensions_cm:
+  height: 69.2
+  width: 122.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.207
+  url: https://www.nga.gov/collection/art-object-page.46682.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46682.html
+  file_url: >-
+    https://api.nga.gov/iiif/ff85b5dc-6632-465f-a147-a2077fda92cb/full/max/0/default.jpg
+  width: 22527
+  height: 12613
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1919; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: renoir-odalisque.jpg
+  crop:
+    x: 53
+    y: 0
+    width: 22421
+    height: 12613
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4325598
+  sha256: 77886040acd240020b9a39d580f87dd224e5edde927dac89a9814ae5af33e254
+colors:
+  dominant:
+    - hex: '#2a2920'
+      share: 0.307
+    - hex: '#594d2e'
+      share: 0.191
+    - hex: '#977e3b'
+      share: 0.166
+    - hex: '#7e7b5f'
+      share: 0.141
+    - hex: '#c3b28f'
+      share: 0.14
+  brightness: 0.395
+  warmth: 0.635
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: true
+  violence: false
+  religious: false
+  mythology: false
+  notes: A sensual reclining figure in a revealing costume.
+description:
+  en: >-
+    Lise Tréhot, Renoir's model and companion, reclines on cushions and rugs in an Algerian
+    costume, in homage to Delacroix's harem scenes.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

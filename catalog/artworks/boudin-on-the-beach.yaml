@@ -1,0 +1,85 @@
+schema_version: 1
+id: boudin-on-the-beach
+title: On the Beach
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: '1894'
+  year: 1894
+medium: oil on wood
+dimensions_cm:
+  height: 13.9
+  width: 23.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.6
+  url: https://www.nga.gov/collection/art-object-page.46481.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46481.html
+  file_url: >-
+    https://api.nga.gov/iiif/23a2e880-4b64-4ac1-95de-42f391a759ea/full/max/0/default.jpg
+  width: 5176
+  height: 2969
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: boudin-on-the-beach.jpg
+  crop:
+    x: 0
+    y: 28
+    width: 5176
+    height: 2912
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3079682
+  sha256: 0f038fab25e1158d6b108efbe57dd11a66cc833241cab9112b3d0840e1d6c44e
+colors:
+  dominant:
+    - hex: '#989f9f'
+      share: 0.385
+    - hex: '#9e8b74'
+      share: 0.23
+    - hex: '#ae966d'
+      share: 0.175
+    - hex: '#b2ae9e'
+      share: 0.083
+    - hex: '#83674e'
+      share: 0.066
+  brightness: 0.603
+  warmth: 0.364
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Women in summer clothes and a striped beach tent dot the sand in one of Boudin's late
+    beach scenes, painted in 1894.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

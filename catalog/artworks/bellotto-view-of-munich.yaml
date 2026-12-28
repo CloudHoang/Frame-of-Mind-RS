@@ -1,0 +1,84 @@
+schema_version: 1
+id: bellotto-view-of-munich
+title: View of Munich
+artist:
+  name: Bernardo Bellotto and Workshop
+  born: null
+  died: 1780
+  nationality: Italian
+date:
+  display: c. 1761
+  year: 1761
+medium: oil on canvas
+dimensions_cm:
+  height: 69.2
+  width: 119.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.9.64
+  url: https://www.nga.gov/collection/art-object-page.46163.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46163.html
+  file_url: >-
+    https://api.nga.gov/iiif/2841a535-cef8-4261-99f4-8a93878a54fd/full/max/0/default.jpg
+  width: 38242
+  height: 21789
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1780; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: bellotto-view-of-munich.jpg
+  crop:
+    x: 0
+    y: 139
+    width: 38242
+    height: 21511
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3027095
+  sha256: 78c8554305daa35618e24e0323c85a005df8505fc991eec20b90f8dacd728b09
+colors:
+  dominant:
+    - hex: '#c0bb9b'
+      share: 0.273
+    - hex: '#9f9f86'
+      share: 0.188
+    - hex: '#302618'
+      share: 0.167
+    - hex: '#493820'
+      share: 0.165
+    - hex: '#665939'
+      share: 0.114
+  brightness: 0.49
+  warmth: 0.591
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Munich's skyline, with the twin towers of the Frauenkirche, spreads beyond the river Isar,
+    painted by Bellotto and his workshop.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

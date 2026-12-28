@@ -1,0 +1,86 @@
+schema_version: 1
+id: vallee-silvio-with-the-wounded-dorinda
+title: Silvio with the Wounded Dorinda
+artist:
+  name: Louis Vallée
+  born: 1573
+  died: 1653
+  nationality: Dutch
+date:
+  display: 165(1)?
+  year: 1651
+medium: oil on canvas
+dimensions_cm:
+  height: 105.1
+  width: 175.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2000.114.1
+  url: https://www.nga.gov/collection/art-object-page.80803.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.80803.html
+  file_url: >-
+    https://api.nga.gov/iiif/5ceefccf-358b-4da6-94c2-5f2312a44ca2/full/max/0/default.jpg
+  width: 27316
+  height: 16125
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1653; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Patricia Bauman and the Honorable
+    John Landrum Bryant
+image:
+  file: vallee-silvio-with-the-wounded-dorinda.jpg
+  crop:
+    x: 0
+    y: 381
+    width: 27316
+    height: 15365
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2804956
+  sha256: 1d362f53c0e20f08e2bbb28e58ec1f976e8aae412f89ce34b837123cea826fda
+colors:
+  dominant:
+    - hex: '#2d1d14'
+      share: 0.267
+    - hex: '#7f7662'
+      share: 0.183
+    - hex: '#533a23'
+      share: 0.178
+    - hex: '#5d2419'
+      share: 0.147
+    - hex: '#d4b089'
+      share: 0.115
+  brightness: 0.344
+  warmth: 0.585
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: true
+  violence: true
+  religious: false
+  mythology: true
+  notes: A wounded, partly undressed figure.
+description:
+  en: >-
+    Silvio tends the wounded Dorinda, whom he has struck with an arrow by mistake, a scene
+    from Guarini's pastoral play Il pastor fido.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

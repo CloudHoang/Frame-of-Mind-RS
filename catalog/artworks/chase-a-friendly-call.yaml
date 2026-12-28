@@ -1,0 +1,84 @@
+schema_version: 1
+id: chase-a-friendly-call
+title: A Friendly Call
+artist:
+  name: William Merritt Chase
+  born: 1849
+  died: 1916
+  nationality: American
+date:
+  display: '1895'
+  year: 1895
+medium: oil on canvas
+dimensions_cm:
+  height: 76.5
+  width: 122.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1943.1.2
+  url: https://www.nga.gov/collection/art-object-page.3205.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.3205.html
+  file_url: >-
+    https://api.nga.gov/iiif/47be487b-b414-4a14-949b-142ba8336779/full/max/0/default.jpg
+  width: 10117
+  height: 6310
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1916; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: chase-a-friendly-call.jpg
+  crop:
+    x: 0
+    y: 310
+    width: 10117
+    height: 5691
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3534270
+  sha256: 584dc86a04ffe6fb28c4bad929aef5fbed85695af53d7e0130fb87074a80094e
+colors:
+  dominant:
+    - hex: '#c6b07f'
+      share: 0.275
+    - hex: '#74755c'
+      share: 0.155
+    - hex: '#423825'
+      share: 0.146
+    - hex: '#d6ccba'
+      share: 0.144
+    - hex: '#956644'
+      share: 0.142
+  brightness: 0.578
+  warmth: 0.721
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Two women in summer dresses talk on a sofa in a room full of pictures, cushions and rugs,
+    in Chase's house on Long Island.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

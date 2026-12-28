@@ -1,0 +1,87 @@
+schema_version: 1
+id: constable-yarmouth-jetty
+title: Yarmouth Jetty
+artist:
+  name: John Constable
+  born: 1776
+  died: 1837
+  nationality: British
+date:
+  display: '1822'
+  year: 1822
+medium: oil on canvas
+dimensions_cm:
+  height: 31.7
+  width: 50.8
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2016.115.1
+  url: https://www.nga.gov/collection/art-object-page.93667.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.93667.html
+  file_url: >-
+    https://api.nga.gov/iiif/b5e701e6-b6f3-4622-9e2a-9bca9559bcc3/full/max/0/default.jpg
+  width: 27028
+  height: 16844
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1837; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Ruth Carter Stevenson in Honor of
+    the Fiftieth Anniversary of the National Gallery of Art
+image:
+  file: constable-yarmouth-jetty.jpg
+  crop:
+    x: 0
+    y: 820
+    width: 27028
+    height: 15203
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3266190
+  sha256: 9bb107c741ff2a742318a02dcf53f33b757f4712016b0ec7f5a596d69b020fbe
+colors:
+  dominant:
+    - hex: '#bda383'
+      share: 0.351
+    - hex: '#d4af8b'
+      share: 0.233
+    - hex: '#a29479'
+      share: 0.182
+    - hex: '#6b5e44'
+      share: 0.112
+    - hex: '#9a6c43'
+      share: 0.062
+  brightness: 0.616
+  warmth: 0.673
+tier: b
+tags:
+  seasons: []
+  weather:
+    - wind
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Fishing boats and a cart wait on the shore by the long jetty at Great Yarmouth under towering
+    clouds.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

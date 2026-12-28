@@ -58,14 +58,19 @@ colors:
       share: 0.12
   brightness: 0.363
   warmth: 0.483
+tier: a
 tags:
   seasons:
     - autumn
   weather: []
   occasions: []
+  subjects:
+    - cityscape
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

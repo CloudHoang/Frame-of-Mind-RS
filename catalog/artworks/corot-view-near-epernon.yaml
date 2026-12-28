@@ -1,0 +1,84 @@
+schema_version: 1
+id: corot-view-near-epernon
+title: View near Epernon
+artist:
+  name: Jean-Baptiste-Camille Corot
+  born: 1796
+  died: 1875
+  nationality: French
+date:
+  display: 1850/1860
+  year: 1855
+medium: oil on canvas
+dimensions_cm:
+  height: 33.8
+  width: 55.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.13
+  url: https://www.nga.gov/collection/art-object-page.1150.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1150.html
+  file_url: >-
+    https://api.nga.gov/iiif/0410a6f0-36dc-465d-bf8a-2a77fc3d07a5/full/max/0/default.jpg
+  width: 6630
+  height: 3983
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: corot-view-near-epernon.jpg
+  crop:
+    x: 0
+    y: 127
+    width: 6630
+    height: 3729
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3635238
+  sha256: 49d4863f774b07fd16e32643cb0111a7d9b1a99e230613b6ec8e1a8418bafc6a
+colors:
+  dominant:
+    - hex: '#ded9c0'
+      share: 0.559
+    - hex: '#a38e3c'
+      share: 0.106
+    - hex: '#877329'
+      share: 0.1
+    - hex: '#343428'
+      share: 0.087
+    - hex: '#4f492c'
+      share: 0.076
+  brightness: 0.666
+  warmth: 0.675
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A ploughman and a rider cross open fields near Épernon under a pale sky, with a line of
+    willows on the right.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

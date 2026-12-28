@@ -1,0 +1,86 @@
+schema_version: 1
+id: humphreys-the-trotter
+title: The Trotter
+artist:
+  name: Charles S. Humphreys
+  born: 1818
+  died: 1880
+  nationality: American
+date:
+  display: c. 1860
+  year: 1860
+medium: oil on canvas
+dimensions_cm:
+  height: 50.8
+  width: 91.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1953.5.95
+  url: https://www.nga.gov/collection/art-object-page.42498.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.42498.html
+  file_url: >-
+    https://api.nga.gov/iiif/108500f8-2ddd-4214-81ae-3bc6acadbff6/full/max/0/default.jpg
+  width: 6952
+  height: 3785
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1880; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Edgar William and Bernice Chrysler
+    Garbisch
+image:
+  file: humphreys-the-trotter.jpg
+  crop:
+    x: 112
+    y: 0
+    width: 6729
+    height: 3785
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4744435
+  sha256: 2c9540a196567fa689c60c6d35749f0dd575779c39205e45f66a5144c63018a1
+colors:
+  dominant:
+    - hex: '#c0a76f'
+      share: 0.321
+    - hex: '#514c21'
+      share: 0.229
+    - hex: '#8c692d'
+      share: 0.197
+    - hex: '#8b9774'
+      share: 0.135
+    - hex: '#5f2114'
+      share: 0.069
+  brightness: 0.492
+  warmth: 0.811
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A gentleman in a top hat drives a trotting horse in a light sulky past a racecourse, a
+    portrait of a prized horse by a little-known American painter.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

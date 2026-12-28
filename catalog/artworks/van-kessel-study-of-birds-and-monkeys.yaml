@@ -1,0 +1,84 @@
+schema_version: 1
+id: van-kessel-study-of-birds-and-monkeys
+title: Study of Birds and Monkeys
+artist:
+  name: Circle of Jan van Kessel the Elder
+  born: null
+  died: null
+  nationality: Unknown
+date:
+  display: 1660/1670
+  year: 1665
+medium: oil on copper
+dimensions_cm:
+  height: 10.5
+  width: 17.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1983.19.2
+  url: https://www.nga.gov/collection/art-object-page.62294.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.62294.html
+  file_url: >-
+    https://api.nga.gov/iiif/8928c15c-cf7b-4bdd-9c55-2306f68c7c9b/full/max/0/default.jpg
+  width: 17164
+  height: 10588
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted 1660/1670 by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of John Dimick
+image:
+  file: van-kessel-study-of-birds-and-monkeys.jpg
+  crop:
+    x: 0
+    y: 467
+    width: 17164
+    height: 9655
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3375534
+  sha256: 4112e46230324208b451ac28c00bae807ef5c3cfadc9a81901bb92332fdee98f
+colors:
+  dominant:
+    - hex: '#bebaac'
+      share: 0.422
+    - hex: '#b3ae9d'
+      share: 0.32
+    - hex: '#898b72'
+      share: 0.098
+    - hex: '#aa9673'
+      share: 0.074
+    - hex: '#626352'
+      share: 0.049
+  brightness: 0.687
+  warmth: 0.392
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Parrots, herons and two monkeys share a pale ground in this companion study of exotic
+    animals.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

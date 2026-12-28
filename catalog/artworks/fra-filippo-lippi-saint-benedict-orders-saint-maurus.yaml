@@ -1,0 +1,84 @@
+schema_version: 1
+id: fra-filippo-lippi-saint-benedict-orders-saint-maurus
+title: Saint Benedict Orders Saint Maurus to the Rescue of Saint Placidus
+artist:
+  name: Fra Filippo Lippi
+  born: 1406
+  died: 1469
+  nationality: Italian
+date:
+  display: c. 1445/1450
+  year: 1448
+medium: tempera on panel
+dimensions_cm:
+  height: 40.0
+  width: 69.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1952.5.10
+  url: https://www.nga.gov/collection/art-object-page.41620.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.41620.html
+  file_url: >-
+    https://api.nga.gov/iiif/2782d749-73fa-477a-be42-ce1f155ae30d/full/max/0/default.jpg
+  width: 27026
+  height: 15580
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1469; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: fra-filippo-lippi-saint-benedict-orders-saint-maurus.jpg
+  crop:
+    x: 0
+    y: 190
+    width: 27026
+    height: 15202
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2992295
+  sha256: d175c6bba0aa6fe3ead1f249eb03f50bf35e30fd86264a5e8ef744a02c84cba4
+colors:
+  dominant:
+    - hex: '#ca6857'
+      share: 0.349
+    - hex: '#89785b'
+      share: 0.244
+    - hex: '#a6978a'
+      share: 0.187
+    - hex: '#47453c'
+      share: 0.106
+    - hex: '#a35c2b'
+      share: 0.065
+  brightness: 0.518
+  warmth: 0.668
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    In his cell, Saint Benedict sends Saint Maurus to save the young Placidus from drowning;
+    on the right, Maurus walks on the water to pull him out.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

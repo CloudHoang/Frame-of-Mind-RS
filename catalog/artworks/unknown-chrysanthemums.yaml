@@ -1,0 +1,85 @@
+schema_version: 1
+id: unknown-chrysanthemums
+title: Chrysanthemums
+artist:
+  name: Unknown or Possibly American 19th Century
+  born: null
+  died: null
+  nationality: Unknown
+date:
+  display: fourth quarter 19th century
+  year: 1887
+medium: oil on canvas
+dimensions_cm:
+  height: 68.4
+  width: 113.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1963.10.106
+  url: https://www.nga.gov/collection/art-object-page.46581.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46581.html
+  file_url: >-
+    https://api.nga.gov/iiif/66525870-5e57-46db-83ef-f9376f9a8949/full/max/0/default.jpg
+  width: 6894
+  height: 4128
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted fourth quarter 19th century by an artist who died long ago; the National Gallery
+    of Art publishes it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Chester Dale Collection
+image:
+  file: unknown-chrysanthemums.jpg
+  crop:
+    x: 0
+    y: 125
+    width: 6894
+    height: 3878
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4936813
+  sha256: 6c77bec3e5200e1a9ba7ffa51f7b05170037af4b29a270d43d32a98b7857ef2b
+colors:
+  dominant:
+    - hex: '#272825'
+      share: 0.378
+    - hex: '#6f7141'
+      share: 0.152
+    - hex: '#4c4b34'
+      share: 0.146
+    - hex: '#9b9049'
+      share: 0.113
+    - hex: '#c6b047'
+      share: 0.108
+  brightness: 0.401
+  warmth: 0.678
+tier: a
+tags:
+  seasons:
+    - autumn
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A mass of yellow chrysanthemums fills the canvas, painted by an unknown artist, possibly
+    American.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

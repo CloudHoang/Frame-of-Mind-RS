@@ -56,14 +56,19 @@ colors:
       share: 0.1
   brightness: 0.568
   warmth: 0.813
+tier: a
 tags:
   seasons: []
   weather: []
   occasions:
     - armistice_day
+  subjects:
+    - people
 content:
   nudity: false
   violence: true
+  religious: false
+  mythology: false
   notes: Wounded and gassed soldiers lie on the ground around the line of blinded men.
 description:
   en: >-

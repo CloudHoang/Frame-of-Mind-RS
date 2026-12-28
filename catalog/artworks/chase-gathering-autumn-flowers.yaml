@@ -1,0 +1,86 @@
+schema_version: 1
+id: chase-gathering-autumn-flowers
+title: Gathering Autumn Flowers
+artist:
+  name: William Merritt Chase
+  born: 1849
+  died: 1916
+  nationality: American
+date:
+  display: 1894/1895
+  year: 1894
+medium: oil on canvas
+dimensions_cm:
+  height: 53.3
+  width: 96.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2012.89.1
+  url: https://www.nga.gov/collection/art-object-page.157922.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.157922.html
+  file_url: >-
+    https://api.nga.gov/iiif/f516da35-7fce-4699-9eed-b9d7f0df8b27/full/max/0/default.jpg
+  width: 10808
+  height: 5881
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1916; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: chase-gathering-autumn-flowers.jpg
+  crop:
+    x: 177
+    y: 0
+    width: 10455
+    height: 5881
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4304799
+  sha256: d19ee4a915731a4a4eb63421725ac645a67051910b7a166208f4b68a452bdd22
+colors:
+  dominant:
+    - hex: '#c1d0c4'
+      share: 0.387
+    - hex: '#9d8865'
+      share: 0.167
+    - hex: '#818162'
+      share: 0.131
+    - hex: '#9b7943'
+      share: 0.122
+    - hex: '#81633c'
+      share: 0.12
+  brightness: 0.63
+  warmth: 0.562
+tier: a
+tags:
+  seasons:
+    - autumn
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Children gather autumn flowers in the open fields near the sea at Shinnecock, on Long
+    Island, where Chase ran a summer school.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,84 @@
+schema_version: 1
+id: saenredam-church-of-santa-maria-della-febbre-rome
+title: Church of Santa Maria della Febbre, Rome
+artist:
+  name: Pieter Jansz Saenredam
+  born: 1597
+  died: 1665
+  nationality: Dutch
+date:
+  display: '1629'
+  year: 1629
+medium: oil on panel
+dimensions_cm:
+  height: 37.8
+  width: 70.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.9.34
+  url: https://www.nga.gov/collection/art-object-page.46133.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46133.html
+  file_url: >-
+    https://api.nga.gov/iiif/a766bbb6-9479-4d14-bffe-a448bdc8b9f5/full/max/0/default.jpg
+  width: 10123
+  height: 5440
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1665; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: saenredam-church-of-santa-maria-della-febbre-rome.jpg
+  crop:
+    x: 227
+    y: 0
+    width: 9671
+    height: 5440
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3365995
+  sha256: f39b1593e15a74ea9adad718153855b7e00c1a65022eeac50503e030f22f5095
+colors:
+  dominant:
+    - hex: '#c3ccbc'
+      share: 0.346
+    - hex: '#cbb988'
+      share: 0.177
+    - hex: '#dfdfc8'
+      share: 0.141
+    - hex: '#ad8e4d'
+      share: 0.14
+    - hex: '#7c613a'
+      share: 0.111
+  brightness: 0.69
+  warmth: 0.624
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The church of Santa Maria della Febbre stands beside the Vatican obelisk in Rome. Saenredam
+    painted it from a drawing made by another artist.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

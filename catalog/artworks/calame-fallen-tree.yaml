@@ -1,0 +1,86 @@
+schema_version: 1
+id: calame-fallen-tree
+title: Fallen Tree
+artist:
+  name: Alexandre Calame
+  born: 1810
+  died: 1864
+  nationality: Swiss
+date:
+  display: 1839/1845
+  year: 1842
+medium: oil on paper on canvas
+dimensions_cm:
+  height: 25.0
+  width: 41.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1997.73.1
+  url: https://www.nga.gov/collection/art-object-page.102195.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.102195.html
+  file_url: >-
+    https://api.nga.gov/iiif/e6e386ba-4857-470c-b4cb-15ab7dacbcdc/full/max/0/default.jpg
+  width: 11294
+  height: 6687
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1864; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Ivan E. Phillips in memory of his
+    brother Neil F. Phillips
+image:
+  file: calame-fallen-tree.jpg
+  crop:
+    x: 0
+    y: 168
+    width: 11294
+    height: 6353
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3676440
+  sha256: e82a6642bbd298f735023583c9335f7f7127e262e61f347f49cb8282560faf93
+colors:
+  dominant:
+    - hex: '#2a231b'
+      share: 0.352
+    - hex: '#463926'
+      share: 0.229
+    - hex: '#665735'
+      share: 0.164
+    - hex: '#5d3621'
+      share: 0.109
+    - hex: '#875c2d'
+      share: 0.074
+  brightness: 0.272
+  warmth: 0.562
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A storm-broken tree lies splintered on the forest floor, studied close up by the Swiss
+    painter of Alpine landscapes.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

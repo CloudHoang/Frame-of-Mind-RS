@@ -58,6 +58,7 @@ colors:
       share: 0.124
   brightness: 0.626
   warmth: 0.665
+tier: a
 tags:
   seasons:
     - summer
@@ -65,9 +66,14 @@ tags:
     - hot
     - sunny
   occasions: []
+  subjects:
+    - nature
+    - people
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

@@ -57,15 +57,20 @@ colors:
       share: 0.141
   brightness: 0.507
   warmth: 0.159
+tier: a
 tags:
   seasons:
     - spring
   weather:
     - sunny
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

@@ -1,0 +1,84 @@
+schema_version: 1
+id: guardi-the-square-of-saint-mark-s-venice
+title: The Square of Saint Mark's, Venice
+artist:
+  name: Follower of Francesco Guardi
+  born: null
+  died: null
+  nationality: Unknown
+date:
+  display: c. 1770/1800
+  year: 1785
+medium: oil on canvas
+dimensions_cm:
+  height: 48.2
+  width: 83.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1958.7.1
+  url: https://www.nga.gov/collection/art-object-page.45644.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.45644.html
+  file_url: >-
+    https://api.nga.gov/iiif/c9ae1dfd-b93e-4bb7-8a57-22d71997eb47/full/max/0/default.jpg
+  width: 6961
+  height: 3954
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted c. 1770/1800 by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Lewis Einstein
+image:
+  file: guardi-the-square-of-saint-mark-s-venice.jpg
+  crop:
+    x: 0
+    y: 19
+    width: 6961
+    height: 3916
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 5152996
+  sha256: 1e0f6dbe8b8c2748f0ed3853b3763ef18e6bf32a2b0b1e8a508d963562eb6beb
+colors:
+  dominant:
+    - hex: '#a9c2ba'
+      share: 0.285
+    - hex: '#91ab9c'
+      share: 0.23
+    - hex: '#32312b'
+      share: 0.153
+    - hex: '#584b30'
+      share: 0.146
+    - hex: '#7c6e40'
+      share: 0.13
+  brightness: 0.549
+  warmth: 0.393
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The Piazza San Marco in Venice stretches towards the basilica and the campanile, with
+    strollers in the square, by a follower of Francesco Guardi.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

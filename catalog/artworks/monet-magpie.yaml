@@ -58,6 +58,7 @@ colors:
       share: 0.092
   brightness: 0.65
   warmth: -0.042
+tier: a
 tags:
   seasons:
     - winter
@@ -65,9 +66,13 @@ tags:
     - snow
     - freezing
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

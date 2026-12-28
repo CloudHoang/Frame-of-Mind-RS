@@ -58,15 +58,20 @@ colors:
       share: 0.089
   brightness: 0.418
   warmth: 0.439
+tier: a
 tags:
   seasons:
     - summer
   weather: []
   occasions:
     - bastille_day
+  subjects:
+    - people
 content:
   nudity: true
   violence: true
+  religious: false
+  mythology: false
   notes: Liberty is bare-breasted; the dead lie on the barricade in the foreground.
 description:
   en: >-

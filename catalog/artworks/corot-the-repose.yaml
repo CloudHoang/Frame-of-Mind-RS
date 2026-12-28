@@ -1,0 +1,86 @@
+schema_version: 1
+id: corot-the-repose
+title: The Repose
+artist:
+  name: Jean-Baptiste-Camille Corot
+  born: 1796
+  died: 1875
+  nationality: French
+date:
+  display: 1860, reworked c. 1865/1870
+  year: 1865
+medium: oil on canvas
+dimensions_cm:
+  height: 57.8
+  width: 101.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.709
+  url: https://www.nga.gov/collection/art-object-page.168845.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.168845.html
+  file_url: >-
+    https://api.nga.gov/iiif/af9c0d2b-39d7-4da8-980d-9dde91d374dd/full/max/0/default.jpg
+  width: 19893
+  height: 11334
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1875; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: corot-the-repose.jpg
+  crop:
+    x: 0
+    y: 73
+    width: 19893
+    height: 11190
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2907759
+  sha256: b3760ac52b91d24f9b0bcf82b89356b014a74335ccf25939d0cee2ac7dab5c2f
+colors:
+  dominant:
+    - hex: '#46362a'
+      share: 0.294
+    - hex: '#32261f'
+      share: 0.23
+    - hex: '#85847d'
+      share: 0.195
+    - hex: '#6f6960'
+      share: 0.146
+    - hex: '#624c38'
+      share: 0.09
+  brightness: 0.339
+  warmth: 0.327
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: true
+  violence: false
+  religious: false
+  mythology: false
+  notes: A reclining nude.
+description:
+  en: >-
+    A nude woman rests on a leopard skin in a darkening landscape, while figures dance in
+    the distance.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

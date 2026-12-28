@@ -1,0 +1,87 @@
+schema_version: 1
+id: casilear-lake-george
+title: Lake George
+artist:
+  name: John William Casilear
+  born: 1811
+  died: 1893
+  nationality: American
+date:
+  display: after 1851
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 64.8
+  width: 114.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.120
+  url: https://www.nga.gov/collection/art-object-page.195112.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195112.html
+  file_url: >-
+    https://api.nga.gov/iiif/016249c7-c3d7-4203-9b7f-decf29692d6d/full/max/0/default.jpg
+  width: 33928
+  height: 18800
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1893; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of Josephine E.
+    Harrison, 1897)
+image:
+  file: casilear-lake-george.jpg
+  crop:
+    x: 252
+    y: 0
+    width: 33424
+    height: 18802
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2857163
+  sha256: 5c1f82e0f633ce08d3cb5429fa9b13bef854d14989221b4797a58ec26bcfcd59
+colors:
+  dominant:
+    - hex: '#d0c8a1'
+      share: 0.293
+    - hex: '#473810'
+      share: 0.182
+    - hex: '#aba483'
+      share: 0.179
+    - hex: '#b4b8a4'
+      share: 0.17
+    - hex: '#6f5d2a'
+      share: 0.092
+  brightness: 0.608
+  warmth: 0.663
+tier: a
+tags:
+  seasons: []
+  weather:
+    - calm
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Lake George, in upstate New York, lies calm in hazy light between wooded hills and low
+    islands.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

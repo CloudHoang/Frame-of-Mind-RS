@@ -1,0 +1,86 @@
+schema_version: 1
+id: correa-christ-gathering-his-garments-after-the
+title: Christ Gathering His Garments after the Flagellation
+artist:
+  name: Juan Correa
+  born: 1646
+  died: 1716
+  nationality: Mexican
+date:
+  display: c. 1670s
+  year: 1675
+medium: oil on canvas
+dimensions_cm:
+  height: 173.0
+  width: 284.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2024.4.1
+  url: https://www.nga.gov/collection/art-object-page.227488.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.227488.html
+  file_url: >-
+    https://api.nga.gov/iiif/ed9d3da2-46a8-4cbc-a84d-fa75be809f23/full/max/0/default.jpg
+  width: 34495
+  height: 21057
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1716; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund and Gift of Funds
+    from Gerald Spears and Mary Mochary
+image:
+  file: correa-christ-gathering-his-garments-after-the.jpg
+  crop:
+    x: 1208
+    y: 1509
+    width: 32079
+    height: 18043
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2407334
+  sha256: 02b799d5e41343da2f5d143f78452ff6eb20a500578bf3184e055d593d502faf
+colors:
+  dominant:
+    - hex: '#2c1a0d'
+      share: 0.293
+    - hex: '#403121'
+      share: 0.25
+    - hex: '#4e2515'
+      share: 0.179
+    - hex: '#844b33'
+      share: 0.143
+    - hex: '#a27e62'
+      share: 0.097
+  brightness: 0.243
+  warmth: 0.577
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: true
+  religious: true
+  mythology: false
+  notes: Christ's wounds from the flagellation are visible.
+description:
+  en: >-
+    Christ, wounded from the flagellation, crawls to gather his garments while angels look
+    on in grief. Correa was one of the leading painters of New Spain.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

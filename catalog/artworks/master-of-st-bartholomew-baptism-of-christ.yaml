@@ -1,0 +1,84 @@
+schema_version: 1
+id: master-of-st-bartholomew-baptism-of-christ
+title: The Baptism of Christ
+artist:
+  name: Master of the Saint Bartholomew Altar
+  born: 1430
+  died: 1535
+  nationality: German
+date:
+  display: c. 1485/1500
+  year: 1492
+medium: oil on panel
+dimensions_cm:
+  height: 104.3
+  width: 169.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1961.9.78
+  url: https://www.nga.gov/collection/art-object-page.46177.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.46177.html
+  file_url: >-
+    https://api.nga.gov/iiif/e09f2884-f3ed-4275-a572-ea5a35769030/full/max/0/default.jpg
+  width: 27283
+  height: 16818
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1535; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Samuel H. Kress Collection
+image:
+  file: master-of-st-bartholomew-baptism-of-christ.jpg
+  crop:
+    x: 274
+    y: 384
+    width: 26736
+    height: 15038
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4036541
+  sha256: e2a7870619e0f19950b3c128060cfe99ca6de4358fefdee0b1d7de40d7a8e577
+colors:
+  dominant:
+    - hex: '#4c3f2e'
+      share: 0.241
+    - hex: '#cfbfa5'
+      share: 0.217
+    - hex: '#c99b5e'
+      share: 0.164
+    - hex: '#9a7c5d'
+      share: 0.163
+    - hex: '#8c5630'
+      share: 0.157
+  brightness: 0.529
+  warmth: 0.691
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Christ stands in the river Jordan as John the Baptist baptises him, surrounded by saints
+    and angels in a crowded heaven.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -58,15 +58,21 @@ colors:
       share: 0.15
   brightness: 0.574
   warmth: 0.163
+tier: a
 tags:
   seasons: []
   weather:
     - rain
   occasions: []
+  subjects:
+    - cityscape
+    - people
   topical: true
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

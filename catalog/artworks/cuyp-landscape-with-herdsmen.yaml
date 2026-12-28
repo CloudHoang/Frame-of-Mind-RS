@@ -1,0 +1,86 @@
+schema_version: 1
+id: cuyp-landscape-with-herdsmen
+title: Landscape with Herdsmen
+artist:
+  name: Aelbert Cuyp
+  born: 1620
+  died: 1691
+  nationality: Dutch
+date:
+  display: mid 1650s
+  year: 1651
+medium: oil on panel
+dimensions_cm:
+  height: 47.7
+  width: 81.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.707
+  url: https://www.nga.gov/collection/art-object-page.100926.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.100926.html
+  file_url: >-
+    https://api.nga.gov/iiif/75189388-085e-4751-bd3d-deadf6dd4988/full/max/0/default.jpg
+  width: 28207
+  height: 16480
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1691; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: cuyp-landscape-with-herdsmen.jpg
+  crop:
+    x: 0
+    y: 309
+    width: 28207
+    height: 15866
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2376819
+  sha256: 0b12f2d09d2822e8468017fea21222111b26c5bd727c6ad94bd4222fd8cb10ee
+colors:
+  dominant:
+    - hex: '#a8aeab'
+      share: 0.398
+    - hex: '#cac2b2'
+      share: 0.171
+    - hex: '#2b201c'
+      share: 0.127
+    - hex: '#4b3727'
+      share: 0.122
+    - hex: '#725332'
+      share: 0.112
+  brightness: 0.543
+  warmth: 0.347
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Herdsmen on horseback rest with their cattle on a rise above a flat river landscape, in
+    the warm, low light that made Cuyp famous.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

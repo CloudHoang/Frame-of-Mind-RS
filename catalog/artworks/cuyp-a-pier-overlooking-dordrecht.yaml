@@ -1,0 +1,86 @@
+schema_version: 1
+id: cuyp-a-pier-overlooking-dordrecht
+title: A Pier Overlooking Dordrecht
+artist:
+  name: Aelbert Cuyp
+  born: 1620
+  died: 1691
+  nationality: Dutch
+date:
+  display: early 1640s
+  year: 1642
+medium: oil on panel
+dimensions_cm:
+  height: 44.5
+  width: 75.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2012.73.1
+  url: https://www.nga.gov/collection/art-object-page.100922.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.100922.html
+  file_url: >-
+    https://api.nga.gov/iiif/d7c0003d-0fb4-4412-a35c-9338fbe8c3b1/full/max/0/default.jpg
+  width: 18051
+  height: 10417
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1691; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of George M. and Linda H. Kaufman
+image:
+  file: cuyp-a-pier-overlooking-dordrecht.jpg
+  crop:
+    x: 0
+    y: 132
+    width: 18051
+    height: 10154
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2361501
+  sha256: f6b073099d090bd8cb55b8848076abb34867bd212139ca93bb441fb40d983bfe
+colors:
+  dominant:
+    - hex: '#cbc1a5'
+      share: 0.274
+    - hex: '#b2aa93'
+      share: 0.267
+    - hex: '#d9d5bf'
+      share: 0.224
+    - hex: '#938974'
+      share: 0.102
+    - hex: '#31261f'
+      share: 0.082
+  brightness: 0.68
+  warmth: 0.472
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Figures stand on a wooden pier as sailing boats glide past, with Dordrecht, Cuyp's home
+    town, low on the horizon. This early work is painted in the silvery tones Cuyp used before
+    he turned to golden light.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

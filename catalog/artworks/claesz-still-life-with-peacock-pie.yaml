@@ -1,0 +1,85 @@
+schema_version: 1
+id: claesz-still-life-with-peacock-pie
+title: Still Life with Peacock Pie
+artist:
+  name: Pieter Claesz
+  born: 1596
+  died: 1660
+  nationality: Dutch
+date:
+  display: '1627'
+  year: 1627
+medium: oil on panel
+dimensions_cm:
+  height: 77.5
+  width: 128.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2013.141.1
+  url: https://www.nga.gov/collection/art-object-page.132271.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.132271.html
+  file_url: >-
+    https://api.nga.gov/iiif/41773249-b42a-4402-8040-3b57a4f679fa/full/max/0/default.jpg
+  width: 19618
+  height: 11686
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1660; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: "Courtesy National Gallery of Art, Washington, The Lee and Juliet Folger Fund\r\n\
+    \r\n"
+image:
+  file: claesz-still-life-with-peacock-pie.jpg
+  crop:
+    x: 0
+    y: 327
+    width: 19618
+    height: 11035
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2867764
+  sha256: bd5ee63904887c51f4e3d54e2785e19f45a5f109323e942de8a69bb18c52cbe1
+colors:
+  dominant:
+    - hex: '#2a1f18'
+      share: 0.367
+    - hex: '#463022'
+      share: 0.191
+    - hex: '#b6ad99'
+      share: 0.135
+    - hex: '#7c6d59'
+      share: 0.12
+    - hex: '#6f3a23'
+      share: 0.109
+  brightness: 0.314
+  warmth: 0.495
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A pie decorated with a peacock's feathers stands among plates of food, pewter and glass
+    on a laid table.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

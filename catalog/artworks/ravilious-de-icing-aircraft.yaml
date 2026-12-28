@@ -58,6 +58,7 @@ colors:
       share: 0.062
   brightness: 0.781
   warmth: 0.136
+tier: a
 tags:
   seasons:
     - winter
@@ -65,9 +66,13 @@ tags:
     - snow
   occasions:
     - ww2_remembrance
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

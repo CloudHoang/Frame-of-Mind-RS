@@ -60,15 +60,20 @@ colors:
       share: 0.132
   brightness: 0.407
   warmth: 0.472
+tier: a
 tags:
   seasons:
     - summer
   weather:
     - sunny
   occasions: []
+  subjects:
+    - cityscape
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

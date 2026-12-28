@@ -57,15 +57,20 @@ colors:
       share: 0.038
   brightness: 0.14
   warmth: 0.028
+tier: a
 tags:
   seasons:
     - winter
   weather: []
   occasions:
     - christmas
+  subjects:
+    - people
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

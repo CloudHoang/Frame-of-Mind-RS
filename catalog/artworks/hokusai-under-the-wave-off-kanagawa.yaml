@@ -51,15 +51,20 @@ colors:
       share: 0.082
   brightness: 0.788
   warmth: 0.204
+tier: a
 tags:
   seasons: []
   weather:
     - storm
     - wind
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

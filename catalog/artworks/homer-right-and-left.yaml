@@ -1,0 +1,84 @@
+schema_version: 1
+id: homer-right-and-left
+title: Right and Left
+artist:
+  name: Winslow Homer
+  born: 1836
+  died: 1910
+  nationality: American
+date:
+  display: '1909'
+  year: 1909
+medium: oil on canvas
+dimensions_cm:
+  height: 71.8
+  width: 122.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1951.8.1
+  url: https://www.nga.gov/collection/art-object-page.39763.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.39763.html
+  file_url: >-
+    https://api.nga.gov/iiif/9ef2a890-2516-4f5a-bcc7-cc70a22125b5/full/max/0/default.jpg
+  width: 36241
+  height: 20975
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1910; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of the Avalon Foundation
+image:
+  file: homer-right-and-left.jpg
+  crop:
+    x: 0
+    y: 293
+    width: 36241
+    height: 20386
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2394751
+  sha256: 2d313f95dfa28d25db06d148a823cf2262e0866129f7d57c310ae2043647fff3
+colors:
+  dominant:
+    - hex: '#696967'
+      share: 0.308
+    - hex: '#52524c'
+      share: 0.294
+    - hex: '#3a403b'
+      share: 0.219
+    - hex: '#898d89'
+      share: 0.078
+    - hex: '#d2bea5'
+      share: 0.051
+  brightness: 0.387
+  warmth: 0.112
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Two goldeneye ducks fall and rise over a grey sea as a hunter's shot rings out, one of
+    Homer's last paintings.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

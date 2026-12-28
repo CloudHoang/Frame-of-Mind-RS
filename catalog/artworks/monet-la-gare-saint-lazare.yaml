@@ -57,15 +57,20 @@ colors:
       share: 0.13
   brightness: 0.526
   warmth: 0.124
+tier: a
 tags:
   seasons:
     - winter
   weather:
     - fog
   occasions: []
+  subjects:
+    - cityscape
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

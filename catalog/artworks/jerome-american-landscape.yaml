@@ -1,0 +1,86 @@
+schema_version: 1
+id: jerome-american-landscape
+title: American Landscape
+artist:
+  name: Elizabeth Gilbert Jerome
+  born: 1824
+  died: 1910
+  nationality: American
+date:
+  display: '1872'
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 76.2
+  width: 127.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2025.25.1
+  url: https://www.nga.gov/collection/art-object-page.230998.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.230998.html
+  file_url: >-
+    https://api.nga.gov/iiif/697ccdd7-55f1-4f90-8a84-b5594d1b8adf/full/max/0/default.jpg
+  width: 30639
+  height: 18270
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1910; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Funds from James and Christiane
+    Valone in honor of Franklin Kelly
+image:
+  file: jerome-american-landscape.jpg
+  crop:
+    x: 0
+    y: 519
+    width: 30639
+    height: 17234
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3362207
+  sha256: 90ad65825ab4d8a39b379b230c53749ae41b6d3dc86d4fe1479bd62ac155887a
+colors:
+  dominant:
+    - hex: '#4f3620'
+      share: 0.239
+    - hex: '#bea375'
+      share: 0.183
+    - hex: '#63411d'
+      share: 0.179
+    - hex: '#835e39'
+      share: 0.139
+    - hex: '#332316'
+      share: 0.133
+  brightness: 0.404
+  warmth: 0.741
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A calm lake lies between wooded hills in warm evening light, in the manner of the Hudson
+    River School.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

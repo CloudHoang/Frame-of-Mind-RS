@@ -58,6 +58,7 @@ colors:
       share: 0.155
   brightness: 0.405
   warmth: 0.477
+tier: a
 tags:
   seasons:
     - winter
@@ -65,9 +66,13 @@ tags:
     - snow
   occasions:
     - christmas
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: true
+  mythology: false
   notes: null
 description:
   en: >-

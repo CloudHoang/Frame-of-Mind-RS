@@ -1,0 +1,84 @@
+schema_version: 1
+id: manet-at-the-races
+title: At the Races
+artist:
+  name: Edouard Manet
+  born: 1832
+  died: 1883
+  nationality: French
+date:
+  display: c. 1875
+  year: 1875
+medium: oil on wood
+dimensions_cm:
+  height: 12.6
+  width: 21.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.41
+  url: https://www.nga.gov/collection/art-object-page.1180.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1180.html
+  file_url: >-
+    https://api.nga.gov/iiif/dcde3408-0a60-4a75-9ff7-d4b86aa888f1/full/max/0/default.jpg
+  width: 6472
+  height: 3729
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1883; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: manet-at-the-races.jpg
+  crop:
+    x: 0
+    y: 44
+    width: 6472
+    height: 3640
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3922909
+  sha256: 47099ed410ad936cae2b719645ab6e1889b95156c10abf9ac49c94bd4c165772
+colors:
+  dominant:
+    - hex: '#5b825e'
+      share: 0.336
+    - hex: '#878675'
+      share: 0.176
+    - hex: '#8ba175'
+      share: 0.156
+    - hex: '#4e4032'
+      share: 0.125
+    - hex: '#445d4c'
+      share: 0.107
+  brightness: 0.502
+  warmth: 0.517
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Jockeys gallop past the crowded stands at a Paris racecourse, painted in Manet's rapid,
+    sketching manner.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

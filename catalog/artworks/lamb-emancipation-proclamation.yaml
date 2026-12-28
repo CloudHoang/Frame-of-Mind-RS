@@ -1,0 +1,88 @@
+schema_version: 1
+id: lamb-emancipation-proclamation
+title: Emancipation Proclamation
+artist:
+  name: A.A. Lamb
+  born: null
+  died: null
+  nationality: American
+date:
+  display: 1864 or after
+  year: 1864
+medium: oil on canvas
+dimensions_cm:
+  height: 82.5
+  width: 137.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1955.11.10
+  url: https://www.nga.gov/collection/art-object-page.43441.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.43441.html
+  file_url: >-
+    https://api.nga.gov/iiif/c1059816-1dc7-4af1-a5b3-26772de84b08/full/max/0/default.jpg
+  width: 31851
+  height: 18936
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted 1864 or after by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Edgar William and Bernice Chrysler
+    Garbisch
+image:
+  file: lamb-emancipation-proclamation.jpg
+  crop:
+    x: 0
+    y: 510
+    width: 31851
+    height: 17916
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3094553
+  sha256: 1d5d963548c3cd9957a9f3735c4afd860f69d17911c8a5504bd0093daa5e2c12
+colors:
+  dominant:
+    - hex: '#a8b0b4'
+      share: 0.275
+    - hex: '#968b87'
+      share: 0.218
+    - hex: '#916b43'
+      share: 0.181
+    - hex: '#673a26'
+      share: 0.135
+    - hex: '#62585b'
+      share: 0.096
+  brightness: 0.499
+  warmth: 0.307
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - independence_day
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Abraham Lincoln rides in front of the Capitol holding the Emancipation Proclamation, beside
+    a chariot that carries Liberty and the Stars and Stripes. Little is known of the painter,
+    A. A. Lamb, beyond this celebratory picture.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

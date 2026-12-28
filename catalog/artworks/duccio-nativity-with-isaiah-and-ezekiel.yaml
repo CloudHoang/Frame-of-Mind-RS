@@ -1,0 +1,86 @@
+schema_version: 1
+id: duccio-nativity-with-isaiah-and-ezekiel
+title: The Nativity with the Prophets Isaiah and Ezekiel
+artist:
+  name: Duccio di Buoninsegna
+  born: 1250
+  died: 1319
+  nationality: Italian
+date:
+  display: 1308-1311
+  year: 1310
+medium: tempera on single poplar panel
+dimensions_cm:
+  height: 43.0
+  width: 16.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1937.1.8
+  url: https://www.nga.gov/collection/art-object-page.10.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.10.html
+  file_url: >-
+    https://api.nga.gov/iiif/e66c8f60-ee91-46eb-9f70-a87ea34b76d4/full/max/0/default.jpg
+  width: 20193
+  height: 11247
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1319; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Andrew W. Mellon Collection
+image:
+  file: duccio-nativity-with-isaiah-and-ezekiel.jpg
+  crop:
+    x: 100
+    y: 0
+    width: 19996
+    height: 11248
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4177905
+  sha256: f8004bc4fe61452577955cec01776ee5aeecfa5604e133722fbfad70e94f8bf1
+colors:
+  dominant:
+    - hex: '#4d3528'
+      share: 0.237
+    - hex: '#856950'
+      share: 0.235
+    - hex: '#8c5638'
+      share: 0.211
+    - hex: '#bd9567'
+      share: 0.197
+    - hex: '#5e6570'
+      share: 0.08
+  brightness: 0.43
+  warmth: 0.602
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - christmas
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Mary rests beside the newborn Christ in a stable, between the prophets Isaiah and Ezekiel
+    holding their prophecies. The panels come from Duccio's great altarpiece, the Maestà,
+    for the cathedral of Siena.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

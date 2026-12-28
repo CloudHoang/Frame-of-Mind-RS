@@ -1,0 +1,86 @@
+schema_version: 1
+id: rousseau-after-the-rain
+title: After the Rain
+artist:
+  name: Théodore Rousseau
+  born: 1812
+  died: 1867
+  nationality: French
+date:
+  display: c. 1850
+  year: 1850
+medium: oil on canvas
+dimensions_cm:
+  height: 78.7
+  width: 146.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.136.43
+  url: https://www.nga.gov/collection/art-object-page.195088.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195088.html
+  file_url: >-
+    https://api.nga.gov/iiif/6c0349fd-fd07-48d4-986f-00ec8f69bb79/full/max/0/default.jpg
+  width: 25342
+  height: 13786
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1867; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: rousseau-after-the-rain.jpg
+  crop:
+    x: 416
+    y: 0
+    width: 24510
+    height: 13786
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3752467
+  sha256: d8ccd712c99d3e98242a420aa0ae1aae6d6856427e605b7b593be183547dacad
+colors:
+  dominant:
+    - hex: '#7c7b6a'
+      share: 0.247
+    - hex: '#322317'
+      share: 0.233
+    - hex: '#a19b80'
+      share: 0.224
+    - hex: '#54331b'
+      share: 0.151
+    - hex: '#503f27'
+      share: 0.096
+  brightness: 0.391
+  warmth: 0.525
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Trees stand dark against a clearing sky after rain, mirrored in the puddles of a flat
+    meadow.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

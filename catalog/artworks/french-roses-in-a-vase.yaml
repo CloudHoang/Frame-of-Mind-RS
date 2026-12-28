@@ -1,0 +1,84 @@
+schema_version: 1
+id: french-roses-in-a-vase
+title: Roses in a Vase
+artist:
+  name: French 19th Century
+  born: null
+  died: null
+  nationality: French
+date:
+  display: 1880/1900
+  year: 1890
+medium: oil on wood
+dimensions_cm:
+  height: 8.7
+  width: 14.9
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.116
+  url: https://www.nga.gov/collection/art-object-page.52260.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52260.html
+  file_url: >-
+    https://api.nga.gov/iiif/5f1d5f48-8378-47b8-bea6-af40486aac4f/full/max/0/default.jpg
+  width: 6984
+  height: 4080
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted 1880/1900 by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: french-roses-in-a-vase.jpg
+  crop:
+    x: 0
+    y: 76
+    width: 6984
+    height: 3928
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4018788
+  sha256: bcd4e807f707842618a191e1945657d5b0e5a0aae0c7fb253a9f4390802eb8ce
+colors:
+  dominant:
+    - hex: '#2d2a12'
+      share: 0.396
+    - hex: '#8c752f'
+      share: 0.158
+    - hex: '#5b431c'
+      share: 0.155
+    - hex: '#d7c2a2'
+      share: 0.149
+    - hex: '#d79795'
+      share: 0.109
+  brightness: 0.399
+  warmth: 0.705
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A white rose and a large pink rose spill over the rim of a golden vase against a dark
+    ground, by an unknown French painter.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

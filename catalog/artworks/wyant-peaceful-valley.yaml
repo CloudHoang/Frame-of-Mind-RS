@@ -1,0 +1,84 @@
+schema_version: 1
+id: wyant-peaceful-valley
+title: Peaceful Valley
+artist:
+  name: Alexander Helwig Wyant
+  born: 1836
+  died: 1892
+  nationality: American
+date:
+  display: c. 1872
+  year: 1872
+medium: oil on canvas
+dimensions_cm:
+  height: 17.7
+  width: 31.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1965.10.1
+  url: https://www.nga.gov/collection/art-object-page.50295.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50295.html
+  file_url: >-
+    https://api.nga.gov/iiif/d5d2e9fe-0964-4067-8e2f-23a45fea5f7d/full/max/0/default.jpg
+  width: 7442
+  height: 4294
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1892; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of James C. Stotlar
+image:
+  file: wyant-peaceful-valley.jpg
+  crop:
+    x: 0
+    y: 54
+    width: 7442
+    height: 4186
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3075556
+  sha256: 05c0b94cc094e77119a19493d1e26bbc5b10424c20142189244891acd8fe6f6a
+colors:
+  dominant:
+    - hex: '#eabe82'
+      share: 0.264
+    - hex: '#cca986'
+      share: 0.235
+    - hex: '#322a1f'
+      share: 0.201
+    - hex: '#4f3c25'
+      share: 0.13
+    - hex: '#7d572e'
+      share: 0.11
+  brightness: 0.52
+  warmth: 0.759
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Late afternoon light settles over a quiet valley beneath a long, low ridge. Wyant painted
+    small, intimate views like this one throughout his career.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,84 @@
+schema_version: 1
+id: renoir-maison-de-la-poste-cagnes
+title: Maison de la Poste, Cagnes
+artist:
+  name: Auguste Renoir
+  born: 1841
+  died: 1919
+  nationality: French
+date:
+  display: 1906/1907
+  year: 1906
+medium: oil on canvas
+dimensions_cm:
+  height: 13.0
+  width: 22.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.77
+  url: https://www.nga.gov/collection/art-object-page.52221.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52221.html
+  file_url: >-
+    https://api.nga.gov/iiif/a09fb093-8aa6-460e-971d-e22dd3425ac8/full/max/0/default.jpg
+  width: 6512
+  height: 3599
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1919; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: renoir-maison-de-la-poste-cagnes.jpg
+  crop:
+    x: 57
+    y: 0
+    width: 6398
+    height: 3599
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3756092
+  sha256: dd1ffa03b04975b5d89187576b7b3973280dcba8083d0f444be38adaf834b0a7
+colors:
+  dominant:
+    - hex: '#61694e'
+      share: 0.205
+    - hex: '#8d8d6d'
+      share: 0.187
+    - hex: '#8f8f9c'
+      share: 0.169
+    - hex: '#ab9062'
+      share: 0.162
+    - hex: '#dacca0'
+      share: 0.16
+  brightness: 0.562
+  warmth: 0.51
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Sun-bleached houses glow among feathery trees in Cagnes, the town on the Riviera where
+    Renoir spent his last years.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

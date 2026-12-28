@@ -1,0 +1,84 @@
+schema_version: 1
+id: ricci-view-of-the-mall-in-saint-james-s-park
+title: View of the Mall in Saint James's Park
+artist:
+  name: after Marco Ricci
+  born: null
+  died: null
+  nationality: Unknown
+date:
+  display: after 1709-1710
+  year: 1710
+medium: oil on canvas
+dimensions_cm:
+  height: 114.1
+  width: 195.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.132
+  url: https://www.nga.gov/collection/art-object-page.52276.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52276.html
+  file_url: >-
+    https://api.nga.gov/iiif/2ecbcc0b-04a7-4400-9f25-eebb72c3e9fc/full/max/0/default.jpg
+  width: 9090
+  height: 5218
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    Painted after 1709-1710 by an artist who died long ago; the National Gallery of Art publishes
+    it as open access.
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: ricci-view-of-the-mall-in-saint-james-s-park.jpg
+  crop:
+    x: 0
+    y: 52
+    width: 9090
+    height: 5113
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3719140
+  sha256: e9b794a86280d878dc37e54fc4930ccef915c3b87ec165fe7d8617fba89b92f9
+colors:
+  dominant:
+    - hex: '#cedace'
+      share: 0.305
+    - hex: '#7e723a'
+      share: 0.164
+    - hex: '#524b1c'
+      share: 0.154
+    - hex: '#2e2b11'
+      share: 0.146
+    - hex: '#cb9f4b'
+      share: 0.127
+  brightness: 0.569
+  warmth: 0.718
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Strollers fill the tree-lined Mall in St James's Park in London, after a painting by Marco
+    Ricci.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,86 @@
+schema_version: 1
+id: savery-landscape-with-the-flight-into-egypt
+title: Landscape with the Flight into Egypt
+artist:
+  name: Roelandt Savery
+  born: 1576
+  died: 1639
+  nationality: Dutch
+date:
+  display: '1624'
+  year: 1624
+medium: oil on panel
+dimensions_cm:
+  height: 54.3
+  width: 91.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1989.22.1
+  url: https://www.nga.gov/collection/art-object-page.71023.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.71023.html
+  file_url: >-
+    https://api.nga.gov/iiif/b09235ce-159b-4ba8-8ae4-abe3ec6be406/full/max/0/default.jpg
+  width: 9766
+  height: 5843
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1639; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Robert H. and Clarice Smith, in
+    Honor of the 50th Anniversary of the National Gallery of Art
+image:
+  file: savery-landscape-with-the-flight-into-egypt.jpg
+  crop:
+    x: 0
+    y: 175
+    width: 9766
+    height: 5493
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4287998
+  sha256: 647e0b831007255b62e166204154a386bd0aae818dd5517eeaf06ab4d8b70841
+colors:
+  dominant:
+    - hex: '#322919'
+      share: 0.313
+    - hex: '#5b4a2a'
+      share: 0.283
+    - hex: '#908057'
+      share: 0.167
+    - hex: '#759bb4'
+      share: 0.109
+    - hex: '#b0b9b0'
+      share: 0.073
+  brightness: 0.393
+  warmth: 0.454
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The Holy Family is small among the wild rocks, ruins and animals of Savery's landscape,
+    on their flight into Egypt.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

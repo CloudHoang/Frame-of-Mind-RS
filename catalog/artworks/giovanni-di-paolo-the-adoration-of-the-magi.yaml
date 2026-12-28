@@ -1,0 +1,85 @@
+schema_version: 1
+id: giovanni-di-paolo-the-adoration-of-the-magi
+title: The Adoration of the Magi
+artist:
+  name: Giovanni di Paolo
+  born: 1403
+  died: 1482
+  nationality: Italian
+date:
+  display: c. 1450
+  year: 1450
+medium: tempera on panel
+dimensions_cm:
+  height: 26.9
+  width: 46.4
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1937.1.13
+  url: https://www.nga.gov/collection/art-object-page.15.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.15.html
+  file_url: >-
+    https://api.nga.gov/iiif/851eaa44-5707-44d8-910e-42c41c557110/full/max/0/default.jpg
+  width: 6321
+  height: 3598
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1482; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Andrew W. Mellon Collection
+image:
+  file: giovanni-di-paolo-the-adoration-of-the-magi.jpg
+  crop:
+    x: 0
+    y: 21
+    width: 6321
+    height: 3556
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4424886
+  sha256: c29ab72d223297af07c6a17608365932436e4ddf97b4cbbfd74364617f2ba174
+colors:
+  dominant:
+    - hex: '#865530'
+      share: 0.254
+    - hex: '#433826'
+      share: 0.237
+    - hex: '#b08246'
+      share: 0.206
+    - hex: '#a79c81'
+      share: 0.175
+    - hex: '#223d64'
+      share: 0.074
+  brightness: 0.439
+  warmth: 0.642
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions:
+    - christmas
+  subjects:
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: true
+  mythology: false
+  notes: null
+description:
+  en: >-
+    The three kings kneel before the Christ Child and Mary in front of a rocky stable, with
+    their followers behind them. Giovanni di Paolo painted it in Siena around 1450.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

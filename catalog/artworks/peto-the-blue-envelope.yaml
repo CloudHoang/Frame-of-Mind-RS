@@ -1,0 +1,85 @@
+schema_version: 1
+id: peto-the-blue-envelope
+title: The Blue Envelope
+artist:
+  name: John Frederick Peto
+  born: 1854
+  died: 1907
+  nationality: American
+date:
+  display: c. 1890s
+  year: 1894
+medium: oil on wood
+dimensions_cm:
+  height: 10.8
+  width: 16.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1999.79.28
+  url: https://www.nga.gov/collection/art-object-page.110278.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.110278.html
+  file_url: >-
+    https://api.nga.gov/iiif/4efb17f3-cbf0-47dd-9610-f780294305b4/full/max/0/default.jpg
+  width: 6661
+  height: 4163
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1907; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mr. and Mrs. Paul Mellon
+image:
+  file: peto-the-blue-envelope.jpg
+  crop:
+    x: 0
+    y: 0
+    width: 6661
+    height: 3747
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 4000149
+  sha256: 60fa153d02310ab8eeb76ca35722ad513c135b8f83c9886728c0f241ef3be6b3
+colors:
+  dominant:
+    - hex: '#383429'
+      share: 0.268
+    - hex: '#1c1b24'
+      share: 0.259
+    - hex: '#8b754a'
+      share: 0.242
+    - hex: '#518186'
+      share: 0.103
+    - hex: '#733b1a'
+      share: 0.066
+  brightness: 0.316
+  warmth: 0.424
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A stoneware inkwell, a quill and a blue envelope sit on top of a worn book, painted in
+    the deceptive realism of Peto's still lifes.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

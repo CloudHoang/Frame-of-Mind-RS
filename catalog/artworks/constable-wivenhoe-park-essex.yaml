@@ -1,0 +1,84 @@
+schema_version: 1
+id: constable-wivenhoe-park-essex
+title: Wivenhoe Park, Essex
+artist:
+  name: John Constable
+  born: 1776
+  died: 1837
+  nationality: British
+date:
+  display: '1816'
+  year: 1816
+medium: oil on canvas
+dimensions_cm:
+  height: 56.1
+  width: 101.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1942.9.10
+  url: https://www.nga.gov/collection/art-object-page.1147.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.1147.html
+  file_url: >-
+    https://api.nga.gov/iiif/c49fa4a0-1e3a-4038-b7dd-ad9036146e73/full/max/0/default.jpg
+  width: 22841
+  height: 12370
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1837; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Widener Collection
+image:
+  file: constable-wivenhoe-park-essex.jpg
+  crop:
+    x: 425
+    y: 0
+    width: 21990
+    height: 12369
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2842321
+  sha256: 338f77c7b32de966f4b5f5f2de31e9833c492908239c52b9182b03db6dfd8aea
+colors:
+  dominant:
+    - hex: '#89857d'
+      share: 0.314
+    - hex: '#423a21'
+      share: 0.251
+    - hex: '#292718'
+      share: 0.16
+    - hex: '#7a6b3c'
+      share: 0.102
+    - hex: '#7b8b95'
+      share: 0.093
+  brightness: 0.392
+  warmth: 0.387
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Cows graze by the lake in Wivenhoe Park, a country estate in Essex that Constable painted
+    for its owner in 1816.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

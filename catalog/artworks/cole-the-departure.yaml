@@ -1,0 +1,86 @@
+schema_version: 1
+id: cole-the-departure
+title: The Departure
+artist:
+  name: Thomas Cole
+  born: 1801
+  died: 1848
+  nationality: American
+date:
+  display: '1837'
+  year: 1837
+medium: oil on canvas
+dimensions_cm:
+  height: 100.3
+  width: 161.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2014.79.13
+  url: https://www.nga.gov/collection/art-object-page.166439.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.166439.html
+  file_url: >-
+    https://api.nga.gov/iiif/dec22590-2c27-44e7-8a1a-e79a2e2b6e34/full/max/0/default.jpg
+  width: 25475
+  height: 15798
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1848; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Gift of William Wilson
+    Corcoran, 1869)
+image:
+  file: cole-the-departure.jpg
+  crop:
+    x: 0
+    y: 736
+    width: 25475
+    height: 14330
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3543025
+  sha256: c110f6cc9e10204b0ec13b3a3dbf802482833bbce498d7ea992fb82369f96858
+colors:
+  dominant:
+    - hex: '#b9c5c1'
+      share: 0.224
+    - hex: '#4e3e1b'
+      share: 0.196
+    - hex: '#312514'
+      share: 0.194
+    - hex: '#725b20'
+      share: 0.17
+    - hex: '#a59e8a'
+      share: 0.108
+  brightness: 0.459
+  warmth: 0.653
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A party of riders sets out from a castle into a bright morning landscape, in the first
+    of a pair by Cole set in an imagined Middle Ages.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

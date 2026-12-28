@@ -1,0 +1,86 @@
+schema_version: 1
+id: de-vlieger-estuary-at-day-s-end
+title: Estuary at Day's End
+artist:
+  name: Simon de Vlieger
+  born: 1600
+  died: 1653
+  nationality: Dutch
+date:
+  display: c. 1640/1645
+  year: 1642
+medium: oil on panel
+dimensions_cm:
+  height: 36.8
+  width: 58.4
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1997.101.1
+  url: https://www.nga.gov/collection/art-object-page.102631.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.102631.html
+  file_url: >-
+    https://api.nga.gov/iiif/7b291c7b-c0ab-4e88-af6c-31a821a3f8cc/full/max/0/default.jpg
+  width: 9451
+  height: 5779
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1653; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Patrons’ Permanent Fund and The Lee and
+    Juliet Folger Fund in memory of Kathrine Dulin Folger
+image:
+  file: de-vlieger-estuary-at-day-s-end.jpg
+  crop:
+    x: 0
+    y: 231
+    width: 9451
+    height: 5316
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2923274
+  sha256: 1f3f32022bd0cffa7be183042ce07a3fe989abff0a7154d110a9864ac4120797
+colors:
+  dominant:
+    - hex: '#8b8e8d'
+      share: 0.229
+    - hex: '#787875'
+      share: 0.195
+    - hex: '#a8aba9'
+      share: 0.171
+    - hex: '#a6b5be'
+      share: 0.145
+    - hex: '#c8c6c1'
+      share: 0.136
+  brightness: 0.603
+  warmth: 0.019
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Ships lie at anchor in an estuary at the end of the day, beneath tall grey clouds, while
+    a boat is rowed ashore.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

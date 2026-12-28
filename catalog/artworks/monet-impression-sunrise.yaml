@@ -57,14 +57,19 @@ colors:
       share: 0.021
   brightness: 0.533
   warmth: 0.21
+tier: a
 tags:
   seasons: []
   weather:
     - fog
   occasions: []
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

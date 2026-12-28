@@ -1,0 +1,85 @@
+schema_version: 1
+id: richards-on-the-coast-of-new-jersey
+title: On the Coast of New Jersey
+artist:
+  name: William Trost Richards
+  born: 1833
+  died: 1905
+  nationality: American
+date:
+  display: '1883'
+  year: 1883
+medium: oil on canvas
+dimensions_cm:
+  height: 102.2
+  width: 183.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.119
+  url: https://www.nga.gov/collection/art-object-page.195170.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195170.html
+  file_url: >-
+    https://api.nga.gov/iiif/bbcdf5c0-104b-47c4-bd1c-dd4d3f66e8b7/full/max/0/default.jpg
+  width: 44217
+  height: 24478
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1905; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Museum Purchase, Gallery
+    Fund, 1883)
+image:
+  file: richards-on-the-coast-of-new-jersey.jpg
+  crop:
+    x: 345
+    y: 0
+    width: 43520
+    height: 24481
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2471300
+  sha256: 1656999648bd853929820a1d550453697182285f6192cc7d379a25d0bc58d426
+colors:
+  dominant:
+    - hex: '#b0ad8e'
+      share: 0.247
+    - hex: '#c6bf98'
+      share: 0.217
+    - hex: '#81794d'
+      share: 0.154
+    - hex: '#989982'
+      share: 0.146
+    - hex: '#e2dbab'
+      share: 0.125
+  brightness: 0.653
+  warmth: 0.657
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Low waves roll onto a broad beach on the New Jersey coast in soft, silvery light.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

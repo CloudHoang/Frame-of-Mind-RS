@@ -58,14 +58,19 @@ colors:
       share: 0.137
   brightness: 0.654
   warmth: 0.121
+tier: a
 tags:
   seasons: []
   weather: []
   occasions:
     - ww2_remembrance
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

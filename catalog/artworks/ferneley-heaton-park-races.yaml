@@ -1,0 +1,84 @@
+schema_version: 1
+id: ferneley-heaton-park-races
+title: Heaton Park Races
+artist:
+  name: John Ferneley
+  born: 1782
+  died: 1860
+  nationality: British
+date:
+  display: '1829'
+  year: 1829
+medium: oil on canvas
+dimensions_cm:
+  height: 92.0
+  width: 152.6
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.110
+  url: https://www.nga.gov/collection/art-object-page.52254.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52254.html
+  file_url: >-
+    https://api.nga.gov/iiif/db0af639-beb9-43d1-a661-9422c8050a35/full/max/0/default.jpg
+  width: 6924
+  height: 4101
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1860; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: ferneley-heaton-park-races.jpg
+  crop:
+    x: 0
+    y: 103
+    width: 6924
+    height: 3895
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3887777
+  sha256: 81b67c63c4b5b446463e5f2896e8f2f9d3bd87e93b7a960014c644690841e8b1
+colors:
+  dominant:
+    - hex: '#c4b787'
+      share: 0.232
+    - hex: '#5d4926'
+      share: 0.211
+    - hex: '#806227'
+      share: 0.166
+    - hex: '#3a321d'
+      share: 0.161
+    - hex: '#8e895f'
+      share: 0.13
+  brightness: 0.481
+  warmth: 0.803
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Riders, horses and spectators crowd the course at the races in Heaton Park near Manchester.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,86 @@
+schema_version: 1
+id: guardi-santa-maria-della-salute
+title: Santa Maria della Salute
+artist:
+  name: Francesco Guardi
+  born: 1712
+  died: 1793
+  nationality: Italian
+date:
+  display: c. 1770
+  year: 1770
+medium: oil on canvas
+dimensions_cm:
+  height: 32.4
+  width: 52.7
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.29
+  url: https://www.nga.gov/collection/art-object-page.195496.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.195496.html
+  file_url: >-
+    https://api.nga.gov/iiif/67b748de-a1f7-4281-93f6-fa854aaba690/full/max/0/default.jpg
+  width: 12251
+  height: 7372
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1793; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (William A. Clark Collection,
+    1926)
+image:
+  file: guardi-santa-maria-della-salute.jpg
+  crop:
+    x: 0
+    y: 239
+    width: 12251
+    height: 6891
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3936188
+  sha256: 43814e0f5c3f399236d36784f5f9ffabc7605673a17ba59a90850db2f6ecaacd
+colors:
+  dominant:
+    - hex: '#6d7a66'
+      share: 0.269
+    - hex: '#5c6d5f'
+      share: 0.266
+    - hex: '#5b5135'
+      share: 0.207
+    - hex: '#3e3121'
+      share: 0.103
+    - hex: '#79633c'
+      share: 0.087
+  brightness: 0.422
+  warmth: 0.457
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Gondolas and boats crowd the water in front of the domed church of Santa Maria della Salute
+    in Venice, painted with Guardi's quick, flickering touch.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

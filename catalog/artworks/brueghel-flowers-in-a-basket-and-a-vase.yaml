@@ -1,0 +1,86 @@
+schema_version: 1
+id: brueghel-flowers-in-a-basket-and-a-vase
+title: Flowers in a Basket and a Vase
+artist:
+  name: Jan Brueghel the Elder
+  born: 1568
+  died: 1625
+  nationality: Flemish
+date:
+  display: '1615'
+  year: 1615
+medium: oil on panel
+dimensions_cm:
+  height: 55.2
+  width: 89.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1992.51.7
+  url: https://www.nga.gov/collection/art-object-page.76212.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.76212.html
+  file_url: >-
+    https://api.nga.gov/iiif/e33d5263-724a-4c8e-b803-c5275c9ad3b6/full/max/0/default.jpg
+  width: 28637
+  height: 17615
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1625; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Collection of Mrs. Paul Mellon, in Honor
+    of the 50th Anniversary of the National Gallery of Art
+image:
+  file: brueghel-flowers-in-a-basket-and-a-vase.jpg
+  crop:
+    x: 0
+    y: 753
+    width: 28637
+    height: 16108
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3069511
+  sha256: 8a6045e9cd5d03a19f0ecf66fcb2f1dd65029858aec46527d068079f4396360e
+colors:
+  dominant:
+    - hex: '#26211a'
+      share: 0.431
+    - hex: '#887566'
+      share: 0.222
+    - hex: '#524b33'
+      share: 0.116
+    - hex: '#472d16'
+      share: 0.089
+    - hex: '#92602a'
+      share: 0.08
+  brightness: 0.305
+  warmth: 0.481
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - still_life
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Roses, tulips, irises and many other flowers fill a basket and a glass vase, each painted
+    with the jewel-like precision Jan Brueghel was famous for.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

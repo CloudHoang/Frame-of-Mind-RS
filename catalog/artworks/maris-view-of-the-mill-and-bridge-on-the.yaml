@@ -1,0 +1,84 @@
+schema_version: 1
+id: maris-view-of-the-mill-and-bridge-on-the
+title: View of the Mill and Bridge on the Noordwest Buitensingel in The Hague
+artist:
+  name: Jacob Maris
+  born: 1837
+  died: 1899
+  nationality: Dutch
+date:
+  display: '1873'
+  year: 1873
+medium: oil on canvas
+dimensions_cm:
+  height: 81.0
+  width: 144.0
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1999.56.1
+  url: https://www.nga.gov/collection/art-object-page.109784.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.109784.html
+  file_url: >-
+    https://api.nga.gov/iiif/3c7329d7-5753-4228-a465-50e6399866e9/full/max/0/default.jpg
+  width: 11575
+  height: 6321
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1899; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Patrons' Permanent Fund
+image:
+  file: maris-view-of-the-mill-and-bridge-on-the.jpg
+  crop:
+    x: 169
+    y: 0
+    width: 11237
+    height: 6321
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3003210
+  sha256: ff944b1e3841dc7102d7918c711e6b94a3e44b0f35c42f723a36198b92ef8e2d
+colors:
+  dominant:
+    - hex: '#d4d0bc'
+      share: 0.391
+    - hex: '#b7b4a2'
+      share: 0.252
+    - hex: '#413321'
+      share: 0.122
+    - hex: '#8c8063'
+      share: 0.087
+    - hex: '#654e2e'
+      share: 0.082
+  brightness: 0.644
+  warmth: 0.504
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    A windmill and a white bridge stand on the Noordwest Buitensingel in The Hague under a
+    grey Dutch sky.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

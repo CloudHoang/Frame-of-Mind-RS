@@ -58,15 +58,20 @@ colors:
       share: 0.123
   brightness: 0.255
   warmth: 0.576
+tier: a
 tags:
   seasons: []
   weather:
     - clear_night
   occasions:
     - new_years_eve
+  subjects:
+    - nature
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

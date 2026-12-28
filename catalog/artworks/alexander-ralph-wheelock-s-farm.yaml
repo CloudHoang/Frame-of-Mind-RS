@@ -1,0 +1,86 @@
+schema_version: 1
+id: alexander-ralph-wheelock-s-farm
+title: Ralph Wheelock's Farm
+artist:
+  name: Francis Alexander
+  born: 1800
+  died: 1880
+  nationality: American
+date:
+  display: c. 1822
+  year: 1822
+medium: oil on canvas
+dimensions_cm:
+  height: 64.1
+  width: 122.2
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1965.15.3
+  url: https://www.nga.gov/collection/art-object-page.50302.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.50302.html
+  file_url: >-
+    https://api.nga.gov/iiif/9f076b05-b094-4e49-9854-a1bd241683df/full/max/0/default.jpg
+  width: 8326
+  height: 4278
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1880; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Gift of Edgar William and Bernice Chrysler
+    Garbisch
+image:
+  file: alexander-ralph-wheelock-s-farm.jpg
+  crop:
+    x: 360
+    y: 0
+    width: 7605
+    height: 4278
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 2248179
+  sha256: 9fee80b8365362208d5d07c835399effe1493b1ea39c79e1f2473d52ebf8c9d0
+colors:
+  dominant:
+    - hex: '#747f79'
+      share: 0.324
+    - hex: '#3d512e'
+      share: 0.192
+    - hex: '#9aaca9'
+      share: 0.176
+    - hex: '#72a7b0'
+      share: 0.151
+    - hex: '#64753e'
+      share: 0.144
+  brightness: 0.524
+  warmth: 0.269
+tier: c
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Haymakers work a broad green field in front of the white farmhouse and barns of Ralph
+    Wheelock's farm, painted in a plain, early American manner.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

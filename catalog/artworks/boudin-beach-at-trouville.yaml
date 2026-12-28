@@ -1,0 +1,85 @@
+schema_version: 1
+id: boudin-beach-at-trouville
+title: Beach at Trouville
+artist:
+  name: Eugène Boudin
+  born: 1824
+  died: 1898
+  nationality: French
+date:
+  display: 1864/1865
+  year: 1864
+medium: oil on wood
+dimensions_cm:
+  height: 27.0
+  width: 49.1
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1970.17.12
+  url: https://www.nga.gov/collection/art-object-page.52156.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.52156.html
+  file_url: >-
+    https://api.nga.gov/iiif/c50251b6-5e1f-4fdc-a37c-153a42b2fe2b/full/max/0/default.jpg
+  width: 14805
+  height: 7951
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1898; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Ailsa Mellon Bruce Collection
+image:
+  file: boudin-beach-at-trouville.jpg
+  crop:
+    x: 335
+    y: 0
+    width: 14136
+    height: 7952
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3079875
+  sha256: 192a67501f58650c862166b97eb6ebca7e4558eccc49995f921eec7c0ed3a24d
+colors:
+  dominant:
+    - hex: '#a4ae9d'
+      share: 0.472
+    - hex: '#88a6a3'
+      share: 0.154
+    - hex: '#858f87'
+      share: 0.148
+    - hex: '#b99a67'
+      share: 0.122
+    - hex: '#7e6c52'
+      share: 0.058
+  brightness: 0.639
+  warmth: 0.331
+tier: b
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - nature
+    - people
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Holidaymakers gather on the sand at Trouville under a blustery sky, with sails and a flag
+    out on the water.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

@@ -1,0 +1,84 @@
+schema_version: 1
+id: guardi-fanciful-view-of-the-castel-sant-angelo
+title: Fanciful View of the Castel Sant'Angelo, Rome
+artist:
+  name: Francesco Guardi
+  born: 1712
+  died: 1793
+  nationality: Italian
+date:
+  display: c. 1785
+  year: 1785
+medium: oil on canvas
+dimensions_cm:
+  height: 46.8
+  width: 76.3
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 1956.9.2
+  url: https://www.nga.gov/collection/art-object-page.43596.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.43596.html
+  file_url: >-
+    https://api.nga.gov/iiif/9130930c-d10d-4cdb-a925-9c506fa80512/full/max/0/default.jpg
+  width: 19120
+  height: 11598
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1793; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: Courtesy National Gallery of Art, Washington, Gift of Howard Sturges
+image:
+  file: guardi-fanciful-view-of-the-castel-sant-angelo.jpg
+  crop:
+    x: 0
+    y: 423
+    width: 19120
+    height: 10755
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3595995
+  sha256: f8a21a2afbb38e26a2301fe8dbcb2b84ba394b49dce542eb137884b7b2c5d894
+colors:
+  dominant:
+    - hex: '#a2a085'
+      share: 0.244
+    - hex: '#604b2d'
+      share: 0.198
+    - hex: '#bfa67d'
+      share: 0.15
+    - hex: '#928665'
+      share: 0.139
+    - hex: '#423323'
+      share: 0.137
+  brightness: 0.499
+  warmth: 0.663
+tier: a
+tags:
+  seasons: []
+  weather: []
+  occasions: []
+  subjects:
+    - cityscape
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: >-
+    Guardi rearranged the Castel Sant'Angelo, the bridge and the dome of St Peter's in Rome
+    into an imaginary view, a capriccio.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.

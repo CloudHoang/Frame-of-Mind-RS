@@ -45,15 +45,21 @@ colors:
       share: 0.114
   brightness: 0.648
   warmth: 0.442
+tier: a
 tags:
   seasons:
     - autumn
   weather:
     - sunny
   occasions: []
+  subjects:
+    - nature
+    - people
 content:
   nudity: false
   violence: false
+  religious: false
+  mythology: false
   notes: null
 description:
   en: >-

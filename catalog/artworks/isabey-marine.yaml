@@ -1,0 +1,85 @@
+schema_version: 1
+id: isabey-marine
+title: Marine
+artist:
+  name: Eugène Isabey
+  born: 1803
+  died: 1886
+  nationality: French
+date:
+  display: c. 1830
+  year: 1830
+medium: oil on wood
+dimensions_cm:
+  height: 23.5
+  width: 37.5
+collection:
+  institution: National Gallery of Art, Washington
+  accession_number: 2015.19.64
+  url: https://www.nga.gov/collection/art-object-page.178128.html
+source:
+  provider: nga
+  page_url: https://www.nga.gov/collection/art-object-page.178128.html
+  file_url: >-
+    https://api.nga.gov/iiif/adbbbdea-e021-4e7b-a1a6-3680de8c184b/full/max/0/default.jpg
+  width: 14625
+  height: 8925
+  retrieved: '2026-12-28'
+rights:
+  artwork: public_domain
+  artwork_basis: >-
+    The artist died in 1886; the work is out of copyright worldwide (life plus 70 years or
+    shorter).
+  reproduction: cc0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  credit: >-
+    Courtesy National Gallery of Art, Washington, Corcoran Collection (Edward C. and Mary
+    Walker Collection, 1937)
+image:
+  file: isabey-marine.jpg
+  crop:
+    x: 0
+    y: 350
+    width: 14625
+    height: 8227
+  upscaled: false
+  width: 3840
+  height: 2160
+  bytes: 3033716
+  sha256: caaac160a2bf62c1f748d829d02c9948746252795eabde5197f332643d8765ed
+colors:
+  dominant:
+    - hex: '#655a45'
+      share: 0.266
+    - hex: '#7b6d54'
+      share: 0.206
+    - hex: '#907755'
+      share: 0.169
+    - hex: '#4e4432'
+      share: 0.151
+    - hex: '#ab8a5e'
+      share: 0.141
+  brightness: 0.426
+  warmth: 0.601
+tier: b
+tags:
+  seasons: []
+  weather:
+    - wind
+  occasions: []
+  subjects:
+    - nature
+content:
+  nudity: false
+  violence: false
+  religious: false
+  mythology: false
+  notes: null
+description:
+  en: A steamship pitches on a rough grey sea off a wooden jetty under heavy clouds.
+review:
+  identity: verified
+  source: verified
+  notes: >-
+    Added from the National Gallery of Art open data; title, artist and date from its collection
+    record.
