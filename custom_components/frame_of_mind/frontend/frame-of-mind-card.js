@@ -246,15 +246,7 @@ class FrameOfMindCard extends HTMLElement {
 
   _star(a) {
     const on = Boolean(a.favorite);
-    const button = el("button", "star");
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(on));
-    button.title = on ? "Remove from favourites" : "Add to favourites: chosen twice as often";
-    button.setAttribute("aria-label", button.title);
-    const path = on
-      ? "M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"
-      : "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z";
-    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+    const button = starButton("star", on);
     button.addEventListener("click", (event) => {
       event.stopPropagation();
       this._toggleFavorite(a, on);
@@ -278,6 +270,19 @@ class FrameOfMindCard extends HTMLElement {
   _moreInfo() {
     this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._entity }, bubbles: true, composed: true }));
   }
+}
+
+function starButton(className, on) {
+  const button = el("button", className);
+  button.type = "button";
+  button.setAttribute("aria-pressed", String(on));
+  button.title = on ? "Remove from favourites" : "Add to favourites: chosen twice as often";
+  button.setAttribute("aria-label", button.title);
+  const path = on
+    ? "M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"
+    : "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z";
+  button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+  return button;
 }
 
 function el(tag, className, text) {
@@ -320,7 +325,13 @@ const LIST_STYLE = `
   .grid .item { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .grid .item .thumb { margin-bottom: 4px; }
   .now { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 8px; font-size: 0.72em;
-         background: rgba(0, 0, 0, 0.6); color: #fff; }
+         background: rgba(0, 0, 0, 0.6); color: #fff; z-index: 1; }
+  .fav { all: unset; position: absolute; right: 4px; top: 4px; z-index: 1; cursor: pointer; display: grid; place-items: center;
+         width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff; }
+  .fav:hover { background: rgba(0, 0, 0, 0.65); }
+  .fav:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); }
+  .fav[aria-pressed="true"] { color: var(--frame-of-mind-star-color, #e0a526); }
+  .fav svg { width: 18px; height: 18px; fill: currentColor; }
 
   /* Up next: rows with a chance bar. */
   .rows { padding: 2px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -425,8 +436,10 @@ class FrameOfMindRecentCard extends ListCard {
         ENTITY_SCHEMA,
         { name: "title", selector: { text: {} } },
         { name: "count", selector: { number: { min: 1, max: 12, mode: "box" } } },
+        { name: "show_favorite", selector: { boolean: {} } },
       ],
-      computeLabel: (s) => ({ entity: "Artwork sensor", title: "Title", count: "Number of works" })[s.name],
+      computeLabel: (s) =>
+        ({ entity: "Artwork sensor", title: "Title", count: "Number of works", show_favorite: "Favourite buttons" })[s.name],
     };
   }
 
@@ -452,6 +465,15 @@ class FrameOfMindRecentCard extends ListCard {
       const item = el("div", "item");
       const picture = thumb(this._hass, work);
       if (work.id === state.attributes.artwork_id) picture.append(el("span", "now", "On screen"));
+      if (this._config.show_favorite !== false && "favorite" in work) {
+        const star = starButton("fav", work.favorite);
+        star.addEventListener("click", () => {
+          const data = { artwork_id: work.id };
+          if (state.attributes.config_entry_id) data.config_entry_id = state.attributes.config_entry_id;
+          this._hass.callService(DOMAIN, work.favorite ? "unfavorite" : "favorite", data);
+        });
+        picture.append(star);
+      }
       item.append(picture, el("div", "title", work.title), el("div", "artist", work.artist));
       item.append(el("div", "when", this._when(work.shown_on)));
       item.title = `${work.title}, ${work.artist}`;
@@ -732,14 +754,13 @@ class FrameOfMindPanel extends HTMLElement {
       if (sensors.length > 1) content.append(el("div", "entry", this._hass.states[sensor]?.attributes.friendly_name ?? sensor));
       const main = el("div", "main");
       const side = el("div", "side");
+      // On a wide screen the settings take the right-hand column; on a phone everything follows in this order.
       main.append(
         this._card(FrameOfMindCard, { entity: sensor, layout: "stacked", frame: "modern", show_credit: true }),
+        this._card(FrameOfMindUpNextCard, { entity: sensor, count: 6, show_rules: true }),
         this._card(FrameOfMindRecentCard, { entity: sensor, count: 8 }),
       );
-      side.append(
-        this._card(FrameOfMindUpNextCard, { entity: sensor, count: 6, show_rules: true }),
-        this._card(FrameOfMindSettingsCard, { entity: sensor, title: "Settings" }),
-      );
+      side.append(this._card(FrameOfMindSettingsCard, { entity: sensor, title: "Settings" }));
       content.append(main, side);
     }
   }

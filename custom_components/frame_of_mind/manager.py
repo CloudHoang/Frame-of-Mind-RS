@@ -112,7 +112,8 @@ class FrameManager:
         self._latest_forecast: frozenset[str] = frozenset()
         self.thumbs: set[str] = set()  # ids of works with a small copy for the dashboard cards
         self._thumb_task: asyncio.Task | None = None
-        self._thumb_failed: set[str] = set()  # not fetched this run; the cards show their colours
+        self._thumb_failed: set[str] = set()  # not fetched since the catalogue was loaded; the cards show colours
+        self._thumb_warned = False
 
     # ----- set-up ---------------------------------------------------------
 
@@ -259,6 +260,8 @@ class FrameManager:
             return
         self.works = {w.id: w for w in works}
         self.last_error = None
+        self._thumb_failed.clear()  # try the small copies again, for instance after the host was fixed
+        self._thumb_warned = False
         self._notify()
 
     async def _scheduled_refresh(self, _now: dt.datetime) -> None:
@@ -506,8 +509,16 @@ class FrameManager:
         try:
             fetched = await self._source.fetch_thumb(artwork, self._cache / "thumbs")
         except CatalogError as err:
-            _LOGGER.debug("Could not fetch the small copy of %s: %s", artwork.id, err)
             self._thumb_failed.add(artwork.id)
+            if not self._thumb_warned:
+                self._thumb_warned = True
+                _LOGGER.warning(
+                    "Could not fetch the small copies of the artworks for the dashboard cards, "
+                    "which then show their colours (%s). Frame of Mind tries again when it next loads the catalogue",
+                    err,
+                )
+            else:
+                _LOGGER.debug("Could not fetch the small copy of %s: %s", artwork.id, err)
             return False
         if fetched:
             self.thumbs = await asyncio.to_thread(_prune_thumbs, self._cache / "thumbs", THUMB_KEEP)
@@ -556,7 +567,14 @@ class FrameManager:
             artwork = self.works.get(work_id)
             if artwork is None:
                 continue
-            recent.append({**artwork_summary(artwork), "shown_on": day, "picture": self.thumbnail_url(work_id)})
+            recent.append(
+                {
+                    **artwork_summary(artwork),
+                    "shown_on": day,
+                    "picture": self.thumbnail_url(work_id),
+                    "favorite": self.is_favorite(work_id),
+                }
+            )
             if len(recent) == RECENT_COUNT:
                 break
         return recent

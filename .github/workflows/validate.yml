@@ -18,9 +18,8 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # The icon and logo ship in custom_components/frame_of_mind/brand/, which
-          # Home Assistant 2026.3+ reads directly, so no entry in the brands repository is needed.
-          ignore: brands
+          # No checks are ignored: the Marketplace catalogue requires all of them to pass.
+          # The brands check accepts the icon in custom_components/frame_of_mind/brand/.
 
   hassfest:
     name: hassfest

@@ -140,6 +140,14 @@ async def test_recent_works_and_small_copies(hass, catalog, tv, forecast):
     await hass.async_block_till_done()
     recent = sensor(hass, entry).attributes["recent"]
     assert {item["id"] for item in recent} == {first, manager.state.current}
+    other = next(item for item in recent if item["id"] != manager.state.current)
+    assert other["favorite"] is (other["id"] == "bierstadt-yosemite")  # tier S works start as favourites
+    service = "unfavorite" if other["favorite"] else "favorite"
+    await hass.services.async_call(
+        DOMAIN, service, {"artwork_id": other["id"], "config_entry_id": entry.entry_id}, blocking=True
+    )
+    recent = sensor(hass, entry).attributes["recent"]
+    assert next(item for item in recent if item["id"] == other["id"])["favorite"] is (service == "favorite")
     for item in recent:
         assert item["picture"] == f"/local/frame_of_mind/thumbs/{item['id']}.jpg"
         thumb = Path(hass.config.path("www", "frame_of_mind", "thumbs", f"{item['id']}.jpg"))

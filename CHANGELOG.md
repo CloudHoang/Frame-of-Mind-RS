@@ -10,6 +10,25 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- A star on each work in the *recently shown* card, to add it to or remove it
+  from your favourites.
+
+### Changed
+
+- On the Frame of Mind page, the works up next and the recently shown works
+  follow the painting on screen, and the settings take the right-hand column.
+  On a phone, the works up next come before the recently shown ones.
+
+### Fixed
+
+- When the small copies of the paintings cannot be fetched, Frame of Mind now
+  says so once in the log, and tries again each time it loads the catalogue.
+- The occasion, season and weather devices are now linked to the main device
+  in the way Home Assistant 2026.12 expects, which removes a deprecation
+  warning.
+
 ## [0.2.1b2] - 2026-12-28
 
 ### Added

@@ -53,6 +53,7 @@ class ArtworkSensor(FrameOfMindEntity, SensorEntity):
             "manual": state.manual,
             "waiting_for_tv": state.pending,
             "catalogue_size": len(self.manager.works),
+            "config_entry_id": self.manager.entry.entry_id,  # for the cards' favourite buttons
             "error": self.manager.last_error,
             "recent": self.manager.recent(),
         }

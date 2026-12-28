@@ -47,7 +47,7 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/page-dark.jpg">
-  <img alt="The Frame of Mind page: Sisley's Boulevard Héloïse, Argenteuil in a modern frame with its label, the recently shown works below it, and the works up next and the settings beside it" src="docs/screenshots/page-light.jpg">
+  <img alt="The Frame of Mind page: Sisley's Boulevard Héloïse, Argenteuil in a modern frame with its label, the works up next and the recently shown works below it, and the settings beside it" src="docs/screenshots/page-light.jpg">
 </picture>
 
 ## Requirements
@@ -121,6 +121,7 @@ Three more cards come with it, also in the card picker:
 type: custom:frame-of-mind-recent-card
 entity: sensor.frame_of_mind_artwork
 count: 6                # up to 12
+show_favorite: true     # a star on each work to add it to your favourites
 
 # The works most likely to be chosen at the next change, with their chances.
 type: custom:frame-of-mind-up-next-card

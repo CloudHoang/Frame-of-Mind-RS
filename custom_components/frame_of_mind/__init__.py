@@ -14,6 +14,7 @@ from homeassistant.helpers import issue_registry as ir
 
 from .catalog import CatalogError
 from .const import CARD_URL, DOMAIN, PANEL_URL
+from .entity import async_create_devices
 from .manager import FrameManager
 
 PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
@@ -93,6 +94,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) 
         await manager.async_unload()
         raise ConfigEntryNotReady(str(err)) from err
     entry.runtime_data = manager
+    async_create_devices(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_reload))
     return True
