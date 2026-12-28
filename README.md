@@ -11,8 +11,7 @@ A Home Assistant integration that puts a new public-domain painting on a
 Samsung The Frame TV every day, chosen to suit the season and the weather.
 
 > **Status:** early release (0.x). It works day to day, but it is not stable yet: entities, settings and behaviour may change between versions.
-> Check the [changelog](CHANGELOG.md) before updating, and please
-> [report problems](https://github.com/fjwillemsen/ha_frame_of_mind/issues).
+> Check the [changelog](CHANGELOG.md) before updating, and please [report problems](https://github.com/fjwillemsen/ha_frame_of_mind/issues).
 
 ## What it does
 
@@ -171,9 +170,7 @@ freely.
 **Collections**, for the high-resolution reproductions they make openly
 available:
 
-- The [National Gallery of Art](https://www.nga.gov/), Washington, whose
-  [open data](https://github.com/NationalGalleryOfArt/opendata) and CC0 images
-  are the source of most of the catalogue
+- The [National Gallery of Art](https://www.nga.gov/), Washington
 - The [Rijksmuseum](https://www.rijksmuseum.nl/), Amsterdam
 - The [Metropolitan Museum of Art](https://www.metmuseum.org/), New York
 - The [Imperial War Museums](https://www.iwm.org.uk/), London
