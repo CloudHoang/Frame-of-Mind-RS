@@ -10,6 +10,8 @@ new release.
 
 ## [Unreleased]
 
+## [0.2.1b2] - 2026-12-28
+
 ### Added
 
 - The catalogue now comes with a small copy of each painting. The *recently
@@ -106,7 +108,8 @@ behaviour may still change between 0.x versions.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b1...HEAD
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b2...HEAD
+[0.2.1b2]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1b1...v0.2.1b2
 [0.2.1b1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1b1
 [0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
