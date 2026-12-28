@@ -10,7 +10,9 @@
 A Home Assistant integration that puts a new public-domain painting on a
 Samsung The Frame TV every day, chosen to suit the season and the weather.
 
-> **Status:** early development. Not ready for general use yet.
+> **Status:** early release (0.x). It works day to day, but it is not stable yet: entities, settings and behaviour may change between versions.
+> Check the [changelog](CHANGELOG.md) before updating, and please
+> [report problems](https://github.com/fjwillemsen/ha_frame_of_mind/issues).
 
 ## What it does
 

@@ -10,6 +10,11 @@ new release.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
+First release. Frame of Mind is not stable yet: entities, settings and
+behaviour may still change between 0.x versions.
+
 ### Added
 
 - Daily public-domain painting on a Samsung The Frame TV, uploaded without a
@@ -28,4 +33,5 @@ new release.
 - Catalogue of 145 works with sources, licences, colours and descriptions.
 - Icon and logo for Home Assistant and the Marketplace.
 
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/commits/main
+[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
