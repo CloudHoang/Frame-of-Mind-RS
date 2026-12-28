@@ -72,6 +72,25 @@ To get a notification with each new work, import the blueprint:
 See [docs/architecture.md](docs/architecture.md#controls-in-home-assistant)
 for the entities it creates.
 
+## Dashboard card
+
+Frame of Mind brings its own dashboard card, loaded automatically with the
+integration. Edit a dashboard, choose **Add card** and pick **Frame of Mind**,
+or add it in YAML:
+
+```yaml
+type: custom:frame-of-mind-card
+entity: sensor.frame_of_mind_artwork
+layout: stacked         # or side: the picture beside the label
+frame: none             # or modern (black frame, white mat) or classical (gilded)
+show_description: true
+show_palette: true      # a strip of the painting's main colours
+show_credit: false      # the collection and credit line
+```
+
+It shows the painting, optionally hung in a modern or a classical frame, with a museum-style label: title, artist and life dates,
+date and medium, and the description. Tap the picture for the sensor's details.
+
 ## The catalogue
 
 The catalogue lives in [`catalog/artworks`](catalog/artworks): one YAML file per

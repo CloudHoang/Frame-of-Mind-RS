@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
@@ -11,7 +13,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 
 from .catalog import CatalogError
-from .const import DOMAIN
+from .const import CARD_URL, DOMAIN
 from .manager import FrameManager
 
 PLATFORMS = [Platform.BUTTON, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
@@ -41,7 +43,22 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     hass.services.async_register(DOMAIN, "show", show, schema=SERVICE_SCHEMA)
     hass.services.async_register(DOMAIN, "hide", hide, schema=SERVICE_SCHEMA)
+    await _register_card(hass)
     return True
+
+
+async def _register_card(hass: HomeAssistant) -> None:
+    """Serve the dashboard card and load it in every dashboard, so it needs no manual resource."""
+    if hass.http is None or "frontend" not in hass.config.components:
+        return
+    from homeassistant.components.frontend import add_extra_js_url  # noqa: PLC0415
+    from homeassistant.components.http import StaticPathConfig  # noqa: PLC0415
+    from homeassistant.loader import async_get_integration  # noqa: PLC0415
+
+    path = Path(__file__).parent / "frontend" / "frame-of-mind-card.js"
+    await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(path), cache_headers=False)])
+    version = (await async_get_integration(hass, DOMAIN)).version
+    add_extra_js_url(hass, f"{CARD_URL}?v={version}")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FrameOfMindConfigEntry) -> bool:

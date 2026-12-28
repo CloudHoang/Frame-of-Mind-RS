@@ -1,7 +1,7 @@
 {
   "domain": "frame_of_mind",
   "name": "Frame of Mind",
-  "after_dependencies": ["samsungtv_smart", "weather"],
+  "after_dependencies": ["frontend", "http", "samsungtv_smart", "weather"],
   "codeowners": ["@fjwillemsen"],
   "config_flow": true,
   "documentation": "https://github.com/fjwillemsen/ha_frame_of_mind",

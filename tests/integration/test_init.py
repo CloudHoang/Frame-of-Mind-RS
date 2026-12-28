@@ -291,3 +291,24 @@ async def test_few_works_raises_a_repair_issue(hass, catalog, tv, forecast):
 
     assert await hass.config_entries.async_remove(entry.entry_id)
     assert ir.async_get(hass).async_get_issue(DOMAIN, f"few_works_{entry.entry_id}") is None
+
+
+async def test_dashboard_card_is_registered(hass):
+    from unittest.mock import AsyncMock, MagicMock
+
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+
+    from custom_components.frame_of_mind import _register_card
+    from custom_components.frame_of_mind.const import CARD_URL
+
+    card = Path(__file__).parents[2] / "custom_components" / "frame_of_mind" / "frontend" / "frame-of-mind-card.js"
+    assert "customElements.define" in card.read_text()
+
+    hass.http = MagicMock(async_register_static_paths=AsyncMock())
+    hass.config.components.add("frontend")
+    hass.data[DATA_EXTRA_MODULE_URL] = set()
+    await _register_card(hass)
+    (configs,), _ = hass.http.async_register_static_paths.call_args
+    assert configs[0].url_path == CARD_URL
+    assert Path(configs[0].path) == card
+    assert any(url.startswith(CARD_URL) for url in hass.data[DATA_EXTRA_MODULE_URL])

@@ -31,6 +31,9 @@ new release.
   (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
   less often than A.
 
+- A dashboard card, *Frame of Mind*, that shows the painting with its title,
+  artist, date and description, unframed or in a modern or classical frame. It is loaded with the integration, so it needs
+  no manual resource.
 - A warning under Settings → Repairs when the settings leave fewer works than
   the repeat window has days (and at least 20), so works would repeat sooner.
 
