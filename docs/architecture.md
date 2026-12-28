@@ -135,6 +135,7 @@ evening) is mapped as follows:
 | Sensor *Candidates* | How many works the next change would be drawn from. The `works` attribute lists each with its title, artist and chance in percent (most likely first); `rules` says which rules shaped the pool; `everyday_works` is how many works the settings allow on ordinary days, whatever the season, weather or history. It uses the same rules as the change itself, and is updated when settings or the catalogue change, after each change, and hourly with the forecast. The list is not stored in the recorder. |
 | Button *Next artwork* | Choose another work now, by the same rules. |
 | Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
+| Button *Allow recently shown works again* | Let the works shown lately be chosen again without waiting for *Do not repeat within*. They stay in the recently shown list; the work on screen is not chosen again at once, and a work counts as recent again once it is shown again. |
 | Select *Artwork* | Show a work of your choice until the next daily change. |
 | Switch *Daily change* | Pause or resume the daily change. |
 | Switches *Season mode*, *Weather mode* | Turn either mode on or off. |

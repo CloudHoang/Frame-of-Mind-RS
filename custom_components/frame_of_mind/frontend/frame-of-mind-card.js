@@ -190,9 +190,19 @@ class FrameOfMindCard extends HTMLElement {
     if (frameStyle) picture.classList.add(frameStyle);
     if (a.entity_picture) {
       const img = document.createElement("img");
-      img.src = this._hass.hassUrl ? this._hass.hassUrl(a.entity_picture) : a.entity_picture;
+      const src = this._hass.hassUrl ? this._hass.hassUrl(a.entity_picture) : a.entity_picture;
+      img.src = src;
       img.alt = a.artist ? `${a.title}, by ${a.artist}` : a.title ?? "";
       img.loading = "lazy";
+      // The image can still be on its way to Home Assistant: try again a few times.
+      let tries = 0;
+      img.addEventListener("error", () => {
+        if (tries >= 5) return;
+        tries += 1;
+        setTimeout(() => {
+          img.src = `${src}${src.includes("?") ? "&" : "?"}retry=${tries}`;
+        }, 2000 * tries);
+      });
       if (frameStyle) {
         const mat = el("div", "mat");
         mat.append(img);
@@ -569,7 +579,7 @@ const GROUPS = {
   weather: { label: "Weather", match: (k) => k === "weather_mode" || k.startsWith("weather_") },
 };
 // General settings in the order they are shown; subjects follow, then content.
-const GENERAL = ["rotation", "selection", "palette", "repeat_days"];
+const GENERAL = ["rotation", "selection", "palette", "repeat_days", "forget_recent"];
 const CONTENT = ["allow_nudity", "allow_violence", "allow_religious", "allow_mythology"];
 const OCCASION_CONTENT = ["occasion_nudity", "occasion_violence", "occasion_religious"];
 

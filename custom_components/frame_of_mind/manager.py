@@ -7,6 +7,7 @@ import contextlib
 import dataclasses
 import datetime as dt
 import logging
+import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -86,6 +87,7 @@ class State:
     history: dict[str, str] = field(default_factory=dict)  # id -> ISO date last shown
     uploads: dict[str, str] = field(default_factory=dict)  # id -> TV content id, oldest first
     hidden: list[str] = field(default_factory=list)
+    forgotten: list[str] = field(default_factory=list)  # shown works the repeat window ignores, until shown again
     favorites: list[str] = field(default_factory=list)  # starred by the user; treated as tier S
     unfavorites: list[str] = field(default_factory=list)  # tier S works the user unstarred; treated as tier A
     settings: dict[str, Any] = field(default_factory=dict)
@@ -137,6 +139,10 @@ class FrameManager:
             async_track_time_interval(self.hass, self._retry, RETRY_INTERVAL),
             async_track_time_interval(self.hass, self._scheduled_forecast, FORECAST_INTERVAL),
         ]
+        if self.current:  # the dashboard card shows the cached image, which may have been removed
+            self.entry.async_create_background_task(
+                self.hass, self._ensure_image(self.current), f"{DOMAIN} current image"
+            )
         # Catch up on a change missed while Home Assistant was down.
         if self.state.rotation and self._change_due():
             self.entry.async_create_task(self.hass, self.async_next(), f"{DOMAIN} catch-up")
@@ -347,7 +353,9 @@ class FrameManager:
             "today": today,
             "season": season_for(today, southern=self.hass.config.latitude < 0),
             "forecast": forecast,
-            "history": {k: dt.date.fromisoformat(v) for k, v in self.state.history.items()},
+            "history": {
+                k: dt.date.fromisoformat(v) for k, v in self.state.history.items() if k not in self.state.forgotten
+            },
             "exclude": exclude,
             "country": self.hass.config.country,
         }
@@ -432,14 +440,36 @@ class FrameManager:
         artwork = self.works.get(artwork_id)
         if artwork is None:
             raise HomeAssistantError(f"Unknown artwork {artwork_id}")
+        # Have the image here before the sensors point the dashboard at it.
+        await self._ensure_image(artwork)
         today = dt_util.now().date().isoformat()
         self.state.current = artwork_id
         self.state.shown_on = today
         self.state.manual = manual
         self.state.reason = "chosen by hand" if manual else reason
         self.state.history[artwork_id] = today
+        if artwork_id in self.state.forgotten:
+            self.state.forgotten.remove(artwork_id)
         await self._save()
         await self._push()
+
+    async def async_forget_recent(self) -> None:
+        """Let the works shown lately be chosen again, without waiting for the repeat window.
+
+        They stay in the recently shown list; the work on screen is still not chosen again at once.
+        """
+        self.state.forgotten = [work_id for work_id in self.state.history if work_id != self.state.current]
+        await self._save()
+
+    async def _ensure_image(self, artwork: Artwork) -> None:
+        """Keep the full image in the cache, which the dashboard card shows, also when the TV already has it."""
+        try:
+            path = await self._source.fetch_image(artwork, self._cache)
+        except CatalogError as err:
+            _LOGGER.warning("Could not fetch the image of %s: %s", artwork.id, err)
+            return
+        # The cache keeps the newest files: mark this one as used now.
+        await asyncio.to_thread(os.utime, path)
 
     async def _push(self) -> None:
         """Put the current work on the TV, or wait until the TV is on."""

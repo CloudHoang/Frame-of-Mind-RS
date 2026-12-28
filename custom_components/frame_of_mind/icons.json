@@ -20,6 +20,9 @@
       },
       "hide": {
         "default": "mdi:eye-off"
+      },
+      "forget_recent": {
+        "default": "mdi:history"
       }
     },
     "switch": {

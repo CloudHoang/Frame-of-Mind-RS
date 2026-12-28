@@ -186,6 +186,42 @@ async def test_small_copies_from_the_catalogue(hass, catalog, tv, forecast):
             assert Path(hass.config.path("www", "frame_of_mind", "thumbs", f"{work_id}.jpg")).read_bytes() == body
 
 
+async def test_picking_a_work_the_tv_has_restores_its_cached_image(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    first = manager.state.current
+    other = next(work_id for work_id in manager.works if work_id not in (first, "cabanel-venus"))
+    await manager.async_show(other)
+    await hass.async_block_till_done()
+    assert manager.state.uploads.get(first)  # the TV still has the first work
+    cached = Path(hass.config.path("www", DOMAIN, manager.works[first].file))
+    cached.unlink()
+    await manager.async_show(first)
+    await hass.async_block_till_done()
+    assert cached.exists()
+    assert tv[-1].service == "art_select_image"  # shown from the TV's copy, not uploaded again
+
+
+async def test_forget_recent_lets_shown_works_be_chosen_again(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    manager = entry.runtime_data
+    await manager.async_update_settings(season_mode=False, weather_mode=False, repeat_days=30)
+    for work_id in ("monet-harbour", "avercamp-skaters", "bierstadt-yosemite"):
+        await manager.async_show(work_id)
+    await hass.async_block_till_done()
+    registry = er.async_get(hass)
+    candidates = registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_candidates")
+    before = {work["id"] for work in hass.states.get(candidates).attributes["works"]}
+    assert "monet-harbour" not in before
+    button = registry.async_get_entity_id("button", DOMAIN, f"{entry.entry_id}_forget_recent")
+    await hass.services.async_call("button", "press", {"entity_id": button}, blocking=True)
+    after = {work["id"] for work in hass.states.get(candidates).attributes["works"]}
+    assert {"monet-harbour", "avercamp-skaters"} <= after
+    assert "bierstadt-yosemite" not in after  # on screen now
+    recent = {item["id"] for item in sensor(hass, entry).attributes["recent"]}
+    assert {"monet-harbour", "avercamp-skaters", "bierstadt-yosemite"} <= recent  # still listed as shown
+
+
 async def test_hot_day_never_shows_skaters(hass, catalog, tv, forecast):
     entry = await setup(hass, catalog)
     manager = entry.runtime_data

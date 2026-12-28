@@ -10,11 +10,24 @@ new release.
 
 ## [Unreleased]
 
+### Added
+
+- An *Allow recently shown works again* button, also in the settings card,
+  that lets the works shown lately be chosen again without waiting for the
+  repeat window.
+
 ### Changed
 
 - The switches for national days name their country: *King's Day
   (Netherlands)*, *Fourth of July (United States)* and *Bastille Day
   (France)*. Entity IDs stay the same.
+
+### Fixed
+
+- A work picked by hand that the TV already had did not show on the
+  dashboard card, because its image was no longer in Home Assistant's cache.
+  Frame of Mind now keeps the image of the work on screen, and the card tries
+  again while an image is still on its way.
 
 ## [0.2.1] - 2026-12-28
 

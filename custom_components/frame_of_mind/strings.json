@@ -84,6 +84,9 @@
       },
       "hide": {
         "name": "Never show this artwork"
+      },
+      "forget_recent": {
+        "name": "Allow recently shown works again"
       }
     },
     "switch": {
