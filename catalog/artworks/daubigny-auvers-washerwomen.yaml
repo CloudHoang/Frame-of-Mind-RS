@@ -60,6 +60,8 @@ colors:
     - hex: '#4e4433'
       share: 0.106
   brightness: 0.375
+  key: 0.522
+  shadows: 0.171
   warmth: 0.408
 tier: a
 tags:

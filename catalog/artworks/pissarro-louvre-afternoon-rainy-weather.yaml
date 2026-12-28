@@ -55,6 +55,8 @@ colors:
     - hex: '#cbc8ba'
       share: 0.128
   brightness: 0.639
+  key: 0.756
+  shadows: 0.498
   warmth: 0.386
 tier: a
 tags:

@@ -25,8 +25,9 @@ Samsung The Frame TV every day, chosen to suit the season and the weather.
   Day, the Fourth of July, Bastille Day, Armistice Day and WWII remembrance,
   each with its own switch.
 - **Your taste.** Switch subjects on or off (nature, cityscapes, still lifes,
-  people), choose whether to see religious works and mythology, and choose
-  between the curated core of the catalogue or a broader selection.
+  people), choose whether to see religious works and mythology, prefer a warm,
+  cool, light or dark palette, and choose between the curated core of the
+  catalogue or a broader selection.
 - **You stay in charge.** Skip today's work, pick one by hand, or pause the rotation.
   A *Candidates* sensor lists the works the next change would choose from, with
   each one's chance, so you can see what your settings do.

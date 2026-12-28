@@ -57,6 +57,8 @@ colors:
     - hex: '#463e2d'
       share: 0.142
   brightness: 0.489
+  key: 0.74
+  shadows: 0.107
   warmth: 0.478
 tier: a
 tags:

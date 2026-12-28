@@ -58,6 +58,8 @@ colors:
     - hex: '#b27d63'
       share: 0.094
   brightness: 0.363
+  key: 0.594
+  shadows: 0.125
   warmth: 0.487
 tier: b
 tags:

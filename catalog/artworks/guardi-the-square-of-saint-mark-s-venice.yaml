@@ -58,6 +58,8 @@ colors:
     - hex: '#7c6e40'
       share: 0.13
   brightness: 0.549
+  key: 0.768
+  shadows: 0.228
   warmth: 0.393
 tier: b
 tags:

@@ -4,6 +4,7 @@ import random
 import pytest
 
 from frame_of_mind.selection import (
+    Palette,
     Preference,
     Selection,
     Settings,
@@ -13,6 +14,7 @@ from frame_of_mind.selection import (
     easter_sunday,
     everyday_count,
     occasions_on,
+    palette_matches,
     season_for,
     too_few_works,
 )
@@ -396,3 +398,30 @@ def test_too_few_works_uses_the_repeat_window():
     assert not too_few_works(61, Settings(repeat_days=60))
     assert too_few_works(15, Settings(repeat_days=7))  # never below the minimum
     assert not too_few_works(25, Settings(repeat_days=7))
+
+
+def coloured_works():
+    return [Work(f"w{i}", warmth=-1 + i / 10, key=i / 20, shadows=i / 20) for i in range(20)]
+
+
+def test_palette_matches_the_right_quarter():
+    works = coloured_works()
+    assert palette_matches(works, Palette.ANY) == frozenset()
+    assert palette_matches(works, Palette.WARM) == {f"w{i}" for i in range(15, 20)}
+    assert palette_matches(works, Palette.COOL) == {f"w{i}" for i in range(5)}
+    assert palette_matches(works, Palette.LIGHT) == {f"w{i}" for i in range(15, 20)}
+    assert palette_matches(works + [Work("no-colours")], Palette.DARK) == {f"w{i}" for i in range(3)}  # 15%
+
+
+def test_palette_only_changes_the_odds():
+    works = coloured_works()
+    plain = candidates(works, Settings(), today=TODAY, season="winter")
+    warm = candidates(works, Settings(palette=Palette.WARM), today=TODAY, season="winter")
+    assert ids(plain) == ids(warm)  # nothing is left out
+    chances = warm.chances()
+    assert chances["w19"] == pytest.approx(3 * chances["w0"])
+    rng = random.Random(4)
+    picks = [choose(works, Settings(palette=Palette.WARM), today=TODAY, season="winter", rng=rng) for _ in range(400)]
+    share = sum(p.id in palette_matches(works, Palette.WARM) for p in picks) / len(picks)
+    assert 0.4 < share < 0.65  # a quarter of the works, three times as likely: about half the picks
+    assert any("warm palette" in p.reason for p in picks)

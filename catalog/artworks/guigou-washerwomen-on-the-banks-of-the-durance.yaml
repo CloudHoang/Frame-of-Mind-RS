@@ -58,6 +58,8 @@ colors:
     - hex: '#ab8054'
       share: 0.049
   brightness: 0.743
+  key: 0.861
+  shadows: 0.612
   warmth: 0.286
 tier: b
 tags:

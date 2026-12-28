@@ -43,6 +43,8 @@ colors:
     - hex: '#282416'
       share: 0.127
   brightness: 0.439
+  key: 0.669
+  shadows: 0.178
   warmth: 0.686
 tier: a
 tags:

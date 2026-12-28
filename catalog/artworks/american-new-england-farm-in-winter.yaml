@@ -60,6 +60,8 @@ colors:
     - hex: '#cdd1bc'
       share: 0.115
   brightness: 0.612
+  key: 0.818
+  shadows: 0.262
   warmth: 0.32
 tier: b
 tags:

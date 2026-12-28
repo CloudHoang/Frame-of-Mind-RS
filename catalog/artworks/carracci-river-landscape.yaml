@@ -53,6 +53,8 @@ colors:
     - hex: '#a29a67'
       share: 0.122
   brightness: 0.459
+  key: 0.69
+  shadows: 0.162
   warmth: 0.614
 tier: a
 tags:

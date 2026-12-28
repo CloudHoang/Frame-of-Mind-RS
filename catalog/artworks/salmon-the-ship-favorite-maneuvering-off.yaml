@@ -58,6 +58,8 @@ colors:
     - hex: '#171123'
       share: 0.104
   brightness: 0.604
+  key: 0.807
+  shadows: 0.156
   warmth: 0.251
 tier: b
 tags:

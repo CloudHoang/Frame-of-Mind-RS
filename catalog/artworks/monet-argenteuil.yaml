@@ -53,6 +53,8 @@ colors:
     - hex: '#3e3829'
       share: 0.128
   brightness: 0.618
+  key: 0.819
+  shadows: 0.286
   warmth: 0.451
 tier: a
 tags:

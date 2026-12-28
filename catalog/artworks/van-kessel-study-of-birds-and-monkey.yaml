@@ -58,6 +58,8 @@ colors:
     - hex: '#beac82'
       share: 0.043
   brightness: 0.688
+  key: 0.797
+  shadows: 0.495
   warmth: 0.399
 tier: c
 tags:

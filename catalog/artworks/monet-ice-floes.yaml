@@ -55,6 +55,8 @@ colors:
     - hex: '#b9b5b2'
       share: 0.132
   brightness: 0.776
+  key: 0.813
+  shadows: 0.728
   warmth: 0.071
 tier: a
 tags:

@@ -60,6 +60,8 @@ colors:
     - hex: '#322a17'
       share: 0.115
   brightness: 0.429
+  key: 0.604
+  shadows: 0.2
   warmth: 0.607
 tier: a
 tags:

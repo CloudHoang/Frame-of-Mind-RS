@@ -119,6 +119,9 @@
       },
       "selection": {
         "default": "mdi:star-box-multiple-outline"
+      },
+      "palette": {
+        "default": "mdi:palette"
       }
     }
   },

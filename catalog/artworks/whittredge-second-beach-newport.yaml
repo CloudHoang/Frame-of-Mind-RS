@@ -55,6 +55,8 @@ colors:
     - hex: '#cfa56e'
       share: 0.061
   brightness: 0.673
+  key: 0.83
+  shadows: 0.528
   warmth: 0.665
 tier: a
 tags:

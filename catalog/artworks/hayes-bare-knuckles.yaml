@@ -60,6 +60,8 @@ colors:
     - hex: '#ab8138'
       share: 0.062
   brightness: 0.479
+  key: 0.704
+  shadows: 0.173
   warmth: 0.621
 tier: c
 tags:

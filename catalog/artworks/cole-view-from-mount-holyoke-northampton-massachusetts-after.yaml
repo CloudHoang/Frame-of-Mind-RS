@@ -58,6 +58,8 @@ colors:
     - hex: '#aca89e'
       share: 0.143
   brightness: 0.415
+  key: 0.599
+  shadows: 0.171
   warmth: 0.556
 tier: a
 tags:

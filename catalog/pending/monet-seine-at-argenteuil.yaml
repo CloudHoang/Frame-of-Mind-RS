@@ -41,6 +41,8 @@ colors:
     - hex: '#837f6c'
       share: 0.121
   brightness: 0.586
+  key: 0.684
+  shadows: 0.471
   warmth: 0.337
 tier: a
 tags:

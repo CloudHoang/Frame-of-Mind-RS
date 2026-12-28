@@ -56,6 +56,27 @@ SELECTION_TIERS: dict[Selection, frozenset[str]] = {
     Selection.EVERYTHING: frozenset({"a", "b", "c"}),
 }
 
+
+class Palette(StrEnum):
+    """A preferred mood of colour; matching works are chosen more often, none are left out."""
+
+    ANY = "any"
+    WARM = "warm"
+    COOL = "cool"
+    LIGHT = "light"
+    DARK = "dark"
+
+
+PALETTE_WEIGHT = 3.0  # how much more likely a work in the preferred palette is
+# Which measure each palette uses, the share of the catalogue that counts as a match, and whether high
+# values match. Truly dark pictures are rarer than light ones, so dark takes a smaller share.
+PALETTE_RULES: dict[str, tuple[str, float, bool]] = {
+    "warm": ("warmth", 0.25, True),
+    "cool": ("warmth", 0.25, False),
+    "light": ("shadows", 0.25, True),
+    "dark": ("key", 0.15, False),
+}
+
 # Occasions, with the countries (ISO 3166 codes) whose installations have them on by default.
 # None: on by default everywhere.
 OCCASIONS: dict[str, frozenset[str] | None] = {
@@ -96,6 +117,9 @@ class Work:
     occasions: frozenset[str] = frozenset()  # only shown on these occasions
     subjects: frozenset[str] = frozenset()
     tier: str = "a"
+    warmth: float | None = None  # -1 cool to 1 warm
+    key: float | None = None  # perceived lightness, 0 dark to 1 light
+    shadows: float | None = None  # lightness of the darkest tenth, 0 to 1
 
     @classmethod
     def from_catalog(cls, entry: Mapping) -> Work:
@@ -113,6 +137,9 @@ class Work:
             occasions=frozenset(tags.get("occasions", ())),
             subjects=frozenset(tags.get("subjects", ())),
             tier=entry.get("tier", "a"),
+            warmth=(entry.get("colors") or {}).get("warmth"),
+            key=(entry.get("colors") or {}).get("key"),
+            shadows=(entry.get("colors") or {}).get("shadows"),
         )
 
 
@@ -134,6 +161,7 @@ class Settings:
     occasion_violence: bool = False
     occasion_religious: bool = True  # a nativity at Christmas, even with religious works off
     selection: Selection = Selection.BROAD
+    palette: Palette = Palette.ANY
     subjects: dict[str, bool] = field(default_factory=lambda: dict.fromkeys(SUBJECTS, True))
 
     @classmethod
@@ -215,6 +243,19 @@ class Pool:
         return {w.id: weight / total for w, weight in zip(self.works, self.weights, strict=True)}
 
 
+def palette_matches(works: Iterable[Work], palette: Palette) -> frozenset[str]:
+    """Ids of the works in the preferred palette: the warmest, coolest, lightest or darkest share of the given works."""
+    if Palette(palette) is Palette.ANY:
+        return frozenset()
+    measure, share, high = PALETTE_RULES[Palette(palette).value]
+    scored = [(getattr(w, measure), w.id) for w in works if getattr(w, measure) is not None]
+    if not scored:
+        return frozenset()
+    scored.sort(reverse=high)
+    cutoff = scored[max(1, round(len(scored) * share)) - 1][0]
+    return frozenset(i for v, i in scored if (v >= cutoff if high else v <= cutoff))
+
+
 def _permitted(works: Iterable[Work], settings: Settings, excluded: set[str]) -> list[Work]:
     """Works the settings allow on some day: not hidden, Never, outside the selection or a hidden subject."""
     never_seasons = {s for s, p in settings.seasons.items() if p is Preference.NEVER}
@@ -271,6 +312,11 @@ def candidates(
     """
     history = history or {}
     excluded = set(exclude)
+    works = list(works)
+    in_palette = palette_matches(works, settings.palette)
+
+    def weight(w: Work) -> float:
+        return TIER_WEIGHT.get(w.tier, 1.0) * (PALETTE_WEIGHT if w.id in in_palette else 1.0)
 
     never_seasons = {s for s, p in settings.seasons.items() if p is Preference.NEVER}
     never_weather = {w for w, p in settings.weather.items() if p is Preference.NEVER}
@@ -292,7 +338,7 @@ def candidates(
         ]
         if festive:
             names = sorted({o for w in festive for o in w.occasions & today_occasions})
-            weights = [TIER_WEIGHT.get(w.tier, 1.0) for w in festive]
+            weights = [weight(w) for w in festive]
             return _unrepeated(festive, weights, names, history, today, settings.repeat_days)
 
     allowed = [w for w in base if _content_ok(w, settings)]
@@ -327,8 +373,8 @@ def candidates(
             fitting = [w for w in pool if not any(CONFLICTS.get(tag, frozenset()) & active for tag in w.weather)]
             if fitting:
                 pool = fitting
-    # B and C works are chosen less often; a work matching the forecast more often.
-    weights = [TIER_WEIGHT.get(w.tier, 1.0) * (MATCH_WEIGHT if w.weather & active else 1.0) for w in pool]
+    # B and C works are chosen less often; a work in the preferred palette or matching the forecast more often.
+    weights = [weight(w) * (MATCH_WEIGHT if w.weather & active else 1.0) for w in pool]
 
     return _unrepeated(pool, weights, reasons, history, today, settings.repeat_days)
 
@@ -369,6 +415,7 @@ def choose(
 ) -> Choice | None:
     """Choose a work from the candidates, or return None when no work is allowed at all."""
     rng = rng or random.Random()
+    works = list(works)
     pool = candidates(
         works,
         settings,
@@ -383,6 +430,8 @@ def choose(
         return None
     chosen = rng.choices(pool.works, weights=pool.weights, k=1)[0]
     reasons = list(pool.reasons)
+    if chosen.id in palette_matches(works, settings.palette):
+        reasons.append(f"{Palette(settings.palette).value} palette")
     if settings.weather_mode and forecast and chosen.weather & set(forecast):
         reasons.append("matches the forecast: " + ", ".join(sorted(chosen.weather & set(forecast))))
     return Choice(id=chosen.id, reason="; ".join(reasons) or "any", pool_size=len(pool.works))

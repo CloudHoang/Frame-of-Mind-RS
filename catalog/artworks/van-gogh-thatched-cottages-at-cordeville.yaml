@@ -57,6 +57,8 @@ colors:
     - hex: '#3b4240'
       share: 0.159
   brightness: 0.538
+  key: 0.696
+  shadows: 0.288
   warmth: 0.103
 tier: a
 tags:

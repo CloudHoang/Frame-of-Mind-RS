@@ -41,6 +41,8 @@ colors:
     - hex: '#302f36'
       share: 0.1
   brightness: 0.491
+  key: 0.642
+  shadows: 0.282
   warmth: -0.323
 tier: a
 tags:

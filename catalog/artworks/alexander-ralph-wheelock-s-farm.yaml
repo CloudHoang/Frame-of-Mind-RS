@@ -60,6 +60,8 @@ colors:
     - hex: '#64753e'
       share: 0.144
   brightness: 0.524
+  key: 0.667
+  shadows: 0.333
   warmth: 0.269
 tier: c
 tags:

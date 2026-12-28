@@ -53,6 +53,8 @@ colors:
     - hex: '#715739'
       share: 0.151
   brightness: 0.366
+  key: 0.579
+  shadows: 0.084
   warmth: 0.285
 tier: a
 tags:

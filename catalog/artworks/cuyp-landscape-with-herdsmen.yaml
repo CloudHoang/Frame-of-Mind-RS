@@ -60,6 +60,8 @@ colors:
     - hex: '#725332'
       share: 0.112
   brightness: 0.543
+  key: 0.765
+  shadows: 0.169
   warmth: 0.347
 tier: a
 tags:

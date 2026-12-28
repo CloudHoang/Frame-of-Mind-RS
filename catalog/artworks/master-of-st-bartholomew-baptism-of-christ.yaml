@@ -58,6 +58,8 @@ colors:
     - hex: '#8c5630'
       share: 0.157
   brightness: 0.529
+  key: 0.764
+  shadows: 0.26
   warmth: 0.691
 tier: c
 tags:

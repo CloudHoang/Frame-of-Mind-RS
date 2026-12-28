@@ -59,6 +59,8 @@ colors:
     - hex: '#494035'
       share: 0.06
   brightness: 0.66
+  key: 0.787
+  shadows: 0.466
   warmth: 0.136
 tier: b
 tags:

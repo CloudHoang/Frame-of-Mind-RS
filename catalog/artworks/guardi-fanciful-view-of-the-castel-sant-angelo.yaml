@@ -58,6 +58,8 @@ colors:
     - hex: '#423323'
       share: 0.137
   brightness: 0.499
+  key: 0.711
+  shadows: 0.256
   warmth: 0.663
 tier: a
 tags:

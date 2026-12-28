@@ -53,6 +53,8 @@ colors:
     - hex: '#506e4d'
       share: 0.089
   brightness: 0.67
+  key: 0.913
+  shadows: 0.472
   warmth: 0.799
 tier: a
 tags:

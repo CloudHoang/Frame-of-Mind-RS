@@ -60,6 +60,8 @@ colors:
     - hex: '#503f27'
       share: 0.096
   brightness: 0.391
+  key: 0.578
+  shadows: 0.147
   warmth: 0.525
 tier: b
 tags:

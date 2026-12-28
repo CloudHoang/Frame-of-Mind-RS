@@ -60,6 +60,8 @@ colors:
     - hex: '#aca277'
       share: 0.077
   brightness: 0.569
+  key: 0.862
+  shadows: 0.199
   warmth: 0.71
 tier: b
 tags:

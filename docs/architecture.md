@@ -78,7 +78,13 @@ hot and clear night.
    next daily change.
 
 Tiers and weights: within the pool, a tier A work has weight 1, tier B 0.5 and
-tier C 0.25, multiplied by 5 when the work matches the forecast. *Selection*
+tier C 0.25, multiplied by 5 when the work matches the forecast and by 3 when it
+is in the preferred *Palette*. *Warm* and *Cool* are the warmest and coolest
+quarter of the catalogue by `warmth`; *Light* the quarter with the lightest
+`shadows`, so pictures without heavy shadows; *Dark* the 15% with the lowest
+`key`, the perceived lightness of the middle tones and brightest passages, so
+nocturnes and candlelit scenes rather than vivid pictures that merely have deep
+shadows. `fom analyze` records all three. The palette never leaves a work out. *Selection*
 sets which tiers take part: *Curated* (A), *Broad* (A and B, the default) or
 *Everything* (A, B and C).
 
@@ -131,6 +137,7 @@ evening) is mapped as follows:
 | Switch *Daily change* | Pause or resume the daily change. |
 | Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
 | Switches *Show nudity*, *Show violence* | Off by default. Allow works marked with nudity or violence to be chosen. A work you pick by hand is always shown. |
+| Select *Palette* | *Any* (the default), *Warm*, *Cool*, *Light* or *Dark*. Works in that palette are three times as likely to be chosen; none are left out. |
 | Select *Selection* | *Curated* (tier A only), *Broad* (A and B; the default) or *Everything* (A, B and C). B and C works are chosen less often than A. |
 | Switches *Show nature*, *Show cityscapes*, *Show still lifes*, *Show people in the foreground* | On by default. A work with any subject switched off is left out, on occasions too. |
 | Switches *Show religious works*, *Show mythology* | Religious works are off by default, mythology on. Like the nudity and violence switches, they hold back works marked with that content. |

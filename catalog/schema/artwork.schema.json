@@ -116,7 +116,7 @@
     "colors": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["dominant", "brightness", "warmth"],
+      "required": ["dominant", "brightness", "key", "shadows", "warmth"],
       "properties": {
         "dominant": {
           "type": "array",
@@ -133,6 +133,18 @@
           }
         },
         "brightness": { "type": "number", "minimum": 0, "maximum": 1, "description": "Mean CIELAB lightness, 0 = black, 1 = white." },
+        "key": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Perceived lightness of the middle tones and brightest passages, saturated colour counting as lighter: low for a nocturne, not for a vivid picture with deep shadows."
+        },
+        "shadows": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "CIELAB lightness of the darkest tenth of the picture: high for an airy picture without heavy shadows."
+        },
         "warmth": { "type": "number", "minimum": -1, "maximum": 1, "description": "-1 = cool/blue, +1 = warm/yellow-red." }
       }
     },

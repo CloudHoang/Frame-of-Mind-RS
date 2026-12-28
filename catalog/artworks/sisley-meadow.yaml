@@ -53,6 +53,8 @@ colors:
     - hex: '#b2bca1'
       share: 0.122
   brightness: 0.615
+  key: 0.777
+  shadows: 0.403
   warmth: 0.476
 tier: a
 tags:

@@ -60,6 +60,8 @@ colors:
     - hex: '#decbaa'
       share: 0.101
   brightness: 0.428
+  key: 0.662
+  shadows: 0.119
   warmth: 0.547
 tier: b
 tags:

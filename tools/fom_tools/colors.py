@@ -1,4 +1,4 @@
-"""Dominant colours, brightness and warmth of an image.
+"""Dominant colours, brightness, key, shadows and warmth of an image.
 
 Colours are clustered in CIELAB space, where distances roughly match how
 different two colours look. The image is first reduced to about 65,000
@@ -68,6 +68,22 @@ def _kmeans(points: np.ndarray, k: int, rng: np.random.Generator, rounds: int = 
     return centers, labels
 
 
+def tone(lab: np.ndarray) -> dict:
+    """How light or dark a picture feels, beyond its average lightness.
+
+    ``key`` is the perceived lightness of its middle tones and brightest passages, with saturated
+    colour counted as lighter, as the eye sees it: low for a nocturne or a candlelit scene, not for a
+    vivid picture that merely has deep shadows. ``shadows`` is how light its darkest tenth is: high
+    for an airy picture without heavy shadows.
+    """
+    perceived = lab[:, 0] + 0.4 * np.hypot(lab[:, 1], lab[:, 2])
+    key = (0.5 * np.percentile(perceived, 90) + 0.5 * np.percentile(perceived, 50)) / 100
+    return {
+        "key": round(float(np.clip(key, 0, 1)), 3),
+        "shadows": round(float(np.percentile(lab[:, 0], 10) / 100), 3),
+    }
+
+
 def analyze(path: Path) -> dict:
     """Return the `colors` block for an image file."""
     with Image.open(path) as image:
@@ -84,6 +100,7 @@ def analyze(path: Path) -> dict:
     return {
         "dominant": [{"hex": hexes[n], "share": round(float(shares[i]), 3)} for n, i in enumerate(order)],
         "brightness": round(float(lab[:, 0].mean() / 100), 3),
+        **tone(lab),
         # b* is the yellow-blue axis, the main signal for warm versus cool.
         "warmth": round(float(np.tanh(lab[:, 2].mean() / 25)), 3),
     }

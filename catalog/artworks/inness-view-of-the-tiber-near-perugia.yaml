@@ -58,6 +58,8 @@ colors:
     - hex: '#ac977c'
       share: 0.077
   brightness: 0.469
+  key: 0.66
+  shadows: 0.184
   warmth: 0.551
 tier: a
 tags:

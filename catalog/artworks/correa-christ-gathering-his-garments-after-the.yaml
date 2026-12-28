@@ -60,6 +60,8 @@ colors:
     - hex: '#a27e62'
       share: 0.097
   brightness: 0.243
+  key: 0.43
+  shadows: 0.103
   warmth: 0.577
 tier: c
 tags:

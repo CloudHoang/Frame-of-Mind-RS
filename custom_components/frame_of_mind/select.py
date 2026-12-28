@@ -9,14 +9,18 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import FrameOfMindConfigEntry
 from .entity import FrameOfMindEntity
-from .selection import SEASONS, WEATHER_TYPES, Preference, Selection
+from .selection import SEASONS, WEATHER_TYPES, Palette, Preference, Selection
 
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: FrameOfMindConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     manager = entry.runtime_data
-    entities: list[SelectEntity] = [ArtworkSelect(manager, "artwork_select"), SelectionSelect(manager, "selection")]
+    entities: list[SelectEntity] = [
+        ArtworkSelect(manager, "artwork_select"),
+        SelectionSelect(manager, "selection"),
+        PaletteSelect(manager, "palette"),
+    ]
     entities += [PreferenceSelect(manager, "season", name) for name in SEASONS]
     entities += [PreferenceSelect(manager, "weather", name) for name in WEATHER_TYPES]
     async_add_entities(entities)
@@ -79,3 +83,17 @@ class SelectionSelect(FrameOfMindEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         await self.manager.async_update_settings(selection=option)
+
+
+class PaletteSelect(FrameOfMindEntity, SelectEntity):
+    """Any, warm, cool, light or dark: works in that palette are chosen more often."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_options = [p.value for p in Palette]
+
+    @property
+    def current_option(self) -> str:
+        return self.manager.settings.palette.value
+
+    async def async_select_option(self, option: str) -> None:
+        await self.manager.async_update_settings(palette=option)

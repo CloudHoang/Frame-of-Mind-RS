@@ -58,6 +58,8 @@ colors:
     - hex: '#626352'
       share: 0.049
   brightness: 0.687
+  key: 0.777
+  shadows: 0.532
   warmth: 0.392
 tier: c
 tags:

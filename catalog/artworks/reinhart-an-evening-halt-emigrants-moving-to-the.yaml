@@ -60,6 +60,8 @@ colors:
     - hex: '#705542'
       share: 0.146
   brightness: 0.456
+  key: 0.651
+  shadows: 0.197
   warmth: 0.508
 tier: c
 tags:

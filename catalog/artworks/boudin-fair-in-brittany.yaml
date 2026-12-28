@@ -60,6 +60,8 @@ colors:
     - hex: '#3b4933'
       share: 0.112
   brightness: 0.498
+  key: 0.686
+  shadows: 0.216
   warmth: 0.452
 tier: b
 tags:

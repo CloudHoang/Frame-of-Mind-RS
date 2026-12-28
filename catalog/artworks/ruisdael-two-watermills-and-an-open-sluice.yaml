@@ -57,6 +57,8 @@ colors:
     - hex: '#aaa890'
       share: 0.129
   brightness: 0.341
+  key: 0.515
+  shadows: 0.143
   warmth: 0.426
 tier: a
 tags:

@@ -60,6 +60,8 @@ colors:
     - hex: '#5f2114'
       share: 0.069
   brightness: 0.492
+  key: 0.747
+  shadows: 0.239
   warmth: 0.811
 tier: c
 tags:

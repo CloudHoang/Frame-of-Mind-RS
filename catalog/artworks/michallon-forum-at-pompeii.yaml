@@ -56,6 +56,8 @@ colors:
     - hex: '#836954'
       share: 0.138
   brightness: 0.468
+  key: 0.605
+  shadows: 0.312
   warmth: 0.265
 tier: a
 tags:

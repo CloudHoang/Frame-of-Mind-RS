@@ -44,6 +44,8 @@ colors:
     - hex: '#a4a291'
       share: 0.165
   brightness: 0.601
+  key: 0.742
+  shadows: 0.392
   warmth: 0.34
 tier: a
 tags:

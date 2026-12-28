@@ -270,6 +270,16 @@
           "broad": "Broad",
           "everything": "Everything"
         }
+      },
+      "palette": {
+        "name": "Palette",
+        "state": {
+          "any": "Any",
+          "warm": "Warm",
+          "cool": "Cool",
+          "light": "Light",
+          "dark": "Dark"
+        }
       }
     }
   },

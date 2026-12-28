@@ -60,6 +60,8 @@ colors:
     - hex: '#553d26'
       share: 0.077
   brightness: 0.605
+  key: 0.76
+  shadows: 0.369
   warmth: 0.617
 tier: a
 tags:

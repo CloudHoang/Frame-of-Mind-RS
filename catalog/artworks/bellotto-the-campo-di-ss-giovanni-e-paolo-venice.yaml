@@ -58,6 +58,8 @@ colors:
     - hex: '#bd8d45'
       share: 0.106
   brightness: 0.567
+  key: 0.847
+  shadows: 0.189
   warmth: 0.303
 tier: b
 tags:

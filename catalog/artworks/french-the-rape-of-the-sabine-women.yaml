@@ -58,6 +58,8 @@ colors:
     - hex: '#a1977e'
       share: 0.137
   brightness: 0.538
+  key: 0.759
+  shadows: 0.342
   warmth: 0.87
 tier: a
 tags:

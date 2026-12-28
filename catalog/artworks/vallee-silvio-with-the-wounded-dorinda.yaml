@@ -60,6 +60,8 @@ colors:
     - hex: '#d4b089'
       share: 0.115
   brightness: 0.344
+  key: 0.585
+  shadows: 0.113
   warmth: 0.585
 tier: a
 tags:

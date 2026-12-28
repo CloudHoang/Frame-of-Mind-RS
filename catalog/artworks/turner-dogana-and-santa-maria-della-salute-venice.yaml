@@ -55,6 +55,8 @@ colors:
     - hex: '#a47f49'
       share: 0.065
   brightness: 0.794
+  key: 0.95
+  shadows: 0.625
   warmth: 0.722
 tier: a
 tags:

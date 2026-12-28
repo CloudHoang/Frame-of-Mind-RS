@@ -58,6 +58,8 @@ colors:
     - hex: '#d2bea5'
       share: 0.051
   brightness: 0.387
+  key: 0.48
+  shadows: 0.233
   warmth: 0.112
 tier: c
 tags:

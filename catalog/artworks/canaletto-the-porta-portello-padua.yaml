@@ -58,6 +58,8 @@ colors:
     - hex: '#392f21'
       share: 0.121
   brightness: 0.502
+  key: 0.693
+  shadows: 0.234
   warmth: 0.447
 tier: b
 tags:

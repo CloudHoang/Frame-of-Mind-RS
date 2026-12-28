@@ -60,6 +60,8 @@ colors:
     - hex: '#e2dbab'
       share: 0.125
   brightness: 0.653
+  key: 0.848
+  shadows: 0.394
   warmth: 0.657
 tier: a
 tags:

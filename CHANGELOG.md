@@ -31,6 +31,8 @@ new release.
   (A and B; the default) or *Everything* (A, B and C). B and C works are chosen
   less often than A.
 
+- A *Palette* setting: *Warm*, *Cool*, *Light* or *Dark* makes works with that
+  mood of colour three times as likely, without leaving any out.
 - A dashboard card, *Frame of Mind*, that shows the painting with its title,
   artist, date and description, unframed or in a modern or classical frame. It is loaded with the integration, so it needs
   no manual resource.

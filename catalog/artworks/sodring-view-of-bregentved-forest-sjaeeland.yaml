@@ -60,6 +60,8 @@ colors:
     - hex: '#281f15'
       share: 0.155
   brightness: 0.24
+  key: 0.385
+  shadows: 0.139
   warmth: 0.64
 tier: c
 tags:

@@ -58,6 +58,8 @@ colors:
     - hex: '#83674e'
       share: 0.066
   brightness: 0.603
+  key: 0.706
+  shadows: 0.479
   warmth: 0.364
 tier: b
 tags:

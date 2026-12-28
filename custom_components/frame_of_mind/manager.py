@@ -51,6 +51,7 @@ from .selection import (
     SEASONS,
     SUBJECTS,
     WEATHER_TYPES,
+    Palette,
     Pool,
     Preference,
     Selection,
@@ -176,12 +177,13 @@ class FrameManager:
             occasion_violence=raw.get("occasion_violence", False),
             occasion_religious=raw.get("occasion_religious", True),
             selection=Selection(raw.get("selection", Selection.BROAD.value)),
+            palette=Palette(raw.get("palette", Palette.ANY.value)),
             subjects={name: raw.get("subjects", {}).get(name, True) for name in SUBJECTS},
         )
 
     async def async_update_settings(self, **changes: Any) -> None:
         """Change settings: season_mode, weather_mode, repeat_days, allow_nudity, allow_violence,
-        allow_religious, allow_mythology, occasion_nudity, occasion_violence, occasion_religious, selection,
+        allow_religious, allow_mythology, occasion_nudity, occasion_violence, occasion_religious, selection, palette,
         season=(name, pref), weather=(name, pref),
         occasion=(name, on), subject=(name, on)."""
         if "season" in changes:
@@ -198,6 +200,8 @@ class FrameManager:
             self.settings.subjects[name] = on
         if "selection" in changes:
             changes["selection"] = Selection(changes["selection"])
+        if "palette" in changes:
+            changes["palette"] = Palette(changes["palette"])
         for key, value in changes.items():
             setattr(self.settings, key, value)
         if "weather_mode" in changes:
@@ -215,6 +219,7 @@ class FrameManager:
             "occasion_religious": self.settings.occasion_religious,
             "occasions": dict(self.settings.occasions),
             "selection": self.settings.selection.value,
+            "palette": self.settings.palette.value,
             "subjects": dict(self.settings.subjects),
             "seasons": {k: v.value for k, v in self.settings.seasons.items()},
             "weather": {k: v.value for k, v in self.settings.weather.items()},

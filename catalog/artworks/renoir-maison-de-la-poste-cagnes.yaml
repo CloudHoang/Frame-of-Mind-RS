@@ -58,6 +58,8 @@ colors:
     - hex: '#dacca0'
       share: 0.16
   brightness: 0.562
+  key: 0.759
+  shadows: 0.343
   warmth: 0.51
 tier: b
 tags:

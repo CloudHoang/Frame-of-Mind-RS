@@ -50,6 +50,8 @@ colors:
     - hex: '#b1aa8c'
       share: 0.093
   brightness: 0.32
+  key: 0.531
+  shadows: 0.103
   warmth: 0.581
 tier: a
 tags:

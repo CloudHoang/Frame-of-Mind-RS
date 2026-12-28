@@ -60,6 +60,8 @@ colors:
     - hex: '#c9923e'
       share: 0.072
   brightness: 0.337
+  key: 0.622
+  shadows: 0.043
   warmth: 0.585
 tier: a
 tags:

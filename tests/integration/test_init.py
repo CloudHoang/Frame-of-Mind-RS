@@ -312,3 +312,12 @@ async def test_dashboard_card_is_registered(hass):
     assert configs[0].url_path == CARD_URL
     assert Path(configs[0].path) == card
     assert any(url.startswith(CARD_URL) for url in hass.data[DATA_EXTRA_MODULE_URL])
+
+
+async def test_palette_setting(hass, catalog, tv, forecast):
+    entry = await setup(hass, catalog)
+    registry = er.async_get(hass)
+    select = registry.async_get_entity_id("select", DOMAIN, f"{entry.entry_id}_palette")
+    assert hass.states.get(select).state == "any"
+    await hass.services.async_call("select", "select_option", {"entity_id": select, "option": "warm"}, blocking=True)
+    assert entry.runtime_data.state.settings["palette"] == "warm"

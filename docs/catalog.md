@@ -60,6 +60,8 @@ colors:                        # filled in by `fom analyze`
   dominant:
     - {hex: '#9aa3a1', share: 0.31}
   brightness: 0.62             # mean lightness, 0 dark to 1 light
+  key: 0.58                    # perceived lightness of mid-tones and highlights
+  shadows: 0.21                # lightness of the darkest tenth
   warmth: -0.08                # -1 cool (blue) to 1 warm (yellow/orange)
 tier: a                        # a, b or c
 tags:

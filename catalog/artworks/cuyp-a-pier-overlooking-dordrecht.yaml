@@ -59,6 +59,8 @@ colors:
     - hex: '#31261f'
       share: 0.082
   brightness: 0.68
+  key: 0.847
+  shadows: 0.306
   warmth: 0.472
 tier: a
 tags:

@@ -55,6 +55,8 @@ colors:
     - hex: '#be8734'
       share: 0.095
   brightness: 0.63
+  key: 0.798
+  shadows: 0.53
   warmth: 0.793
 tier: a
 tags:

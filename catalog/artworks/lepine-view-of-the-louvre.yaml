@@ -59,6 +59,8 @@ colors:
     - hex: '#4a4630'
       share: 0.057
   brightness: 0.687
+  key: 0.856
+  shadows: 0.438
   warmth: 0.597
 tier: c
 tags:
