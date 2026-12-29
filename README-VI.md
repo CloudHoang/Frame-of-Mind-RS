@@ -1,6 +1,12 @@
-# Frame of Mind RS
+<p align="center">
+  <img src="docs/brand/logo.svg" alt="Frame of Mind RS" width="180" />
+</p>
 
-[English](README.md) | **Tiếng Việt**
+<h1 align="center">Frame of Mind RS</h1>
+
+<p align="center">
+  <a href="README.md">English</a> | <strong>Tiếng Việt</strong>
+</p>
 
 > **Standalone · Rust-powered · Single-Container Docker**
 >

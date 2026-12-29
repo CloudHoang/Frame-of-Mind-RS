@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Frame of Mind RS Logo">
+  <defs>
+    <!-- Warm gallery paper background -->
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#EFE4D4"/>
+    </radialGradient>
+
+    <!-- Walnut wood frame bezel -->
+    <linearGradient id="woodOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6B46"/>
+      <stop offset="50%" stop-color="#754C2E"/>
+      <stop offset="100%" stop-color="#53331D"/>
+    </linearGradient>
+
+    <!-- Impressionist sky -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A7CB0"/>
+      <stop offset="55%" stop-color="#8BB6D9"/>
+      <stop offset="100%" stop-color="#E8DFC5"/>
+    </linearGradient>
+
+    <!-- Golden wheat field -->
+    <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2B95A"/>
+      <stop offset="60%" stop-color="#CFA042"/>
+      <stop offset="100%" stop-color="#B0812B"/>
+    </linearGradient>
+
+    <!-- Rust accent pill -->
+    <linearGradient id="rustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9653B"/>
+      <stop offset="100%" stop-color="#B44622"/>
+    </linearGradient>
+
+    <!-- Soft gallery drop shadow -->
+    <filter id="frameShadow" x="-10%" y="-10%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3E2A1A" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Clip path for inner painting -->
+    <clipPath id="artClip">
+      <rect x="98" y="150" width="316" height="168" rx="1"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square app icon silhouette -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#E3D6C3" stroke-width="2"/>
+
+  <!-- Four season & weather icons (clean row, no Home Assistant roof) -->
+  <g transform="translate(0, 8)">
+    <!-- 1. Sun (Summer / Sunny) -->
+    <g transform="translate(148, 76)" stroke="#E09F24" stroke-width="4" stroke-linecap="round">
+      <circle cx="0" cy="0" r="13" fill="#E6A82E" stroke="none"/>
+      <line x1="0" y1="-23" x2="0" y2="-18"/>
+      <line x1="0" y1="18" x2="0" y2="23"/>
+      <line x1="-23" y1="0" x2="-18" y2="0"/>
+      <line x1="18" y1="0" x2="23" y2="0"/>
+      <line x1="-16.2" y1="-16.2" x2="-12.7" y2="-12.7"/>
+      <line x1="12.7" y1="12.7" x2="16.2" y2="16.2"/>
+      <line x1="16.2" y1="-16.2" x2="12.7" y2="-12.7"/>
+      <line x1="-12.7" y1="12.7" x2="-16.2" y2="16.2"/>
+    </g>
+
+    <!-- 2. Snowflake (Winter / Freezing) -->
+    <g transform="translate(220, 76)" stroke="#7594A8" stroke-width="3.6" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-21" x2="0" y2="21"/>
+      <line x1="-18.2" y1="-10.5" x2="18.2" y2="10.5"/>
+      <line x1="18.2" y1="-10.5" x2="-18.2" y2="10.5"/>
+      <polyline points="-5,-15 0,-10 5,-15"/>
+      <polyline points="-5,15 0,10 5,15"/>
+      <polyline points="-15,-3 -9,-5 -11,-11"/>
+      <polyline points="15,3 9,5 11,11"/>
+      <polyline points="11,-11 9,-5 15,-3"/>
+      <polyline points="-11,11 -9,5 -15,3"/>
+    </g>
+
+    <!-- 3. Autumn Leaf (Autumn / Warmth) -->
+    <g transform="translate(292, 76)">
+      <path d="M 0,-22 L 5,-10 L 16,-14 L 11,-3 L 21,2 L 10,7 L 12,15 L 2,11 L 2,21 L -2,21 L -2,11 L -12,15 L -10,7 L -21,2 L -11,-3 L -16,-14 L -5,-10 Z"
+            fill="#C85E2B"/>
+    </g>
+
+    <!-- 4. Rain Cloud (Rain / Calm) -->
+    <g transform="translate(364, 72)">
+      <path d="M -16,9 C -22,9 -26,4.5 -26,-1 C -26,-6.5 -21.5,-10.5 -16,-10.5 C -14.5,-17 -8.5,-21.5 -1.5,-21.5 C 6.5,-21.5 13,-15.5 13.5,-8 C 19,-7.5 23.5,-3 23.5,2.5 C 23.5,6.5 20,9 15.5,9 Z"
+            fill="#7D93A1"/>
+      <g fill="#7D93A1">
+        <path d="M -10,14 C -10,14 -13.5,19 -13.5,21.5 C -13.5,23.5 -12,25 -10,25 C -8,25 -6.5,23.5 -6.5,21.5 C -6.5,19 -10,14 -10,14 Z"/>
+        <path d="M 0,16 C 0,16 -3.5,21 -3.5,23.5 C -3.5,25.5 -2,27 0,27 C 2,27 3.5,25.5 3.5,23.5 C 3.5,21 0,16 0,16 Z"/>
+        <path d="M 10,14 C 10,14 6.5,19 6.5,21.5 C 6.5,23.5 8,25 10,25 C 12,25 13.5,23.5 13.5,21.5 C 13.5,19 10,14 10,14 Z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Samsung The Frame TV (walnut bezel + gallery white mat + impressionist landscape) -->
+  <g filter="url(#frameShadow)">
+    <!-- Outer walnut bezel -->
+    <rect x="74" y="128" width="364" height="212" rx="5" fill="url(#woodOuter)"/>
+    <!-- Subtle inner bevel highlight -->
+    <rect x="83" y="137" width="346" height="194" rx="2" fill="#F9F4EC" stroke="#472B17" stroke-width="1"/>
+  </g>
+
+  <!-- Artwork inside the mat -->
+  <g clip-path="url(#artClip)">
+    <!-- Sky backdrop -->
+    <rect x="98" y="150" width="316" height="168" fill="url(#skyGrad)"/>
+
+    <!-- Swirling painterly clouds -->
+    <path d="M 94,188 C 126,162 162,164 188,184 C 214,204 246,198 274,178 C 304,158 342,162 374,182 C 392,193 406,192 420,184 L 420,235 L 94,235 Z"
+          fill="#F4EEDB" opacity="0.72"/>
+    <path d="M 110,174 C 132,160 156,166 172,178 C 186,188 206,186 220,174"
+          fill="none" stroke="#FFFDF6" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 235,172 C 258,158 286,162 308,176"
+          fill="none" stroke="#FFFDF6" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Glowing sun with impressionist halo -->
+    <circle cx="318" cy="184" r="24" fill="#FBE58B" opacity="0.35"/>
+    <circle cx="318" cy="184" r="15" fill="#F7D358"/>
+    <circle cx="318" cy="184" r="9" fill="#FFF3B0"/>
+
+    <!-- Distant blue hills -->
+    <path d="M 96,258 Q 160,224 228,244 T 350,236 T 418,248 L 418,280 L 96,280 Z" fill="#5D7FA6"/>
+    <path d="M 96,266 Q 175,238 250,256 T 418,254 L 418,290 L 96,290 Z" fill="#46698F"/>
+
+    <!-- Rolling golden wheat field -->
+    <path d="M 96,272 Q 186,256 276,270 T 418,266 L 418,320 L 96,320 Z" fill="url(#fieldGrad)"/>
+    <!-- Painterly wheat brushstrokes -->
+    <g stroke="#F0CC6E" stroke-width="2.2" stroke-linecap="round" opacity="0.7">
+      <line x1="115" y1="292" x2="148" y2="288"/>
+      <line x1="168" y1="298" x2="206" y2="295"/>
+      <line x1="226" y1="286" x2="262" y2="284"/>
+      <line x1="274" y1="302" x2="314" y2="298"/>
+      <line x1="132" y1="308" x2="174" y2="306"/>
+      <line x1="330" y1="290" x2="368" y2="287"/>
+    </g>
+
+    <!-- Distant farmhouse -->
+    <rect x="248" y="255" width="26" height="14" fill="#EFE4CE"/>
+    <polygon points="245,255 261,246 277,255" fill="#B56E46"/>
+
+    <!-- Dark cypress trees on the right -->
+    <g fill="#223E32">
+      <path d="M 358,284 C 350,258 352,222 364,196 C 374,220 378,256 372,284 Z"/>
+      <path d="M 378,286 C 372,262 376,232 385,212 C 393,234 396,264 390,286 Z" fill="#1B3228"/>
+      <path d="M 342,284 C 337,266 340,246 347,232 C 354,246 356,266 352,284 Z" fill="#2D4F3F"/>
+    </g>
+    <!-- Foreground olive/green brush -->
+    <path d="M 318,282 Q 356,266 418,274 L 418,292 Q 358,284 318,290 Z" fill="#355742"/>
+  </g>
+
+  <!-- Subtle inner border around painting -->
+  <rect x="98" y="150" width="316" height="168" fill="none" stroke="#CBBBA5" stroke-width="1"/>
+
+  <!-- Brand title: Frame of Mind -->
+  <text x="256" y="405" text-anchor="middle" fill="#231E1B" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="52" font-weight="600" letter-spacing="-0.5">
+    Frame <tspan font-style="italic" font-weight="400">of</tspan> Mind
+  </text>
+
+  <!-- Bottom divider + Rust Standalone (RS) badge -->
+  <g transform="translate(0, 444)">
+    <line x1="94" y1="0" x2="210" y2="0" stroke="#B6A38E" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="224" y="-16" width="64" height="32" rx="16" fill="url(#rustGrad)"/>
+    <text x="256" y="6" text-anchor="middle" fill="#FFFFFF" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" letter-spacing="1.8">RS</text>
+    <line x1="302" y1="0" x2="418" y2="0" stroke="#B6A38E" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
