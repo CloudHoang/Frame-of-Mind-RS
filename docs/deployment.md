@@ -19,11 +19,11 @@ This guide covers installing, networking, securing, notifying, backing up, and t
 
 ## 2. Installing with Docker Compose (Recommended)
 
-Pre-built multi-arch images (`linux/amd64` + `linux/arm64`) are published at `ghcr.io/cloudhoang/frame-of-mind-rs:latest`:
+Pre-built multi-arch images (`linux/amd64` + `linux/arm64`) are published at `ghcr.io/cloudhoang/frame-of-mind-rs:latest`. Download only `docker-compose.yml` and start immediately (no `git` or Rust toolchain needed):
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
-cd frame-of-mind-rs
+mkdir -p frame-of-mind-rs && cd frame-of-mind-rs
+curl -fsSLO https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml
 docker compose up -d
 ```
 

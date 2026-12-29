@@ -53,13 +53,15 @@ Phiên bản này được xây dựng lại từ đầu dựa trên ý tưởng
 
 Image đa kiến trúc (`linux/amd64` cho PC/NAS x86_64 và `linux/arm64` cho Armbian/Raspberry Pi) được build sẵn trên **GitHub Container Registry** — tải về chạy ngay trong vài giây, không cần biên dịch Rust trên máy.
 
-### 1. Khởi chạy
+### 1. Chạy nhanh trong 3 lệnh (không cần cài `git`)
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
-cd frame-of-mind-rs
+mkdir -p frame-of-mind-rs && cd frame-of-mind-rs
+curl -fsSLO https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml
 docker compose up -d
 ```
+
+*(Nếu dùng `wget`: thay dòng `curl` bằng `wget -qO docker-compose.yml https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml`.)*
 
 Sau khi container khởi chạy, mở trình duyệt tại:
 

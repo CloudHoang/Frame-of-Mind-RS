@@ -19,11 +19,11 @@ Tài liệu này hướng dẫn chi tiết cách cài đặt, cấu hình mạng
 
 ## 2. Cài đặt bằng Docker Compose (Khuyên dùng)
 
-Image đa kiến trúc build sẵn (`linux/amd64` + `linux/arm64`) được phát hành tại `ghcr.io/cloudhoang/frame-of-mind-rs:latest`:
+Image đa kiến trúc build sẵn (`linux/amd64` + `linux/arm64`) được phát hành tại `ghcr.io/cloudhoang/frame-of-mind-rs:latest`. Chỉ cần tải đúng file `docker-compose.yml` về là chạy ngay (không cần cài `git` hay biên dịch Rust):
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
-cd frame-of-mind-rs
+mkdir -p frame-of-mind-rs && cd frame-of-mind-rs
+curl -fsSLO https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml
 docker compose up -d
 ```
 

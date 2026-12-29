@@ -53,13 +53,15 @@ Built from the ground up on the concept and artwork catalog of [Frame of Mind](h
 
 Pre-built multi-arch images (`linux/amd64` for x86_64 PC/NAS and `linux/arm64` for Armbian/Raspberry Pi) are published to **GitHub Container Registry** — no local Rust compilation required.
 
-### 1. Run the container
+### 1. Run in 3 commands (no `git` required)
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
-cd frame-of-mind-rs
+mkdir -p frame-of-mind-rs && cd frame-of-mind-rs
+curl -fsSLO https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml
 docker compose up -d
 ```
+
+*(Prefer `wget`? Replace the `curl` line with `wget -qO docker-compose.yml https://raw.githubusercontent.com/CloudHoang/Frame-of-Mind-RS/main/docker-compose.yml`.)*
 
 Open your browser at:
 
