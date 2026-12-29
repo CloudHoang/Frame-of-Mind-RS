@@ -190,6 +190,7 @@ export const en: TranslationDict = {
   personal: {
     title: 'Personal Photos',
     subtitle: 'Upload family photos, memories, or custom art in 16:9 4K.',
+    sourceHint: 'Looking for more 4K artworks curated for Samsung The Frame? Download from',
     dropzone: 'Drag & drop an image here, or click to select',
     selectedFile: 'Selected: {name}',
     fieldTitle: 'Title',

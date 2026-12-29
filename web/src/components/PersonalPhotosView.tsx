@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Trash2, Upload } from 'lucide-preact';
+import { ExternalLink, Trash2, Upload } from 'lucide-preact';
 import { api } from '../api/client';
 import {
   OCCASIONS,
@@ -116,6 +116,17 @@ export function PersonalPhotosView({ t, onToast }: PersonalPhotosViewProps) {
           <div>
             <h2 class="section-title">{t.personal.title}</h2>
             <div class="form-hint">{t.personal.subtitle}</div>
+            <div class="form-hint" style="margin-top: 6px;">
+              {t.personal.sourceHint}{' '}
+              <a
+                href="https://www.reframed.gallery/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: inline-flex; align-items: center; gap: 4px; color: var(--accent, inherit); text-decoration: underline;"
+              >
+                reframed.gallery <ExternalLink size={13} />
+              </a>
+            </div>
           </div>
 
           <div

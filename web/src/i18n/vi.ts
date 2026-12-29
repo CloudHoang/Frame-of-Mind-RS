@@ -188,6 +188,7 @@ export const vi = {
   personal: {
     title: 'Ảnh cá nhân',
     subtitle: 'Tải ảnh gia đình, kỷ niệm hoặc tranh riêng lên TV ở chuẩn 16:9 4K.',
+    sourceHint: 'Cần thêm tranh 4K chuẩn cho Samsung The Frame? Tải thêm tại',
     dropzone: 'Kéo thả ảnh vào đây hoặc bấm để chọn file',
     selectedFile: 'Đã chọn: {name}',
     fieldTitle: 'Tiêu đề',
