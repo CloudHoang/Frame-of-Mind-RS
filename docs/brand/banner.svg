@@ -142,28 +142,28 @@
       </g>
     </g>
 
-    <!-- Title + RS pill badge -->
-    <text x="0" y="210" fill="#231E1B" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="68" font-weight="600" letter-spacing="-1">
+    <!-- Title + RS pill badge (safe spacing across all serif fonts) -->
+    <text x="0" y="206" fill="#231E1B" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="54" font-weight="600" letter-spacing="-0.6">
       Frame <tspan font-style="italic" font-weight="400">of</tspan> Mind
     </text>
-    <rect x="478" y="160" width="90" height="46" rx="23" fill="url(#rustBadge)"/>
-    <text x="523" y="191" text-anchor="middle" fill="#FFFFFF" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="2.2">RS</text>
+    <rect x="396" y="164" width="84" height="44" rx="22" fill="url(#rustBadge)"/>
+    <text x="438" y="193" text-anchor="middle" fill="#FFFFFF" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="23" font-weight="700" letter-spacing="2">RS</text>
 
     <!-- Subtitle -->
-    <text x="2" y="256" fill="#5A4B3E" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="0.4">
+    <text x="2" y="254" fill="#5A4B3E" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="21" font-weight="500" letter-spacing="0.4">
       Standalone · Rust-powered · Single-Container Docker
     </text>
 
     <!-- Feature pills -->
-    <g transform="translate(0, 290)" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#524234">
-      <rect x="0" y="0" width="176" height="36" rx="18" fill="#E8DCCB"/>
-      <text x="88" y="23" text-anchor="middle">No Home Assistant</text>
+    <g transform="translate(0, 288)" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#524234">
+      <rect x="0" y="0" width="136" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="68" y="23" text-anchor="middle">Standalone</text>
 
-      <rect x="190" y="0" width="154" height="36" rx="18" fill="#E8DCCB"/>
-      <text x="267" y="23" text-anchor="middle">~20 MB Docker</text>
+      <rect x="150" y="0" width="154" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="227" y="23" text-anchor="middle">~20 MB Docker</text>
 
-      <rect x="358" y="0" width="186" height="36" rx="18" fill="#E8DCCB"/>
-      <text x="451" y="23" text-anchor="middle">Samsung The Frame</text>
+      <rect x="318" y="0" width="186" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="411" y="23" text-anchor="middle">Samsung The Frame</text>
     </g>
   </g>
 </svg>

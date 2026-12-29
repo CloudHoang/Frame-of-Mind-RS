@@ -8,7 +8,10 @@
 
 > **Standalone · Rust-powered · Single-Container Docker**
 >
-> Automatically selects and displays a daily 4K (`3840×2160`) artwork or personal photo on **Samsung The Frame TVs (Art Mode)** — completely rebuilt in **Rust with an embedded Web UI**, running independently in a **single ultra-light Docker container (~15–25 MB)** with **no Home Assistant or SmartThings Cloud required**.
+> Automatically selects and displays a daily 4K (`3840×2160`) artwork or personal photo on **Samsung The Frame TVs (Art Mode)** — completely rebuilt in **Rust with an embedded Web UI**, running independently in a **single ultra-light Docker container (~15–25 MB)**.
+
+> [!TIP]
+> **Want Home Assistant / HACS integration?** Please support and use the original **[Frame of Mind](https://github.com/fjwillemsen/frame-of-mind)** repository by **fjwillemsen**.
 
 ---
 
@@ -16,7 +19,7 @@
 
 Built from the ground up on the concept and artwork catalog of [Frame of Mind](https://github.com/fjwillemsen/frame-of-mind), this edition focuses on three goals:
 
-- **Truly Standalone (No Home Assistant)**: No HA installation, no HACS, no SmartThings Cloud, and no external tokens. Communicates directly with Samsung The Frame TVs over your local network (`WSS:8002` + Art Mode API).
+- **Truly Standalone**: Self-contained service that communicates directly with Samsung The Frame TVs over your local network (`WSS:8002` + Art Mode API) without requiring external smart-home hubs or cloud tokens.
 - **Rebuilt in Rust for Efficiency**: A single static Rust binary with an embedded Preact Web UI (`~28 kB` gzipped). The Docker image is only `~15–25 MB` and idles at `~10–20 MB` RAM — ideal for **Armbian Android Boxes (`linux/arm64`)**, **Raspberry Pi**, and `linux/amd64` servers or NAS devices.
 - **One-Minute Docker Setup**: Start with a single `docker compose up -d`. All state is stored cleanly inside `/data` as atomic crash-safe JSON files designed to survive sudden power loss.
 
