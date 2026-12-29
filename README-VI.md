@@ -51,12 +51,14 @@ Phiên bản này được xây dựng lại từ đầu dựa trên ý tưởng
 
 ## Cài đặt nhanh với Docker Compose
 
+Image đa kiến trúc (`linux/amd64` cho PC/NAS x86_64 và `linux/arm64` cho Armbian/Raspberry Pi) được build sẵn trên **GitHub Container Registry** — tải về chạy ngay trong vài giây, không cần biên dịch Rust trên máy.
+
 ### 1. Khởi chạy
 
 ```bash
 git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
 cd frame-of-mind-rs
-docker compose up -d --build
+docker compose up -d
 ```
 
 Sau khi container khởi chạy, mở trình duyệt tại:
@@ -70,8 +72,9 @@ http://<IP-máy-chủ>:8080
 ```yaml
 services:
   frame-of-mind-rs:
-    build: .
-    image: frame-of-mind-rs:latest
+    image: ghcr.io/cloudhoang/frame-of-mind-rs:latest
+    # Bỏ comment dòng dưới nếu muốn tự build từ mã nguồn trên máy:
+    # build: .
     container_name: frame-of-mind-rs
     restart: unless-stopped
     # Khuyên dùng host network để SSDP quét TV trên LAN,

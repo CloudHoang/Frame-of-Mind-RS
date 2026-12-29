@@ -51,12 +51,14 @@ Built from the ground up on the concept and artwork catalog of [Frame of Mind](h
 
 ## Quick Start with Docker Compose
 
+Pre-built multi-arch images (`linux/amd64` for x86_64 PC/NAS and `linux/arm64` for Armbian/Raspberry Pi) are published to **GitHub Container Registry** — no local Rust compilation required.
+
 ### 1. Run the container
 
 ```bash
 git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
 cd frame-of-mind-rs
-docker compose up -d --build
+docker compose up -d
 ```
 
 Open your browser at:
@@ -70,8 +72,9 @@ http://<your-host-ip>:8080
 ```yaml
 services:
   frame-of-mind-rs:
-    build: .
-    image: frame-of-mind-rs:latest
+    image: ghcr.io/cloudhoang/frame-of-mind-rs:latest
+    # Uncomment to build locally from source instead:
+    # build: .
     container_name: frame-of-mind-rs
     restart: unless-stopped
     # Host networking enables SSDP LAN discovery, direct D2D TCP artwork uploads,

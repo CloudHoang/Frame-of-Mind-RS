@@ -1,10 +1,13 @@
 services:
   frame-of-mind-rs:
-    build: .
-    image: frame-of-mind-rs:latest
+    # Pre-built multi-arch image (linux/amd64 for x86_64 PC/NAS + linux/arm64 for Armbian/RPi)
+    image: ghcr.io/cloudhoang/frame-of-mind-rs:latest
+    # Uncomment the line below if you want to build locally from source instead:
+    # build: .
     container_name: frame-of-mind-rs
     restart: unless-stopped
-    # Host networking enables SSDP LAN discovery & direct D2D TCP upload to Samsung The Frame TVs.
+    # Host networking enables SSDP LAN discovery, direct D2D TCP upload,
+    # and Wake-on-LAN broadcasts to Samsung The Frame TVs.
     # If you prefer bridge mode, remove network_mode and uncomment ports below (enter TV IP manually).
     network_mode: host
     # ports:

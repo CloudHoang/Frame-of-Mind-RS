@@ -19,10 +19,12 @@ This guide covers installing, networking, securing, notifying, backing up, and t
 
 ## 2. Installing with Docker Compose (Recommended)
 
+Pre-built multi-arch images (`linux/amd64` + `linux/arm64`) are published at `ghcr.io/cloudhoang/frame-of-mind-rs:latest`:
+
 ```bash
 git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
 cd frame-of-mind-rs
-docker compose up -d --build
+docker compose up -d
 ```
 
 Verify the container is running and `healthy`:
@@ -37,8 +39,6 @@ Open your browser at `http://<host-ip>:8080`.
 ### Quick Run with `docker run` (without Compose)
 
 ```bash
-docker build -t frame-of-mind-rs:latest .
-
 docker run -d \
   --name frame-of-mind-rs \
   --restart unless-stopped \
@@ -47,7 +47,7 @@ docker run -d \
   -e PORT=8080 \
   -e DATA_DIR=/data \
   -v "$(pwd)/data:/data" \
-  frame-of-mind-rs:latest
+  ghcr.io/cloudhoang/frame-of-mind-rs:latest
 ```
 
 ---
@@ -150,8 +150,8 @@ To serve the 261 curated artworks from local storage (see [tools/README.md](../t
 ### Updating
 
 ```bash
-git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
 ### Backup & Restore

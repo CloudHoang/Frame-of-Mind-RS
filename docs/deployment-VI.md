@@ -19,10 +19,12 @@ Tài liệu này hướng dẫn chi tiết cách cài đặt, cấu hình mạng
 
 ## 2. Cài đặt bằng Docker Compose (Khuyên dùng)
 
+Image đa kiến trúc build sẵn (`linux/amd64` + `linux/arm64`) được phát hành tại `ghcr.io/cloudhoang/frame-of-mind-rs:latest`:
+
 ```bash
 git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
 cd frame-of-mind-rs
-docker compose up -d --build
+docker compose up -d
 ```
 
 Kiểm tra container đang chạy khỏe mạnh (`healthy`):
@@ -37,8 +39,6 @@ Mở trình duyệt truy cập: `http://<IP-thiết-bị>:8080`.
 ### Chạy nhanh bằng `docker run` (không dùng Compose)
 
 ```bash
-docker build -t frame-of-mind-rs:latest .
-
 docker run -d \
   --name frame-of-mind-rs \
   --restart unless-stopped \
@@ -47,7 +47,7 @@ docker run -d \
   -e PORT=8080 \
   -e DATA_DIR=/data \
   -v "$(pwd)/data:/data" \
-  frame-of-mind-rs:latest
+  ghcr.io/cloudhoang/frame-of-mind-rs:latest
 ```
 
 ---
@@ -150,8 +150,8 @@ Nếu bạn muốn tự xuất bản bộ 261 tác phẩm gốc lên ổ đĩa c
 ### Cập nhật phiên bản mới
 
 ```bash
-git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
 ### Sao lưu & Khôi phục
