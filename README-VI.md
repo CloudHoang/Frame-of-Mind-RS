@@ -41,6 +41,14 @@ Phiên bản này được xây dựng lại từ đầu dựa trên ý tưởng
 
 ---
 
+## Giao diện Web UI
+
+<p align="center">
+  <img src="docs/screenshots/gallery-dark.jpg" alt="Giao diện Frame of Mind RS (Dark Mode)" width="100%" />
+</p>
+
+---
+
 ## Cài đặt nhanh với Docker Compose
 
 ### 1. Khởi chạy

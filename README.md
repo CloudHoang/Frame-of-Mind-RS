@@ -41,6 +41,14 @@ Built from the ground up on the concept and artwork catalog of [Frame of Mind](h
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/gallery-dark.jpg" alt="Frame of Mind RS Web UI (Dark Mode)" width="100%" />
+</p>
+
+---
+
 ## Quick Start with Docker Compose
 
 ### 1. Run the container
