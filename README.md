@@ -54,8 +54,8 @@ Built from the ground up on the concept and artwork catalog of [Frame of Mind](h
 ### 1. Run the container
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git your-frame
-cd your-frame
+git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
+cd frame-of-mind-rs
 docker compose up -d --build
 ```
 
@@ -69,10 +69,10 @@ http://<your-host-ip>:8080
 
 ```yaml
 services:
-  your-frame:
+  frame-of-mind-rs:
     build: .
-    image: your-frame:latest
-    container_name: your-frame
+    image: frame-of-mind-rs:latest
+    container_name: frame-of-mind-rs
     restart: unless-stopped
     # Host networking enables SSDP LAN discovery, direct D2D TCP artwork uploads,
     # and Wake-on-LAN broadcasts to Samsung The Frame TVs.
@@ -83,7 +83,7 @@ services:
       - DATA_DIR=/data
       # Optional: set a password to protect the Web UI
       # - AUTH_PASSWORD=your-secret-password
-      - RUST_LOG=your_frame=info,tower_http=warn
+      - RUST_LOG=frame_of_mind_rs=info,tower_http=warn
     volumes:
       - ./data:/data
       # Optional: mount a self-hosted local catalog directory
@@ -98,7 +98,7 @@ services:
 | `DATA_DIR` | `/data` | Directory storing `config.json`, `tvs/*.json`, `personal/`, and `cache/` |
 | `TZ` | `Asia/Ho_Chi_Minh` | Timezone used for daily rotation, power schedules, and occasions |
 | `AUTH_PASSWORD` | *(empty)* | When set, enables password login to protect the Web UI |
-| `RUST_LOG` | `your_frame=info,tower_http=warn` | Log level filter (use `your_frame=debug` to inspect Samsung WebSocket frames) |
+| `RUST_LOG` | `frame_of_mind_rs=info,tower_http=warn` | Log level filter (use `frame_of_mind_rs=debug` to inspect Samsung WebSocket frames) |
 
 > **Docker Networking Note**: `network_mode: host` is enabled by default so **SSDP LAN discovery**, **D2D TCP/TLS** image uploads, and **Wake-on-LAN** packets work reliably on your LAN. If you prefer `bridge` mode, see the [Deployment & Operations Guide](docs/deployment.md).
 
@@ -145,7 +145,7 @@ cargo clippy --all-targets -- -D warnings
 DATA_DIR=./data PORT=8080 cargo run
 
 # 5. Build multi-arch Docker image (AMD64 + ARM64 for Armbian / Raspberry Pi)
-docker buildx build --platform linux/amd64,linux/arm64 -t your-frame:latest .
+docker buildx build --platform linux/amd64,linux/arm64 -t frame-of-mind-rs:latest .
 ```
 
 ## Repository Layout

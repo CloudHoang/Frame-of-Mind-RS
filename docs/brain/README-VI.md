@@ -1,4 +1,4 @@
-# Project Brain — Frame of Mind RS (`your-frame`)
+# Project Brain — Frame of Mind RS (`frame-of-mind-rs`)
 
 [English](README.md) | **Tiếng Việt**
 

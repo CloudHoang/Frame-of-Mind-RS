@@ -54,8 +54,8 @@ Phiên bản này được xây dựng lại từ đầu dựa trên ý tưởng
 ### 1. Khởi chạy
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git your-frame
-cd your-frame
+git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
+cd frame-of-mind-rs
 docker compose up -d --build
 ```
 
@@ -69,10 +69,10 @@ http://<IP-máy-chủ>:8080
 
 ```yaml
 services:
-  your-frame:
+  frame-of-mind-rs:
     build: .
-    image: your-frame:latest
-    container_name: your-frame
+    image: frame-of-mind-rs:latest
+    container_name: frame-of-mind-rs
     restart: unless-stopped
     # Khuyên dùng host network để SSDP quét TV trên LAN,
     # D2D TCP upload ảnh và Wake-on-LAN hoạt động ổn định nhất.
@@ -83,7 +83,7 @@ services:
       - DATA_DIR=/data
       # Tùy chọn: đặt mật khẩu bảo vệ Web UI
       # - AUTH_PASSWORD=mat-khau-cua-ban
-      - RUST_LOG=your_frame=info,tower_http=warn
+      - RUST_LOG=frame_of_mind_rs=info,tower_http=warn
     volumes:
       - ./data:/data
       # Tùy chọn: gắn thư mục catalog tự xuất bản (self-host)
@@ -98,7 +98,7 @@ services:
 | `DATA_DIR` | `/data` | Thư mục lưu `config.json`, `tvs/*.json`, `personal/`, `cache/` |
 | `TZ` | `Asia/Ho_Chi_Minh` | Múi giờ để tính giờ đổi tranh, lịch tắt/bật TV và ngày lễ |
 | `AUTH_PASSWORD` | *(trống)* | Nếu đặt, tự động bật màn hình đăng nhập bảo vệ Web UI |
-| `RUST_LOG` | `your_frame=info,tower_http=warn` | Mức log (đặt `your_frame=debug` để xem chi tiết gói WebSocket với TV) |
+| `RUST_LOG` | `frame_of_mind_rs=info,tower_http=warn` | Mức log (đặt `frame_of_mind_rs=debug` để xem chi tiết gói WebSocket với TV) |
 
 > **Lưu ý về mạng Docker**: `network_mode: host` được bật mặc định để **SSDP LAN Discovery**, kết nối **D2D TCP** upload ảnh lên TV và gói tin **Wake-on-LAN** hoạt động trực tiếp trong mạng LAN. Nếu bạn muốn dùng `bridge` mode, hãy xem [Hướng dẫn triển khai & vận hành](docs/deployment-VI.md).
 
@@ -145,7 +145,7 @@ cargo clippy --all-targets -- -D warnings
 DATA_DIR=./data PORT=8080 cargo run
 
 # 5. Build Docker multi-arch (AMD64 + ARM64 cho Armbian / Raspberry Pi)
-docker buildx build --platform linux/amd64,linux/arm64 -t your-frame:latest .
+docker buildx build --platform linux/amd64,linux/arm64 -t frame-of-mind-rs:latest .
 ```
 
 ## Cấu trúc thư mục

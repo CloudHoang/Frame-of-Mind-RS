@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](deployment-VI.md)
 
-This guide covers installing, networking, securing, notifying, backing up, and troubleshooting **Frame of Mind RS** (`your-frame`) on **Armbian (ARM64 Android Boxes)**, **Raspberry Pi**, and **Linux/NAS AMD64** hosts.
+This guide covers installing, networking, securing, notifying, backing up, and troubleshooting **Frame of Mind RS** (`frame-of-mind-rs`) on **Armbian (ARM64 Android Boxes)**, **Raspberry Pi**, and **Linux/NAS AMD64** hosts.
 
 ---
 
@@ -20,8 +20,8 @@ This guide covers installing, networking, securing, notifying, backing up, and t
 ## 2. Installing with Docker Compose (Recommended)
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git your-frame
-cd your-frame
+git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
+cd frame-of-mind-rs
 docker compose up -d --build
 ```
 
@@ -29,7 +29,7 @@ Verify the container is running and `healthy`:
 
 ```bash
 docker compose ps
-docker compose logs -f your-frame
+docker compose logs -f frame-of-mind-rs
 ```
 
 Open your browser at `http://<host-ip>:8080`.
@@ -37,17 +37,17 @@ Open your browser at `http://<host-ip>:8080`.
 ### Quick Run with `docker run` (without Compose)
 
 ```bash
-docker build -t your-frame:latest .
+docker build -t frame-of-mind-rs:latest .
 
 docker run -d \
-  --name your-frame \
+  --name frame-of-mind-rs \
   --restart unless-stopped \
   --network host \
   -e TZ=Asia/Ho_Chi_Minh \
   -e PORT=8080 \
   -e DATA_DIR=/data \
   -v "$(pwd)/data:/data" \
-  your-frame:latest
+  frame-of-mind-rs:latest
 ```
 
 ---
@@ -160,10 +160,10 @@ All TV configurations, pairing tokens, history, favorites, and personal photos l
 
 ```bash
 # Backup (excluding cache keeps the archive small)
-tar --exclude='data/cache' -czf your-frame-backup-$(date +%F).tar.gz data/
+tar --exclude='data/cache' -czf frame-of-mind-rs-backup-$(date +%F).tar.gz data/
 
 # Restore
-tar -xzf your-frame-backup-YYYY-MM-DD.tar.gz
+tar -xzf frame-of-mind-rs-backup-YYYY-MM-DD.tar.gz
 docker compose restart
 ```
 
@@ -175,6 +175,6 @@ docker compose restart
 |---|---|
 | **LAN Scan finds no TVs** | Make sure the TV is powered on (not unplugged) and `docker-compose.yml` uses `network_mode: host`. Across VLANs, enter the TV's static IP manually. |
 | **Pairing rejected or timed out** | Watch the TV screen and click **Allow** within 30 seconds. Check *Settings → General → External Device Manager → Device Connection Manager* on the TV to clear previously denied devices. |
-| **Artwork upload fails on 2022+ or 2018–2021 models** | Switch `API Mode` from `Auto` to `V4` (2022+) or `Legacy` (2018–2021). Set `RUST_LOG=your_frame=debug` and inspect `docker compose logs -f`. |
+| **Artwork upload fails on 2022+ or 2018–2021 models** | Switch `API Mode` from `Auto` to `V4` (2022+) or `Legacy` (2018–2021). Set `RUST_LOG=frame_of_mind_rs=debug` and inspect `docker compose logs -f`. |
 | **Wake-on-LAN does not wake the TV** | Verify the MAC address, enable *Power On with Mobile* on the TV, and ensure the container runs with `network_mode: host`. |
 | **Rotation time or occasions are off by hours** | Check `TZ` in `docker-compose.yml` (e.g., `TZ=Asia/Ho_Chi_Minh`) and recreate with `docker compose up -d`. |

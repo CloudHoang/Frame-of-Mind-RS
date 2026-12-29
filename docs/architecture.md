@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](architecture-VI.md)
 
-This document describes the architecture of **Frame of Mind RS** (`your-frame`), the standalone **Rust + Embedded Preact Docker** edition replacing the legacy Python / Home Assistant (HACS) integration.
+This document describes the architecture of **Frame of Mind RS** (`frame-of-mind-rs`), the standalone **Rust + Embedded Preact Docker** edition replacing the legacy Python / Home Assistant (HACS) integration.
 
 ---
 

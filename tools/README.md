@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](README-VI.md)
 
-Command-line tools for validating, analyzing, and publishing the curated artwork catalog for **Frame of Mind RS** (`your-frame`).
+Command-line tools for validating, analyzing, and publishing the curated artwork catalog for **Frame of Mind RS** (`frame-of-mind-rs`).
 
 ```sh
 uv run --project tools fom validate          # check every catalog YAML file against the schema

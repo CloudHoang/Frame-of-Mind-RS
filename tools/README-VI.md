@@ -2,7 +2,7 @@
 
 [English](README.md) | **Tiếng Việt**
 
-Công cụ dòng lệnh (CLI) để kiểm tra, phân tích và xuất bản kho tác phẩm gốc cho **Frame of Mind RS** (`your-frame`).
+Công cụ dòng lệnh (CLI) để kiểm tra, phân tích và xuất bản kho tác phẩm gốc cho **Frame of Mind RS** (`frame-of-mind-rs`).
 
 ```sh
 uv run --project tools fom validate          # kiểm tra toàn bộ file YAML catalog theo schema

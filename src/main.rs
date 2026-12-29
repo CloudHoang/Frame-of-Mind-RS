@@ -3,17 +3,17 @@ use std::sync::Arc;
 
 use anyhow::Result;
 use tracing_subscriber::EnvFilter;
-use your_frame::config::DataPaths;
-use your_frame::manager::AppManager;
-use your_frame::tv::samsung_frame::SamsungFrameDriver;
-use your_frame::web::build_router;
+use frame_of_mind_rs::config::DataPaths;
+use frame_of_mind_rs::manager::AppManager;
+use frame_of_mind_rs::tv::samsung_frame::SamsungFrameDriver;
+use frame_of_mind_rs::web::build_router;
 
 #[tokio::main]
 async fn main() -> Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| EnvFilter::new("your_frame=info,tower_http=warn")),
+                .unwrap_or_else(|_| EnvFilter::new("frame_of_mind_rs=info,tower_http=warn")),
         )
         .init();
 

@@ -21,7 +21,7 @@ impl CatalogSource {
     pub fn new(location: impl Into<String>) -> Self {
         let client = Client::builder()
             .timeout(Duration::from_secs(120))
-            .user_agent("your-frame/0.1")
+            .user_agent("frame-of-mind-rs/0.1")
             .build()
             .expect("http client");
         Self {

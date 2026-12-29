@@ -25,11 +25,11 @@ RUN touch src/main.rs src/lib.rs && cargo build --release
 FROM alpine:3.21
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
-COPY --from=rust-builder /src/target/release/your-frame /usr/local/bin/your-frame
+COPY --from=rust-builder /src/target/release/frame-of-mind-rs /usr/local/bin/frame-of-mind-rs
 
 ENV DATA_DIR=/data \
     PORT=8080 \
-    RUST_LOG=your_frame=info,tower_http=warn
+    RUST_LOG=frame_of_mind_rs=info,tower_http=warn
 
 VOLUME ["/data"]
 EXPOSE 8080
@@ -37,4 +37,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD wget -qO- http://127.0.0.1:${PORT}/api/health >/dev/null || exit 1
 
-ENTRYPOINT ["/usr/local/bin/your-frame"]
+ENTRYPOINT ["/usr/local/bin/frame-of-mind-rs"]

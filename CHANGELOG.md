@@ -4,7 +4,7 @@
 
 ## [0.1.0] - 2026-12-29
 
-Initial release of **Frame of Mind RS** (package `your-frame`) — completely rewritten in **Rust + Embedded Preact Web UI**, running as a standalone single-container Docker service for **Armbian (`linux/arm64`)** and **`linux/amd64`**, with zero Home Assistant dependencies.
+Initial release of **Frame of Mind RS** (package `frame-of-mind-rs`) — completely rewritten in **Rust + Embedded Preact Web UI**, running as a standalone single-container Docker service for **Armbian (`linux/arm64`)** and **`linux/amd64`**, with zero Home Assistant dependencies.
 
 ### Added
 - **Single Static Rust Binary + Embedded Web UI**: Preact/TypeScript SPA embedded via `rust-embed` (`~28 kB` gzipped), `~15–25 MB` Alpine Docker image, `~10–20 MB` idle RAM.

@@ -2,7 +2,7 @@
 
 [English](architecture.md) | **Tiếng Việt**
 
-Tài liệu này mô tả kiến trúc bản **Standalone Rust + Embedded Preact Docker** (`your-frame`), thay thế hoàn toàn mô hình Python + Home Assistant / HACS trước đây.
+Tài liệu này mô tả kiến trúc bản **Standalone Rust + Embedded Preact Docker** (`frame-of-mind-rs`), thay thế hoàn toàn mô hình Python + Home Assistant / HACS trước đây.
 
 ---
 

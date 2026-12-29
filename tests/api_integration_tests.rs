@@ -7,12 +7,12 @@ use image::{Rgb, RgbImage};
 use serde_json::json;
 use tempfile::tempdir;
 use tower::ServiceExt;
-use your_frame::catalog::source::sha256_bytes;
-use your_frame::config::{atomic_write_json, DataPaths, GlobalConfig};
-use your_frame::manager::AppManager;
-use your_frame::models::TvConfig;
-use your_frame::tv::MockDisplayDriver;
-use your_frame::web::build_router;
+use frame_of_mind_rs::catalog::source::sha256_bytes;
+use frame_of_mind_rs::config::{atomic_write_json, DataPaths, GlobalConfig};
+use frame_of_mind_rs::manager::AppManager;
+use frame_of_mind_rs::models::TvConfig;
+use frame_of_mind_rs::tv::MockDisplayDriver;
+use frame_of_mind_rs::web::build_router;
 
 fn create_local_catalog(dir: &std::path::Path, count: usize) {
     let images_dir = dir.join("images");
@@ -253,7 +253,7 @@ async fn test_optional_password_auth() {
 #[tokio::test]
 async fn test_power_off_schedule_logic_and_enforcement() {
     use chrono::NaiveDate;
-    use your_frame::models::PowerSchedule;
+    use frame_of_mind_rs::models::PowerSchedule;
 
     // 1. Overnight schedule 23:00 -> 07:00 on Mon..Fri (1..=5)
     let sched = PowerSchedule {

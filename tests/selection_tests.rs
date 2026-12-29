@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet};
 use chrono::{Duration, NaiveDate};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
-use your_frame::core::selection::{
+use frame_of_mind_rs::core::selection::{
     candidates, choose, everyday_count, occasions_on, palette_matches, season_for, too_few_works,
     Palette, Preference, Selection, Settings, Work,
 };
@@ -54,7 +54,7 @@ fn run_counts(
     counts
 }
 
-fn ids(pool: &your_frame::core::selection::Pool) -> HashSet<String> {
+fn ids(pool: &frame_of_mind_rs::core::selection::Pool) -> HashSet<String> {
     pool.works.iter().map(|w| w.id.clone()).collect()
 }
 

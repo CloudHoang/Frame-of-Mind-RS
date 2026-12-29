@@ -1,15 +1,15 @@
 [package]
-name = "your-frame"
+name = "frame-of-mind-rs"
 version = "0.1.0"
 edition = "2021"
 description = "Frame of Mind RS — Standalone Rust art server for Samsung The Frame TVs"
 
 [lib]
-name = "your_frame"
+name = "frame_of_mind_rs"
 path = "src/lib.rs"
 
 [[bin]]
-name = "your-frame"
+name = "frame-of-mind-rs"
 path = "src/main.rs"
 
 [dependencies]

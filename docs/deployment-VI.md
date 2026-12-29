@@ -2,7 +2,7 @@
 
 [English](deployment.md) | **Tiếng Việt**
 
-Tài liệu này hướng dẫn chi tiết cách cài đặt, cấu hình mạng, bảo mật, thông báo và xử lý sự cố cho **Frame of Mind RS** (`your-frame`) trên **Armbian (Android Box ARM64)**, **Raspberry Pi**, và **Linux/NAS AMD64**.
+Tài liệu này hướng dẫn chi tiết cách cài đặt, cấu hình mạng, bảo mật, thông báo và xử lý sự cố cho **Frame of Mind RS** (`frame-of-mind-rs`) trên **Armbian (Android Box ARM64)**, **Raspberry Pi**, và **Linux/NAS AMD64**.
 
 ---
 
@@ -20,8 +20,8 @@ Tài liệu này hướng dẫn chi tiết cách cài đặt, cấu hình mạng
 ## 2. Cài đặt bằng Docker Compose (Khuyên dùng)
 
 ```bash
-git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git your-frame
-cd your-frame
+git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git frame-of-mind-rs
+cd frame-of-mind-rs
 docker compose up -d --build
 ```
 
@@ -29,7 +29,7 @@ Kiểm tra container đang chạy khỏe mạnh (`healthy`):
 
 ```bash
 docker compose ps
-docker compose logs -f your-frame
+docker compose logs -f frame-of-mind-rs
 ```
 
 Mở trình duyệt truy cập: `http://<IP-thiết-bị>:8080`.
@@ -37,17 +37,17 @@ Mở trình duyệt truy cập: `http://<IP-thiết-bị>:8080`.
 ### Chạy nhanh bằng `docker run` (không dùng Compose)
 
 ```bash
-docker build -t your-frame:latest .
+docker build -t frame-of-mind-rs:latest .
 
 docker run -d \
-  --name your-frame \
+  --name frame-of-mind-rs \
   --restart unless-stopped \
   --network host \
   -e TZ=Asia/Ho_Chi_Minh \
   -e PORT=8080 \
   -e DATA_DIR=/data \
   -v "$(pwd)/data:/data" \
-  your-frame:latest
+  frame-of-mind-rs:latest
 ```
 
 ---
@@ -160,10 +160,10 @@ Toàn bộ cấu hình TV, token ghép nối, lịch sử, ảnh yêu thích và
 
 ```bash
 # Sao lưu (có thể bỏ qua thư mục cache để nhẹ hơn)
-tar --exclude='data/cache' -czf your-frame-backup-$(date +%F).tar.gz data/
+tar --exclude='data/cache' -czf frame-of-mind-rs-backup-$(date +%F).tar.gz data/
 
 # Khôi phục
-tar -xzf your-frame-backup-YYYY-MM-DD.tar.gz
+tar -xzf frame-of-mind-rs-backup-YYYY-MM-DD.tar.gz
 docker compose restart
 ```
 
@@ -175,6 +175,6 @@ docker compose restart
 |---|---|
 | **Không tìm thấy TV khi bấm Quét LAN** | Đảm bảo TV đang bật (không bị rút điện) và `docker-compose.yml` dùng `network_mode: host`. Nếu khác VLAN, hãy nhập IP tĩnh của TV thủ công. |
 | **Ghép nối (Pair) bị từ chối hoặc timeout** | Kiểm tra màn hình TV để bấm **Allow** trong vòng 30 giây. Vào *Settings → General → External Device Manager → Device Connection Manager* trên TV để xóa các thiết bị cũ bị từ chối. |
-| **Upload ảnh thất bại trên TV đời 2022+ hoặc 2018–2021** | Thử đổi `API Mode` từ `Auto` sang `V4` (TV 2022+) hoặc `Legacy` (TV 2018–2021). Bật `RUST_LOG=your_frame=debug` và xem `docker compose logs -f`. |
+| **Upload ảnh thất bại trên TV đời 2022+ hoặc 2018–2021** | Thử đổi `API Mode` từ `Auto` sang `V4` (TV 2022+) hoặc `Legacy` (TV 2018–2021). Bật `RUST_LOG=frame_of_mind_rs=debug` và xem `docker compose logs -f`. |
 | **Wake-on-LAN không bật được TV** | Kiểm tra lại địa chỉ MAC, bật *Power On with Mobile* trên TV, và xác nhận container đang chạy ở `network_mode: host`. |
 | **Giờ đổi tranh hoặc ngày lễ bị lệch** | Kiểm tra biến môi trường `TZ=Asia/Ho_Chi_Minh` trong `docker-compose.yml` rồi chạy lại `docker compose up -d`. |
