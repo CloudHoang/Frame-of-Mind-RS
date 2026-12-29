@@ -53,7 +53,7 @@ pub async fn send_test(cfg: &NotificationConfig) -> Result<String> {
     let client = Client::builder().timeout(Duration::from_secs(15)).build()?;
     let mut req = client.post(url).json(&json!({
         "event": "test",
-        "message": "Frame of Mind standalone webhook test"
+        "message": "Frame of Mind RS webhook test"
     }));
     if !cfg.webhook_secret.trim().is_empty() {
         req = req.header("X-Webhook-Secret", cfg.webhook_secret.trim());

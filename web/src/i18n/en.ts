@@ -2,7 +2,7 @@ import type { TranslationDict } from './vi';
 
 export const en: TranslationDict = {
   app: {
-    title: 'Frame of Mind',
+    title: 'Frame of Mind RS',
     subtitle: 'Standalone gallery for Samsung Frame',
   },
   nav: {
@@ -15,7 +15,7 @@ export const en: TranslationDict = {
     noTv: 'No TV',
   },
   auth: {
-    title: 'Sign in to Frame of Mind',
+    title: 'Sign in to Frame of Mind RS',
     subtitle: 'Enter password to access your gallery',
     passwordPlaceholder: 'Password',
     submit: 'Sign in',

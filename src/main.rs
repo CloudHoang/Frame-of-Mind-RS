@@ -30,7 +30,7 @@ async fn main() -> Result<()> {
 
     let app = build_router(mgr);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
-    tracing::info!(%addr, data_dir = %data_dir, "Frame of Mind standalone listening");
+    tracing::info!(%addr, data_dir = %data_dir, "Frame of Mind RS listening");
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
     axum::serve(listener, app).await?;

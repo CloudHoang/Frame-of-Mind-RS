@@ -75,7 +75,7 @@ pub fn owm_id_to_condition(id: u16) -> Option<&'static str> {
     }
 }
 
-/// Turn a daily forecast into a set of Frame of Mind weather tags.
+/// Turn a daily forecast into a set of Frame of Mind RS weather tags.
 pub fn weather_types(
     day: &DailyForecast,
     temperature_unit: Option<&str>,

@@ -23,7 +23,7 @@ use crate::models::{ApiMode, TvConfig};
 
 use super::{DisplayDriver, PairResult, TvStatus};
 
-const APP_NAME: &str = "Frame of Mind";
+const APP_NAME: &str = "Frame of Mind RS";
 
 /// Accept Samsung TV's self-signed TLS certificate on LAN port 8002.
 #[derive(Debug)]

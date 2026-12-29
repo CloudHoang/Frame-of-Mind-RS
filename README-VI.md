@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="docs/brand/logo.svg" alt="Frame of Mind RS" width="180" />
+  <img src="docs/brand/banner.svg" alt="Frame of Mind RS" width="100%" />
 </p>
-
-<h1 align="center">Frame of Mind RS</h1>
 
 <p align="center">
   <a href="README.md">English</a> | <strong>Tiếng Việt</strong>
@@ -99,7 +97,7 @@ services:
 
 1. Bật TV Samsung The Frame và đảm bảo TV nằm **cùng mạng LAN** với thiết bị chạy Docker.
 2. Mở Web UI → vào **Quản lý TV** → bấm **Quét TV trên LAN** (hoặc nhập IP thủ công, cổng `8002`, `API Mode: Auto`) → **Lưu**.
-3. Bấm **Ghép nối (Pair)** → trên màn hình TV sẽ hiện hộp thoại yêu cầu cấp quyền cho *Frame of Mind* → dùng remote chọn **Cho phép (Allow)**.
+3. Bấm **Ghép nối (Pair)** → trên màn hình TV sẽ hiện hộp thoại yêu cầu cấp quyền cho *Frame of Mind RS* → dùng remote chọn **Cho phép (Allow)**.
 4. Token xác thực và phiên bản Art API (`v4` hoặc `legacy`) sẽ tự động lưu vào `/data/tvs/<id>.json`.
 5. *(Tùy chọn)* Nhập địa chỉ **MAC** của TV nếu bạn muốn dùng tính năng **Lịch tắt/bật nguồn (Power Schedule)** với Wake-on-LAN.
 

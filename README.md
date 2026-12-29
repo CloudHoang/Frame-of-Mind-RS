@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="docs/brand/logo.svg" alt="Frame of Mind RS" width="180" />
+  <img src="docs/brand/banner.svg" alt="Frame of Mind RS" width="100%" />
 </p>
-
-<h1 align="center">Frame of Mind RS</h1>
 
 <p align="center">
   <strong>English</strong> | <a href="README-VI.md">Tiếng Việt</a>
@@ -99,7 +97,7 @@ services:
 
 1. Turn on your Samsung The Frame TV and verify it is on the **same LAN** as your Docker host.
 2. Open the Web UI → **TV Management** → click **Scan LAN** (or enter the IP manually, port `8002`, `API Mode: Auto`) → **Save**.
-3. Click **Pair** → an authorization prompt for *Frame of Mind* will appear on the TV screen → press **Allow** with your remote.
+3. Click **Pair** → an authorization prompt for *Frame of Mind RS* will appear on the TV screen → press **Allow** with your remote.
 4. The pairing token and detected Art API version (`v4` or `legacy`) are automatically saved to `/data/tvs/<id>.json`.
 5. *(Optional)* Enter the TV's **MAC address** if you want to use **Power Schedule** with Wake-on-LAN.
 

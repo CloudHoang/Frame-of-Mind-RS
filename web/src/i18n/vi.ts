@@ -1,6 +1,6 @@
 export const vi = {
   app: {
-    title: 'Frame of Mind',
+    title: 'Frame of Mind RS',
     subtitle: 'Phòng tranh độc lập cho Samsung Frame',
   },
   nav: {
@@ -13,7 +13,7 @@ export const vi = {
     noTv: 'Chưa có TV',
   },
   auth: {
-    title: 'Đăng nhập Frame of Mind',
+    title: 'Đăng nhập Frame of Mind RS',
     subtitle: 'Nhập mật khẩu để truy cập phòng tranh',
     passwordPlaceholder: 'Mật khẩu',
     submit: 'Đăng nhập',

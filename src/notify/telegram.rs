@@ -104,7 +104,7 @@ pub async fn send_test(cfg: &NotificationConfig) -> Result<String> {
         .post(&url)
         .json(&json!({
             "chat_id": chat_id,
-            "text": "Frame of Mind standalone: Telegram notifications are connected!"
+            "text": "Frame of Mind RS: Telegram notifications are connected!"
         }))
         .send()
         .await

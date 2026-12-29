@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Frame of Mind RS — Standalone Rust &amp; Docker Edition">
+  <defs>
+    <!-- Warm gallery wall background -->
+    <radialGradient id="wallGrad" cx="35%" cy="35%" r="80%">
+      <stop offset="0%" stop-color="#FCF9F4"/>
+      <stop offset="65%" stop-color="#F4ECE0"/>
+      <stop offset="100%" stop-color="#EAE0D0"/>
+    </radialGradient>
+
+    <!-- Walnut wood frame bezel -->
+    <linearGradient id="woodFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6B46"/>
+      <stop offset="50%" stop-color="#744B2D"/>
+      <stop offset="100%" stop-color="#52321C"/>
+    </linearGradient>
+
+    <!-- Impressionist sky -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#487BB0"/>
+      <stop offset="55%" stop-color="#8AB6DA"/>
+      <stop offset="100%" stop-color="#E9E0C6"/>
+    </linearGradient>
+
+    <!-- Golden wheat field -->
+    <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E3BA5A"/>
+      <stop offset="60%" stop-color="#CFA042"/>
+      <stop offset="100%" stop-color="#AF802A"/>
+    </linearGradient>
+
+    <!-- Rust orange pill badge -->
+    <linearGradient id="rustBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC673C"/>
+      <stop offset="100%" stop-color="#B34520"/>
+    </linearGradient>
+
+    <!-- Soft gallery drop shadow -->
+    <filter id="frameShadow" x="-10%" y="-10%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3C2818" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Clip path for inner painting -->
+    <clipPath id="artClip">
+      <rect x="98" y="102" width="388" height="216" rx="1"/>
+    </clipPath>
+  </defs>
+
+  <!-- Banner canvas -->
+  <rect x="6" y="6" width="1268" height="408" rx="28" fill="url(#wallGrad)" stroke="#E1D4C1" stroke-width="2"/>
+
+  <!-- Subtle architectural gallery accent line -->
+  <line x1="556" y1="74" x2="556" y2="346" stroke="#DFD2BE" stroke-width="1.5"/>
+
+  <!-- LEFT SIDE: Samsung The Frame TV (16:9 walnut frame + impressionist landscape) -->
+  <g filter="url(#frameShadow)">
+    <rect x="70" y="76" width="444" height="268" rx="6" fill="url(#woodFrame)"/>
+    <rect x="81" y="87" width="422" height="246" rx="2" fill="#FAF5ED" stroke="#472B17" stroke-width="1"/>
+  </g>
+
+  <g clip-path="url(#artClip)">
+    <!-- Sky -->
+    <rect x="98" y="102" width="388" height="216" fill="url(#skyGrad)"/>
+
+    <!-- Painterly clouds -->
+    <path d="M 92,150 C 134,116 178,120 210,145 C 242,170 282,162 316,138 C 352,114 398,118 438,144 C 460,158 476,156 492,146 L 492,212 L 92,212 Z"
+          fill="#F5EFDC" opacity="0.74"/>
+    <path d="M 114,132 C 142,114 172,122 192,138 C 210,150 234,148 252,132"
+          fill="none" stroke="#FFFDF6" stroke-width="6" stroke-linecap="round" opacity="0.76"/>
+    <path d="M 272,128 C 300,112 334,116 362,134"
+          fill="none" stroke="#FFFDF6" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Sun & halo -->
+    <circle cx="370" cy="146" r="30" fill="#FBE58B" opacity="0.35"/>
+    <circle cx="370" cy="146" r="19" fill="#F7D358"/>
+    <circle cx="370" cy="146" r="11" fill="#FFF4B5"/>
+
+    <!-- Distant hills -->
+    <path d="M 94,240 Q 174,198 258,222 T 408,212 T 490,228 L 490,270 L 94,270 Z" fill="#5D7FA6"/>
+    <path d="M 94,250 Q 192,216 286,238 T 490,236 L 490,282 L 94,282 Z" fill="#46698F"/>
+
+    <!-- Golden wheat field -->
+    <path d="M 94,258 Q 204,238 316,256 T 490,250 L 490,322 L 94,322 Z" fill="url(#fieldGrad)"/>
+    <g stroke="#F0CC6E" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
+      <line x1="118" y1="284" x2="162" y2="279"/>
+      <line x1="184" y1="292" x2="232" y2="288"/>
+      <line x1="256" y1="276" x2="302" y2="274"/>
+      <line x1="318" y1="296" x2="368" y2="291"/>
+      <line x1="140" y1="305" x2="194" y2="302"/>
+      <line x1="386" y1="282" x2="434" y2="278"/>
+    </g>
+
+    <!-- Distant farmhouse -->
+    <rect x="284" y="236" width="32" height="17" fill="#EFE4CE"/>
+    <polygon points="280,236 300,224 320,236" fill="#B56E46"/>
+
+    <!-- Cypress trees -->
+    <g fill="#223E32">
+      <path d="M 418,274 C 408,240 412,194 426,160 C 438,192 444,238 436,274 Z"/>
+      <path d="M 444,276 C 436,246 441,208 452,182 C 462,210 466,248 458,276 Z" fill="#1B3228"/>
+      <path d="M 398,274 C 392,250 396,226 404,208 C 413,226 416,250 411,274 Z" fill="#2D4F3F"/>
+    </g>
+    <path d="M 370,270 Q 418,250 490,260 L 490,284 Q 420,274 370,282 Z" fill="#355742"/>
+  </g>
+  <rect x="98" y="102" width="388" height="216" fill="none" stroke="#CBBBA5" stroke-width="1"/>
+
+  <!-- RIGHT SIDE: Brand Identity -->
+  <g transform="translate(606, 0)">
+    <!-- Four minimal season/weather icons -->
+    <g transform="translate(0, 108)">
+      <!-- Sun -->
+      <g transform="translate(18, 0)" stroke="#E09F24" stroke-width="3.2" stroke-linecap="round">
+        <circle cx="0" cy="0" r="10" fill="#E6A82E" stroke="none"/>
+        <line x1="0" y1="-18" x2="0" y2="-14"/>
+        <line x1="0" y1="14" x2="0" y2="18"/>
+        <line x1="-18" y1="0" x2="-14" y2="0"/>
+        <line x1="14" y1="0" x2="18" y2="0"/>
+        <line x1="-12.7" y1="-12.7" x2="-9.9" y2="-9.9"/>
+        <line x1="9.9" y1="9.9" x2="12.7" y2="12.7"/>
+        <line x1="12.7" y1="-12.7" x2="9.9" y2="-9.9"/>
+        <line x1="-9.9" y1="9.9" x2="-12.7" y2="12.7"/>
+      </g>
+      <!-- Snowflake -->
+      <g transform="translate(74, 0)" stroke="#7594A8" stroke-width="3" stroke-linecap="round" fill="none">
+        <line x1="0" y1="-16" x2="0" y2="16"/>
+        <line x1="-13.8" y1="-8" x2="13.8" y2="8"/>
+        <line x1="13.8" y1="-8" x2="-13.8" y2="8"/>
+        <polyline points="-4,-11 0,-7 4,-11"/>
+        <polyline points="-4,11 0,7 4,11"/>
+      </g>
+      <!-- Autumn Leaf -->
+      <g transform="translate(130, 0)">
+        <path d="M 0,-17 L 4,-8 L 12,-11 L 8,-2 L 16,2 L 8,5 L 9,12 L 1.5,9 L 1.5,16 L -1.5,16 L -1.5,9 L -9,12 L -8,5 L -16,2 L -8,-2 L -12,-11 L -4,-8 Z"
+              fill="#C85E2B"/>
+      </g>
+      <!-- Rain Cloud -->
+      <g transform="translate(188, -2)">
+        <path d="M -12,7 C -17,7 -20,3.5 -20,-1 C -20,-5 -16.5,-8 -12,-8 C -11,-13 -6.5,-16.5 -1,-16.5 C 5,-16.5 10,-12 10.5,-6 C 15,-5.5 18,-2 18,2 C 18,5 15.5,7 12,7 Z"
+              fill="#7D93A1"/>
+        <circle cx="-7" cy="14" r="2.2" fill="#7D93A1"/>
+        <circle cx="0" cy="16" r="2.2" fill="#7D93A1"/>
+        <circle cx="7" cy="14" r="2.2" fill="#7D93A1"/>
+      </g>
+    </g>
+
+    <!-- Title + RS pill badge -->
+    <text x="0" y="210" fill="#231E1B" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="68" font-weight="600" letter-spacing="-1">
+      Frame <tspan font-style="italic" font-weight="400">of</tspan> Mind
+    </text>
+    <rect x="478" y="160" width="90" height="46" rx="23" fill="url(#rustBadge)"/>
+    <text x="523" y="191" text-anchor="middle" fill="#FFFFFF" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="2.2">RS</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="256" fill="#5A4B3E" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="0.4">
+      Standalone · Rust-powered · Single-Container Docker
+    </text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 290)" font-family="'Liberation Sans', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#524234">
+      <rect x="0" y="0" width="176" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="88" y="23" text-anchor="middle">No Home Assistant</text>
+
+      <rect x="190" y="0" width="154" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="267" y="23" text-anchor="middle">~20 MB Docker</text>
+
+      <rect x="358" y="0" width="186" height="36" rx="18" fill="#E8DCCB"/>
+      <text x="451" y="23" text-anchor="middle">Samsung The Frame</text>
+    </g>
+  </g>
+</svg>
