@@ -141,6 +141,17 @@ docker buildx build --platform linux/amd64,linux/arm64 -t your-frame:latest .
 - `catalog/` & `tools/` — Kho metadata 261 tác phẩm gốc và CLI `fom` để tự xuất bản catalog.
 - `docs/` — Toàn bộ tài liệu hướng dẫn cài đặt, kiến trúc, catalog và bản quyền.
 
+## Ghi nhận & Nguồn gốc (Credits)
+
+Dự án này được xây dựng dựa trên ý tưởng, thuật toán chọn tranh theo ngữ cảnh và kho metadata tác phẩm gốc của **[Frame of Mind](https://github.com/fjwillemsen/frame-of-mind)** bởi **fjwillemsen**, được viết lại hoàn toàn bằng Rust + Preact để chạy độc lập với Docker.
+
+## Tuyên bố miễn trừ trách nhiệm về bản quyền hình ảnh
+
+- Phần mềm này chỉ cung cấp công cụ kỹ thuật để hiển thị tác phẩm từ các nguồn catalog bên ngoài/cục bộ hoặc ảnh do người dùng tự tải lên TV Samsung The Frame.
+- Mặc dù kho catalog mặc định hướng tới các tác phẩm thuộc phạm vi công cộng (public domain), quy định về bản quyền tác phẩm và bản quyền ảnh chụp/bản sao có thể khác nhau tùy theo từng quốc gia và có thể thay đổi theo thời gian.
+- **Người dùng hoàn toàn tự chịu trách nhiệm** kiểm tra tình trạng bản quyền, điều khoản cấp phép và tính hợp pháp đối với mọi hình ảnh, nguồn catalog hoặc ảnh cá nhân mà mình tải về, lưu trữ, tải lên hoặc hiển thị bằng phần mềm này.
+- Nhóm phát triển **Frame of Mind RS** không đưa ra bất kỳ bảo đảm pháp lý nào đối với hình ảnh và **miễn trừ mọi trách nhiệm** trước bất kỳ khiếu nại, tranh chấp hay vi phạm bản quyền nào phát sinh từ quá trình sử dụng.
+
 ## Giấy phép
 
 - Mã nguồn: **MIT License** ([LICENSE](LICENSE))

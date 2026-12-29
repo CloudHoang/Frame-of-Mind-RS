@@ -33,10 +33,15 @@ Images are cropped to 16:9 and scaled to 3840×2160. Where it is known, the crop
 is recorded in `image.crop` in the source's pixels, so the image can be rebuilt
 from the source.
 
+## Credits
+
+**Frame of Mind RS** is based on the original **[Frame of Mind](https://github.com/fjwillemsen/frame-of-mind)** project by **fjwillemsen**.
+
 ## This repository
 
 - Code: MIT ([LICENSE](../LICENSE)).
 - Catalogue metadata and descriptions: CC0 1.0 ([catalog/LICENSE](../catalog/LICENSE)).
 
-This is not legal advice. If you republish the images, check the rules that
-apply where you live.
+## Copyright Disclaimer
+
+This document is not legal advice. Copyright and reproduction laws vary by country. Users are solely responsible for verifying the copyright status and legal compliance of any catalog images, third-party sources, or personal photos they download, host, upload, or display with this software. The maintainers assume no liability for any copyright claims or legal issues arising from the use of any images.

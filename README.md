@@ -141,6 +141,17 @@ docker buildx build --platform linux/amd64,linux/arm64 -t your-frame:latest .
 - `catalog/` & `tools/` — Metadata for the 261 curated artworks and the `fom` publishing CLI.
 - `docs/` — Deployment, architecture, catalog, and licensing documentation.
 
+## Credits & Attribution
+
+This project is based on the original concept, context-aware selection logic, and curated artwork metadata of **[Frame of Mind](https://github.com/fjwillemsen/frame-of-mind)** by **fjwillemsen**, rebuilt from scratch in Rust + Preact as a standalone Docker edition.
+
+## Copyright Disclaimer
+
+- This software only provides a technical tool for displaying artworks from external/local catalogs or user-uploaded photos on Samsung The Frame TVs.
+- Although the default catalog aims to include public-domain works, copyright laws and reproduction rights vary by jurisdiction and may change over time.
+- **Users are solely responsible** for verifying the copyright status, licensing terms, and legal compliance of any artworks, catalog sources, or personal images they download, host, upload, or display using this project.
+- The maintainers of **Frame of Mind RS** make no warranties regarding the legal status of any images and assume **no liability** for any copyright infringement, claims, or legal issues arising from the use of this software or any displayed content.
+
 ## License
 
 - Code: **MIT License** ([LICENSE](LICENSE))
