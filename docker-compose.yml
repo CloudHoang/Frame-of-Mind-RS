@@ -1,0 +1,22 @@
+services:
+  your-frame:
+    build: .
+    image: your-frame:latest
+    container_name: your-frame
+    restart: unless-stopped
+    # Host networking enables SSDP LAN discovery & direct D2D TCP upload to Samsung The Frame TVs.
+    # If you prefer bridge mode, remove network_mode and uncomment ports below (enter TV IP manually).
+    network_mode: host
+    # ports:
+    #   - "8080:8080"
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - PORT=8080
+      - DATA_DIR=/data
+      # Optional: set a password to protect the Web UI
+      # - AUTH_PASSWORD=your-secret-password
+      - RUST_LOG=your_frame=info,tower_http=warn
+    volumes:
+      - ./data:/data
+      # Optional: mount a local catalog folder if you self-host artworks
+      # - ./published:/catalog:ro

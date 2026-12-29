@@ -24,8 +24,8 @@ and on what terms (`rights.reproduction`):
 | `cc_by`, `cc_by_sa` | Licensed with attribution (and share-alike); the credit line must be shown. |
 | `unknown` | The source was not recorded. Find and record a source before publishing. |
 
-`rights.credit` holds the credit line the provider asks for. The integration
-shows it with each work.
+`rights.credit` holds the credit line the provider asks for. The Web UI shows
+it with each work.
 
 ## The crop
 

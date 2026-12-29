@@ -22,3 +22,12 @@ build/
 
 # Local publish output
 /published/
+
+# Rust & Standalone runtime
+/target/
+/data/
+
+# Web Frontend
+/web/node_modules/
+/web/dist/
+

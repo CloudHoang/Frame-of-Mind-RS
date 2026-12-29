@@ -140,8 +140,9 @@ Small figures in a landscape do not make it `people`.
 
 **Occasions.** Tag a work with an occasion (`christmas`, `new_years_eve`,
 `easter`, `kings_day`, `independence_day`, `bastille_day`, `armistice_day`,
-`ww2_remembrance`) when it is made for that day,
-such as a nativity scene or *Washington Crossing the Delaware*. It is then
+`ww2_remembrance`, `tet`, `mid_autumn`, `vn_national_day`) when it is made for
+that day, such as a nativity scene, *Washington Crossing the Delaware*, or a
+Vietnamese Lunar New Year (*Tết*) / Mid-Autumn (*Trung Thu*) scene. It is then
 shown only on that day, and never on others. Leave a merely wintry scene
 untagged: it can appear any winter day. Give each occasion several works, so
 that an occasion of more than one day, like Christmas, can show a different one

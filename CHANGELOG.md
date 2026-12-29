@@ -1,140 +1,19 @@
 # Changelog
 
-All notable changes to Frame of Mind are listed here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/).
+**English** | [Tiếng Việt](CHANGELOG-VI.md)
 
-This file covers the Home Assistant integration. Additions to the art
-catalogue are published separately and reach every installation without a
-new release.
+## [0.1.0] - 2026-12-29
 
-## [Unreleased]
-
-## [0.2.2] - 2026-12-28
+Initial release of **Frame of Mind RS** (package `your-frame`) — completely rewritten in **Rust + Embedded Preact Web UI**, running as a standalone single-container Docker service for **Armbian (`linux/arm64`)** and **`linux/amd64`**, with zero Home Assistant dependencies.
 
 ### Added
-
-- Tap a work in the *up next* or *recently shown* card to show it now, or at
-  the next change instead of a work chosen by the rules. A work chosen for
-  next is shown at the top of *up next*, and the `frame_of_mind.show_next` and
-  `frame_of_mind.clear_next` actions do the same from scripts.
-- *Up next* can expand to list every work the next change could choose, and
-  collapse again. Frame of Mind fetches the small copies of all of them.
-- An *Allow recently shown works again* button, also in the settings card,
-  that lets the works shown lately be chosen again without waiting for the
-  repeat window.
-- The Frame of Mind page has *Next artwork*, *Never show this* and *Pick an
-  artwork* below the painting.
-
-### Changed
-
-- The switches for national days name their country: *King's Day
-  (Netherlands)*, *Fourth of July (United States)* and *Bastille Day
-  (France)*. Entity IDs stay the same.
-
-### Fixed
-
-- A work picked by hand that the TV already had did not show on the
-  dashboard card, because its image was no longer in Home Assistant's cache.
-  Frame of Mind now keeps the image of the work on screen, and the card tries
-  again while an image is still on its way.
-- *Recently shown* now lists works shown on the same day in the order they
-  were shown, newest first.
-
-## [0.2.1] - 2026-12-28
-
-### Added
-
-- A Frame of Mind page in the sidebar with the painting on screen, the works
-  up next, the recently shown works and all settings. Settings → Devices &
-  services opens it for the integration, the Frame of Mind device page links to
-  it, and the integration's options say where the other settings are.
-- Three more dashboard cards: *recently shown* (the works shown lately, each
-  with a star to add it to or remove it from your favourites), *up next* (the
-  works most likely to come next, with their chances) and *settings* (every
-  setting, grouped as general, occasions, seasons and weather).
-- The catalogue now comes with a small copy of each painting, which the cards
-  show without loading the full images. When the copies cannot be fetched,
-  Frame of Mind says so once in the log and the cards show the paintings'
-  colours.
-- The Artwork sensor has a `recent` attribute with the works shown lately, and
-  each work in the Candidates sensor's `works` now has its main colours and a
-  small picture.
-
-### Changed
-
-- The settings for occasions, seasons and weather moved to three devices of
-  their own, linked to the main device, so each device's settings list stays
-  short. The season and weather selects are now called *Spring*, *Rain* and so
-  on, as their device already names the group. Existing entity IDs stay the
-  same.
-
-## [0.2.0] - 2026-12-28
-
-### Added
-
-- *Show nudity* and *Show violence* switches, both off by default. Works
-  marked with nudity or violence can now be part of the catalogue and are
-  only chosen when the matching switch is on.
-- Occasions: Christmas, New Year's Eve, King's Day, the Fourth of July,
-  Bastille Day, Armistice Day and WWII remembrance (4 and 5 May in the
-  Netherlands, 8 May elsewhere). On an occasion, its works take the place of
-  the usual choice; on other days they are left out. Each occasion has a switch; the national
-  days are on by default in their own country. *Show nudity on occasions* and
-  *Show violence on occasions* allow such content in occasion works on their day.
-- Easter, from Good Friday to Easter Monday; off by default.
-- Subjects: nature, cityscapes, still lifes and people in the foreground, each
-  with a switch. A work with any subject switched off is left out.
-- *Show religious works* (off by default) and *Show mythology* (on), which work
-  like the nudity and violence switches, and *Show religious works on
-  occasions* (on, so Christmas keeps its nativities).
-- Catalogue tiers and a *Selection* setting: *Curated* (tiers S and A),
-  *Broad* (S, A and B; the default) or *Everything* (every tier). S works, the
-  catalogue's top picks, are chosen twice as often as A; B and C works less
-  often.
-- Favourites: a *Favourite* switch for the work on screen, a star on the
-  dashboard card, and `frame_of_mind.favorite` and `frame_of_mind.unfavorite`
-  actions. A favourite is chosen like a tier S work. The catalogue's S works
-  start as favourites and can be unstarred; the choice survives new releases
-  and catalogue updates.
-- A *Palette* setting: *Warm*, *Cool*, *Light* or *Dark* makes works with that
-  mood of colour three times as likely, without leaving any out.
-- A dashboard card, *Frame of Mind*, that shows the painting with its title,
-  artist, date and description, unframed or in a modern or classical frame.
-  It is loaded with the integration, so it needs no manual resource.
-- A warning under Settings → Repairs when the settings leave fewer works than
-  the repeat window has days (and at least 20), so works would repeat sooner.
-
-### Fixed
-
-- With weather mode on and no forecast, a topical work could make the daily
-  choice fail.
-
-## [0.1.0] - 2026-12-28
-
-First release. Frame of Mind is not stable yet: entities, settings and
-behaviour may still change between 0.x versions.
-
-### Added
-
-- Daily public-domain painting on a Samsung The Frame TV, uploaded without a
-  matte through the SamsungTV Smart integration.
-- Selection by season and weather forecast, with season mode and weather mode
-  switches and Auto / Always / Never for each season and weather type.
-- Topical works, such as rainy street scenes, which only appear when their
-  weather is forecast.
-- No repeats within a configurable number of days.
-- Entities: Artwork, Artist, Description and Candidates sensors; Next artwork and Never
-  show this artwork buttons; an Artwork select to pick a work by hand; switches
-  for the daily change, season mode and weather mode.
-- Actions `frame_of_mind.show` and `frame_of_mind.hide`.
-- Blueprint for a daily notification with Skip and Never show again buttons.
-- Retry of failed uploads when the TV comes back and every 15 minutes.
-- Catalogue of 145 works with sources, licences, colours and descriptions.
-- Icon and logo for Home Assistant and the Marketplace.
-
-[Unreleased]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.2...HEAD
-[0.2.2]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.1...v0.2.2
-[0.2.1]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/fjwillemsen/ha_frame_of_mind/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/fjwillemsen/ha_frame_of_mind/releases/tag/v0.1.0
+- **Single Static Rust Binary + Embedded Web UI**: Preact/TypeScript SPA embedded via `rust-embed` (`~28 kB` gzipped), `~15–25 MB` Alpine Docker image, `~10–20 MB` idle RAM.
+- **Direct LAN Samsung The Frame Driver**: Native `WSS:8002` client with automatic Art API `v4` (2022+) and `legacy` (2018–2021) detection, D2D TCP/TLS artwork upload, and SSDP LAN discovery.
+- **Multi-TV Management**: Manage multiple TVs from one container with independent settings, history, favorites, hidden list, queued artwork, frame style (`Modern` / `Classical`), and catalog mode (`Mixed` / `PersonalOnly` / `CatalogOnly`) while sharing the 4K and thumbnail cache.
+- **Power Schedule & Wake-on-LAN**: Configurable full power-off schedules (overnight or weekday-based) with automatic Wake-on-LAN (MAC) and Art Mode recovery.
+- **Context-Aware Selection Engine**: 6-step weighted selection by season, weather, palette, subjects, content filters, anti-repeat window, and **8 original occasions + 3 Vietnamese occasions** (*Tết*, *Mid-Autumn Festival*, *Vietnam National Day 2/9*).
+- **Weather Providers**: Built-in **Open-Meteo** (default, no API key required, with city search) and optional **OpenWeatherMap**.
+- **Personal Photos**: Upload photos up to 50 MB directly from the Web UI with `3840×2160` **Fill / Fit** rendering, `480px` thumbnails, automatic **CIELAB / K-Means++** color analysis, and custom tagging.
+- **Notifications**: **Telegram Bot** (daily artwork photo + interactive *Next* / *Hide* inline buttons) and **Generic Webhook** (with optional `webhook_secret`).
+- **Security & UX**: Optional password authentication (`AUTH_PASSWORD` or Settings UI, Argon2 hashing), real-time SSE updates, bilingual EN/VI, Dark / Light / System themes, and atomic JSON storage in `/data`.
+- **Docker & CI**: Multi-arch `Dockerfile`, `docker-compose.yml`, and GitHub Actions CI workflow (`.github/workflows/build.yml`).

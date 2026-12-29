@@ -1,241 +1,147 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="custom_components/frame_of_mind/brand/dark_logo@2x.png">
-    <img alt="Frame of Mind" src="custom_components/frame_of_mind/brand/logo@2x.png" width="460">
-  </picture>
-</p>
+# Frame of Mind RS
 
-# Frame of Mind
+**English** | [Tiếng Việt](README-VI.md)
 
-A Home Assistant integration that puts a new public-domain painting on a
-Samsung The Frame TV every day, chosen to suit the season and the weather.
+> **Standalone · Rust-powered · Single-Container Docker**
+>
+> Automatically selects and displays a daily 4K (`3840×2160`) artwork or personal photo on **Samsung The Frame TVs (Art Mode)** — completely rebuilt in **Rust with an embedded Web UI**, running independently in a **single ultra-light Docker container (~15–25 MB)** with **no Home Assistant or SmartThings Cloud required**.
 
-> **Status:** early release (0.x). It works day to day, but it is not stable yet: entities, settings and behaviour may change between versions.
-> Check the [changelog](CHANGELOG.md) before updating, and please [report problems](https://github.com/fjwillemsen/ha_frame_of_mind/issues).
+---
 
-## What it does
+## Why Frame of Mind RS?
 
-- **A painting a day.** Each morning Frame of Mind picks a work from a curated
-  catalogue of 4K (3840×2160) public-domain paintings and shows it in Art Mode.
-- **Season and weather aware.** Skaters on the ice when it freezes, blossom in
-  spring, a stormy sky when a storm is forecast. Both modes can be switched off,
-  and every season and weather type can be set to *Auto*, *Always* or *Never*.
-- **Occasions.** A fitting work on Christmas, Easter, New Year's Eve, King's
-  Day, the Fourth of July, Bastille Day, Armistice Day and WWII remembrance,
-  each with its own switch.
-- **Your taste.** Switch subjects on or off (nature, cityscapes, still lifes,
-  people), choose whether to see religious works and mythology, prefer a warm,
-  cool, light or dark palette, and choose between the curated core of the
-  catalogue or a broader selection.
-- **You stay in charge.** Skip today's work, pick one by hand, star your
-  favourites so they come back more often, or pause the rotation.
-  A *Candidates* sensor lists the works the next change would choose from, with
-  each one's chance, so you can see what your settings do.
-- **Know what you're looking at.** Each work comes with its title, artist, date
-  and a short description, exposed as sensor attributes and in an optional
-  morning notification.
-- **Local.** The TV is controlled over your local network. No Samsung Art Store
-  subscription and no SmartThings cloud are needed. Images are downloaded once
-  and cached in Home Assistant.
-- **Family friendly by default.** Works that show nudity or violence are marked
-  in the catalogue and left out unless you turn on *Show nudity* or
-  *Show violence*. Religious works are left out unless you turn on
-  *Show religious works*.
-- **One page for it all.** A Frame of Mind page in the sidebar shows the
-  painting on screen, the works shown lately, the works up next with their
-  chances, and every setting.
+Built from the ground up on the concept and artwork catalog of [Frame of Mind](https://github.com/fjwillemsen/frame-of-mind), this edition focuses on three goals:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/page-dark.jpg">
-  <img alt="The Frame of Mind page: Sisley's Boulevard Héloïse, Argenteuil in a modern frame with its label, the works up next and the recently shown works below it, and the settings beside it" src="docs/screenshots/page-light.jpg">
-</picture>
+- **Truly Standalone (No Home Assistant)**: No HA installation, no HACS, no SmartThings Cloud, and no external tokens. Communicates directly with Samsung The Frame TVs over your local network (`WSS:8002` + Art Mode API).
+- **Rebuilt in Rust for Efficiency**: A single static Rust binary with an embedded Preact Web UI (`~28 kB` gzipped). The Docker image is only `~15–25 MB` and idles at `~10–20 MB` RAM — ideal for **Armbian Android Boxes (`linux/arm64`)**, **Raspberry Pi**, and `linux/amd64` servers or NAS devices.
+- **One-Minute Docker Setup**: Start with a single `docker compose up -d`. All state is stored cleanly inside `/data` as atomic crash-safe JSON files designed to survive sudden power loss.
 
-## Requirements
+---
 
-- Home Assistant 2026.12 or later
-- A Samsung The Frame TV, controlled by the
-  [SamsungTV Smart and Art Mode](https://github.com/TheFab21/ha-samsungtv-smart)
-  integration (`samsungtv_smart`, installed through the Marketplace), which provides the
-  Art Mode services. Frame of Mind is tested with version 9.20.4 of that
-  integration and a 2022 The Frame (QE55LS03B).
-- A weather entity with a daily forecast, for weather mode
+## Key Features
 
-## Installation
+- **Broad Samsung The Frame Compatibility**: Automatically detects both **newer models (2022+, Art API v4+)** and **older models (2018–2021, Legacy)**, with automatic **SSDP LAN discovery** or manual IP entry.
+- **Multi-TV Management**: Control multiple Samsung The Frame TVs from one container; each TV keeps its own settings, history, favorites, hidden list, queued artwork, frame style (**Modern / Classical**), and catalog mode while sharing a common 4K & thumbnail cache.
+- **Power Schedule & Wake-on-LAN**: Schedule full TV power-off windows (overnight or by weekday) and automatically wake the TV via **Wake-on-LAN (MAC)** back into Art Mode when the window ends.
+- **Context-Aware Artwork Selection**:
+  - Matches the current **season** (Northern/Southern hemisphere), **weather forecast** (**Open-Meteo** free by default with city search, or optional **OpenWeatherMap**), weather conflict rules, **Selection tier** (`Curated` / `Broad` / `Everything`), color palette (**Warm / Cool / Light / Dark**), subjects (**Nature / Cityscape / Still Life / People**), content filters, and anti-repeat window (`repeat_days`).
+  - Includes all **8 original occasions** plus **3 Vietnamese occasions** (*Tết* Lunar New Year, *Mid-Autumn Festival*, and *Vietnam National Day 2/9*).
+- **Personal Photo Uploads via Web UI**: Upload photos up to `50 MB` each, choose **Fill** (crop to 16:9 4K) or **Fit** (preserve full frame with border color), auto-generate `480px` thumbnails and **CIELAB / K-Means++** color profiles, add tags, and pick between **Mixed / Personal Only / Catalog Only** modes.
+- **Modern Real-Time Web UI**: Embedded Preact + TypeScript SPA with live **SSE** updates, bilingual **English / Vietnamese**, **Dark / Light / System** themes, and optional password protection (`AUTH_PASSWORD`, hashed with Argon2).
+- **Daily Interactive Notifications**:
+  - **Telegram Bot**: Sends the daily artwork image with interactive inline buttons (*Next Artwork* / *Hide Permanently*).
+  - **Generic Webhook**: Dispatches JSON payloads (with optional `webhook_secret`) for external automations.
 
-[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=fjwillemsen&repository=ha_frame_of_mind&category=integration)
-[![Set up Frame of Mind](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=frame_of_mind)
+---
 
-1. Click the first button to open Frame of Mind in your Home Assistant's
-   Marketplace, and install it. Or go to **Settings → Marketplace**, choose
-   **Add from link** and paste `https://github.com/fjwillemsen/ha_frame_of_mind`.
-   (Before Home Assistant 2026.11, the Marketplace was the separate HACS add-on.)
-2. Set it up when asked, or click the second button, or go to
-   **Settings → Devices & services → Add integration → Frame of Mind**.
-3. Choose your Frame TV, a weather entity with a daily forecast and the time
-   of the daily change. The catalogue address is filled in for you.
+## Quick Start with Docker Compose
 
-To get a notification with each new work, import the blueprint:
+### 1. Run the container
 
-[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Ffjwillemsen%2Fha_frame_of_mind%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fframe_of_mind%2Fdaily_notification.yaml)
+```bash
+git clone https://github.com/CloudHoang/Frame-of-Mind-RS.git your-frame
+cd your-frame
+docker compose up -d --build
+```
 
-See [docs/architecture.md](docs/architecture.md#controls-in-home-assistant)
-for the entities it creates.
+Open your browser at:
 
-## Dashboard cards
+```text
+http://<your-host-ip>:8080
+```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/card-dark.jpg">
-  <img alt="The Frame of Mind dashboard card showing Bierstadt's Valley of the Yosemite in a modern frame, with its title, artist, date and description beside it" src="docs/screenshots/card-light.jpg">
-</picture>
-
-*The card with* `layout: side` *and* `frame: modern`*. You see its light or dark version to match your own theme.*
-
-Frame of Mind brings its own dashboard card, loaded automatically with the
-integration. Edit a dashboard, choose **Add card** and pick **Frame of Mind**,
-or add it in YAML:
+### 2. Example `docker-compose.yml`
 
 ```yaml
-type: custom:frame-of-mind-card
-entity: sensor.frame_of_mind_artwork
-layout: stacked         # or side: the picture beside the label
-frame: none             # or modern (black frame, white mat) or classical (gilded)
-show_description: true
-show_palette: true      # a strip of the painting's main colours
-show_credit: false      # the collection and credit line
-show_favorite: true     # a star to add the work to your favourites
+services:
+  your-frame:
+    build: .
+    image: your-frame:latest
+    container_name: your-frame
+    restart: unless-stopped
+    # Host networking enables SSDP LAN discovery, direct D2D TCP artwork uploads,
+    # and Wake-on-LAN broadcasts to Samsung The Frame TVs.
+    network_mode: host
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - PORT=8080
+      - DATA_DIR=/data
+      # Optional: set a password to protect the Web UI
+      # - AUTH_PASSWORD=your-secret-password
+      - RUST_LOG=your_frame=info,tower_http=warn
+    volumes:
+      - ./data:/data
+      # Optional: mount a self-hosted local catalog directory
+      # - ./published:/catalog:ro
 ```
 
-It shows the painting, optionally hung in a modern or a classical frame, with a museum-style label: title, artist and life dates,
-date and medium, and the description. Tap the picture for the sensor's details,
-or the star to make the work a favourite: favourites are chosen twice as often.
+### 3. Environment Variables
 
-Frame of Mind also adds its own page to the sidebar, with the painting on
-screen and buttons to skip, hide or pick a work, the recently shown works, the works up next and all settings. It is
-also the page Settings → Devices & services opens for the integration. Each
-user can hide it from the sidebar in their profile.
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `8080` | HTTP port for the Web UI and REST API |
+| `DATA_DIR` | `/data` | Directory storing `config.json`, `tvs/*.json`, `personal/`, and `cache/` |
+| `TZ` | `Asia/Ho_Chi_Minh` | Timezone used for daily rotation, power schedules, and occasions |
+| `AUTH_PASSWORD` | *(empty)* | When set, enables password login to protect the Web UI |
+| `RUST_LOG` | `your_frame=info,tower_http=warn` | Log level filter (use `your_frame=debug` to inspect Samsung WebSocket frames) |
 
-Three more cards come with it, also in the card picker:
+> **Docker Networking Note**: `network_mode: host` is enabled by default so **SSDP LAN discovery**, **D2D TCP/TLS** image uploads, and **Wake-on-LAN** packets work reliably on your LAN. If you prefer `bridge` mode, see the [Deployment & Operations Guide](docs/deployment.md).
 
-```yaml
-# The works shown lately, newest first, as small pictures with the day each was shown.
-type: custom:frame-of-mind-recent-card
-entity: sensor.frame_of_mind_artwork
-count: 6                # up to 12
-show_favorite: true     # a star on each work to add it to your favourites
+---
 
-# The works most likely to be chosen at the next change, with their chances.
-type: custom:frame-of-mind-up-next-card
-entity: sensor.frame_of_mind_artwork
-count: 5
-show_rules: false       # the rules that shape the choice, such as the season
+## First-Time Samsung The Frame Pairing
 
-# Every setting in one card, under General, Occasions, Seasons and Weather.
-type: custom:frame-of-mind-settings-card
-entity: sensor.frame_of_mind_artwork
-groups: [general, occasions, seasons, weather]  # leave out the groups you don't need
+1. Turn on your Samsung The Frame TV and verify it is on the **same LAN** as your Docker host.
+2. Open the Web UI → **TV Management** → click **Scan LAN** (or enter the IP manually, port `8002`, `API Mode: Auto`) → **Save**.
+3. Click **Pair** → an authorization prompt for *Frame of Mind* will appear on the TV screen → press **Allow** with your remote.
+4. The pairing token and detected Art API version (`v4` or `legacy`) are automatically saved to `/data/tvs/<id>.json`.
+5. *(Optional)* Enter the TV's **MAC address** if you want to use **Power Schedule** with Wake-on-LAN.
+
+---
+
+## Documentation
+
+| Guide | Description |
+|---|---|
+| [Deployment & Operations (`docs/deployment.md`)](docs/deployment.md) | Docker setup for Armbian / Raspberry Pi / Linux, `host` vs `bridge` networking, Nginx reverse proxy (SSE), Wake-on-LAN, Telegram Bot, Webhook, backups, and troubleshooting |
+| [System Architecture (`docs/architecture.md`)](docs/architecture.md) | Rust + Embedded Preact architecture, 6-step selection engine, Samsung Art Mode protocol, `/data` layout, and REST API / SSE overview |
+| [Catalog Format (`docs/catalog.md`)](docs/catalog.md) | YAML schema for the 261 curated artworks and tagging rules (seasons, weather, occasions, content) |
+| [Licensing & Sources (`docs/licensing.md`)](docs/licensing.md) | Public-domain status, museum reproduction rights, and repository licenses |
+| [Catalog CLI Tools (`tools/README.md`)](tools/README.md) | Using the `fom` CLI to validate, analyze colors, and self-host or publish the catalog to R2 |
+| [Codebase Map (`docs/brain/README.md`)](docs/brain/README.md) | Quick module routing table for developers and AI agents |
+
+---
+
+## Local Development & Testing
+
+Requirements: **Rust** (stable) and **Node.js 22+**.
+
+```bash
+# 1. Build the Web UI (embedded into the Rust binary via rust-embed)
+cd web && npm ci && npm run build && cd ..
+
+# 2. Run all Rust unit and integration tests
+cargo test
+
+# 3. Run Clippy lints
+cargo clippy --all-targets -- -D warnings
+
+# 4. Run locally in development mode
+DATA_DIR=./data PORT=8080 cargo run
+
+# 5. Build multi-arch Docker image (AMD64 + ARM64 for Armbian / Raspberry Pi)
+docker buildx build --platform linux/amd64,linux/arm64 -t your-frame:latest .
 ```
 
-The cards show small copies of the paintings, published with the catalogue
-and kept by the integration in `/config/www/frame_of_mind/thumbs/`, so the
-full images are never loaded on the dashboard. While a copy is not there yet,
-the work appears as its main colours.
+## Repository Layout
 
-Tap a work in *up next* or *recently shown* to show it now, or at the next
-change instead of a work chosen by the rules. *Up next* can expand to list
-every work the next change could choose.
+- `src/` — Rust backend (`core/`, `catalog/`, `weather/`, `tv/`, `notify/`, `manager/`, `web/`).
+- `web/` — Preact + TypeScript + Vite frontend (statically embedded via `rust-embed`).
+- `tests/` — Rust unit and integration test suites.
+- `catalog/` & `tools/` — Metadata for the 261 curated artworks and the `fom` publishing CLI.
+- `docs/` — Deployment, architecture, catalog, and licensing documentation.
 
-## The catalogue
+## License
 
-The catalogue lives in [`catalog/artworks`](catalog/artworks): one YAML file per
-work, with its source, collection, licence and review status, its season and
-weather tags, and its dominant colours. Every image is cropped to 16:9 at
-3840×2160 so it fills the screen without a matte.
-
-The images themselves are not in this repository. They are published on a
-public bucket and downloaded by the integration as needed.
-
-- [Catalogue format and tagging guide](docs/catalog.md)
-- [Licensing and sources](docs/licensing.md)
-- [Architecture and selection rules](docs/architecture.md)
-
-## Development
-
-```sh
-uv venv && uv pip install -r requirements_test.txt
-uv run pytest
-```
-
-## Releasing
-
-1. Update `version` in `custom_components/frame_of_mind/manifest.json`.
-2. In `CHANGELOG.md`, rename *Unreleased* to the new version and date, and
-   start a new empty *Unreleased* section.
-3. Commit and push, then create a GitHub release with the tag `v<version>`.
-   The *Release* workflow checks that the tag, the manifest and the changelog
-   agree, and runs all checks on the tagged code.
-
-## Contributing art
-
-Suggestions are very welcome, both single works and whole collections:
-
-- **Suggest a work:** open an issue with the
-  [artwork form](https://github.com/fjwillemsen/ha_frame_of_mind/issues/new?template=artwork_suggestion.yml).
-  It asks for the title, artist, a link to a high-resolution public-domain image
-  and the season or weather it shows.
-- **Suggest a collection or archive:** if you know a museum collection, archive
-  or other library of high-resolution public-domain art, open an issue with the
-  [art source form](https://github.com/fjwillemsen/ha_frame_of_mind/issues/new?template=art_source.yml).
-  Sources with an open licence and an API or bulk download are especially useful.
-
-### Adding a work to the catalogue
-
-The images themselves are not stored in this repository, so new works are
-added by the maintainer from a suggestion. The steps, for reference:
-
-1. Find a high-resolution, public-domain reproduction (museum open-access
-   collections and Wikimedia Commons are good sources).
-2. Crop it to 16:9 at 3840×2160 and save it as `library/images/<id>.jpg`.
-3. Add `catalog/artworks/<id>.yaml` (see [docs/catalog.md](docs/catalog.md)).
-   Check `catalog/rejected.yaml` first: the work may have been turned down before.
-4. Run the tools from the repository root, then publish:
-
-   ```sh
-   uv run --project tools fom analyze <id>
-   uv run --project tools fom validate --images
-   uv run --env-file .env --project tools --extra publish fom publish
-   ```
-
-## Licence
-
-The code is MIT licensed (see [LICENSE](LICENSE)). The catalogue metadata and
-descriptions are dedicated to the public domain under CC0 1.0 (see
-[catalog/LICENSE](catalog/LICENSE)). The artworks are in the public domain;
-see [docs/licensing.md](docs/licensing.md) for the status of each reproduction.
-
-Frame of Mind is not affiliated with Samsung. "The Frame" is a trademark of
-Samsung Electronics.
-
-## Thank you
-
-Frame of Mind exists because museums and open projects share their work
-freely.
-
-**Collections**, for the high-resolution reproductions they make openly
-available:
-
-- The [National Gallery of Art](https://www.nga.gov/), Washington
-- The [Rijksmuseum](https://www.rijksmuseum.nl/), Amsterdam
-- The [Metropolitan Museum of Art](https://www.metmuseum.org/), New York
-- The [Imperial War Museums](https://www.iwm.org.uk/), London
-- [Google Arts & Culture](https://artsandculture.google.com/)
-- The many other museums whose works appear in the catalogue; each work's
-  entry names its collection
-
-**Open projects and their volunteers**:
-
-- [Wikimedia Commons](https://commons.wikimedia.org/) and
-  [Wikidata](https://www.wikidata.org/), and everyone who uploads, describes and
-  checks their reproductions, for many of the other works and for help in
-  identifying them
-- [SamsungTV Smart](https://github.com/TheFab21/ha-samsungtv-smart), the
-  Home Assistant integration that makes Art Mode work
+- Code: **MIT License** ([LICENSE](LICENSE))
+- Catalog metadata & descriptions: **CC0 1.0** ([catalog/LICENSE](catalog/LICENSE))

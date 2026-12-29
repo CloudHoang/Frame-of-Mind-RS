@@ -1,0 +1,19 @@
+# Changelog
+
+[English](CHANGELOG.md) | **Tiếng Việt**
+
+## [0.1.0] - 2026-12-29
+
+Phiên bản phát hành đầu tiên của **Frame of Mind RS** (package `your-frame`) — viết lại hoàn toàn bằng **Rust + Embedded Preact Web UI**, chạy độc lập trong 1 Docker container cho **Armbian (`linux/arm64`)** và **`linux/amd64`**, không phụ thuộc vào Home Assistant.
+
+### Added
+- **Single static Rust binary + Embedded Web UI**: Preact/TypeScript SPA nhúng qua `rust-embed` (`~28 kB` gzipped), Docker image `~15–25 MB`, RAM chạy nền `~10–20 MB`.
+- **Direct LAN Samsung The Frame Driver**: Kết nối trực tiếp qua `WSS:8002`, tự nhận diện Art API `v4` (2022+) và `legacy` (2018–2021), upload D2D TCP/TLS và quét TV tự động qua SSDP.
+- **Multi-TV Management**: Quản lý nhiều TV trong cùng 1 container với cài đặt, lịch sử, yêu thích/ẩn, tranh hẹn trước, kiểu khung (`Modern` / `Classical`) và chế độ catalog (`Mixed` / `PersonalOnly` / `CatalogOnly`) riêng biệt; dùng chung cache 4K & thumbnail.
+- **Power Schedule & Wake-on-LAN**: Hẹn giờ tắt hẳn nguồn TV theo khung giờ/thứ trong tuần và tự động đánh thức qua WoL (MAC) + khôi phục Art Mode.
+- **Context-Aware Selection Engine**: Thuật toán chọn tranh 6 bước theo mùa, thời tiết, bảng màu, chủ đề, bộ lọc nội dung, chống lặp và **8 dịp lễ quốc tế + 3 dịp lễ Việt Nam** (*Tết Nguyên Đán*, *Trung Thu*, *Quốc Khánh 2/9*).
+- **Weather Providers**: Tích hợp sẵn **Open-Meteo** (miễn phí, không cần API key, hỗ trợ tìm kiếm thành phố) và tùy chọn **OpenWeatherMap**.
+- **Personal Photos**: Upload ảnh cá nhân tối đa 50 MB ngay trên Web UI với chế độ **Fill / Fit** chuẩn `3840×2160`, thumbnail `480px`, tự động phân tích màu **CIELAB / K-Means++** và gắn tags.
+- **Notifications**: Hỗ trợ **Telegram Bot** (gửi ảnh kèm nút bấm tương tác *Đổi tranh* / *Ẩn vĩnh viễn*) và **Generic Webhook** (hỗ trợ `webhook_secret`).
+- **Security & UX**: Tùy chọn mật khẩu đăng nhập (`AUTH_PASSWORD` hoặc trong Cài đặt, hash Argon2), cập nhật realtime qua SSE, song ngữ Việt / Anh, Dark / Light / System mode, lưu trữ JSON atomic trong `/data`.
+- **Docker & CI**: Multi-arch `Dockerfile`, `docker-compose.yml`, và GitHub Actions workflow `.github/workflows/build.yml`.

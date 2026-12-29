@@ -1,0 +1,16 @@
+target/
+data/
+library/
+published/
+web/node_modules/
+web/dist/
+.git/
+.github/
+.venv/
+tests/
+docs/
+catalog/
+tools/
+*.log
+.env
+.env.*

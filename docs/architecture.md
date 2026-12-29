@@ -1,203 +1,114 @@
-# Architecture
+# System Architecture — Frame of Mind RS
 
-Frame of Mind has three parts:
+**English** | [Tiếng Việt](architecture-VI.md)
 
-1. **The catalogue** (`catalog/`): one YAML file per artwork, validated against
-   `catalog/schema/artwork.schema.json`.
-2. **The image library**: 3840×2160 JPEGs named `<id>.jpg`, published on a
-   public bucket together with a generated `catalog.json` index. They are not
-   tracked in git.
-3. **The integration** (`custom_components/frame_of_mind/`): a Home
-   Assistant integration installed through the Marketplace that picks the day's work,
-   uploads it to the TV and exposes controls.
+This document describes the architecture of **Frame of Mind RS** (`your-frame`), the standalone **Rust + Embedded Preact Docker** edition replacing the legacy Python / Home Assistant (HACS) integration.
 
+---
+
+## 1. High-Level Overview
+
+The entire application compiles into a **single static Rust binary** (`musl`-linked in the Alpine Docker image) with the pre-built Preact Web UI (`web/dist/`) embedded via `rust-embed`.
+
+```mermaid
+flowchart LR
+    Browser["Web UI (Preact + TS)\nSSE + REST API"] <--> Axum["Axum HTTP Server\n(src/web/)"]
+    Axum <--> Manager["AppManager\nMulti-TV & Scheduler\n(src/manager/)"]
+    Manager --> Selection["Selection Engine\n6-step + Lunar\n(src/core/)"]
+    Manager --> Weather["Weather Client\nOpen-Meteo / OWM\n(src/weather/)"]
+    Manager --> Catalog["Catalog & Personal\nRemote / Local / 4K\n(src/catalog/)"]
+    Manager --> TV["Samsung Frame Driver\nWSS:8002 + D2D + SSDP + WoL\n(src/tv/)"]
+    Manager --> Notify["Notifications\nTelegram Bot / Webhook\n(src/notify/)"]
+    Manager <--> Storage[("Atomic JSON Storage\n/data/")]
 ```
-catalog/artworks/*.yaml ──fom publish──▶ bucket: catalog.json + images/<id>.jpg + thumbs/<id>.jpg
-                                              │
-                                              ▼
-                          Home Assistant: frame_of_mind
-                    (choose work ─▶ cache image ─▶ upload ─▶ select on TV)
+
+### Core Design Principles
+
+- **No External Database**: All configuration and per-TV state live as plain JSON files under `DATA_DIR` (`/data`), written atomically (write to `.tmp` → `fsync()` → `rename()`) to prevent corruption during sudden power loss on SBCs like Armbian boxes or Raspberry Pis.
+- **Zero Home Assistant Dependency**: Communicates directly with Samsung The Frame TVs over LAN via secure WebSocket (`WSS:8002`), D2D TCP/TLS sockets for 4K image transfer, SSDP multicast for discovery, and UDP Magic Packets for Wake-on-LAN.
+- **ARM64 Resource Efficiency**: Release builds enable `opt-level = "z"`, `lto = true`, `codegen-units = 1`, `strip = true`, and `panic = "abort"`, keeping the final Alpine image around `15–25 MB` and idle RAM around `10–20 MB`.
+
+---
+
+## 2. Module Layout (`src/`)
+
+| Module | Responsibility |
+|---|---|
+| `src/main.rs` | Initializes tracing (`RUST_LOG`), reads `DATA_DIR` and `PORT`, boots `AppManager`, background tasks, and the Axum HTTP server |
+| `src/config.rs` | Manages `GlobalConfig` (`/data/config.json`), `DataPaths`, and atomic JSON/binary file I/O |
+| `src/models.rs` | Shared constants (`TV_KEEP = 8`, `CACHE_KEEP = 24`, `THUMB_KEEP = 400`, `THUMB_WIDTH = 480`, `RECENT_COUNT = 12`) and DTOs (`TvConfig`, `TvState`, `PowerSchedule`, `Artwork`) |
+| `src/core/` | Pure, I/O-free domain logic: 6-step selection engine (`selection.rs`), Vietnamese lunar calendar & Easter (`lunar.rs`), weather mapping (`forecast.rs`), CIELAB/K-Means++ color analysis (`colors.rs`) |
+| `src/catalog/` | Remote R2 / local folder catalog fetcher & cache pruning (`source.rs`); personal photo 4K Fill/Fit rendering & thumbnailing (`personal.rs`) |
+| `src/weather/` | Forecast clients for **Open-Meteo** (default, free) and **OpenWeatherMap** |
+| `src/tv/` | Samsung The Frame driver (`samsung_frame.rs`) supporting Art API `v4` (2022+) and `legacy` (2018–2021), SSDP LAN discovery (`discovery.rs`), and Wake-on-LAN |
+| `src/notify/` | Interactive Telegram Bot (`telegram.rs`) and HTTP Webhook (`webhook.rs`) notifiers |
+| `src/manager/` | Multi-TV coordinator, daily rotation scheduler, power-off/wake scheduler, periodic weather/catalog refresh, and offline retry handling |
+| `src/web/` | Axum REST API, Server-Sent Events (`/api/events`), Argon2/HMAC auth middleware (`auth.rs`), and embedded SPA static asset handler |
+
+---
+
+## 3. Choosing the day's work
+
+The selection engine lives in `src/core/selection.rs` and preserves Frame of Mind's context-aware logic while adding Vietnamese lunar occasions and personal photo modes:
+
+1. **Source & Content Filtering**:
+   - Filters candidates by the TV's `catalog_mode` (`mixed`, `personal_only`, `catalog_only`).
+   - Excludes hidden works (`hidden`), disabled subjects (`nature`, `cityscape`, `still_life`, `people`), and disabled content flags (`nudity`, `violence`, `religious`, `mythology`).
+   - Applies the configured **Selection tier**: `Curated` (`s`, `a`), `Broad` (`s`, `a`, `b`), or `Everything` (`s`, `a`, `b`, `c`).
+2. **Queued Artwork & Occasions**:
+   - If a user manually queued an artwork (`queued`), it takes immediate priority.
+   - Checks whether today matches an enabled occasion:
+     - **8 original occasions**: `christmas`, `new_years_eve`, `easter`, `kings_day`, `independence_day`, `bastille_day`, `armistice_day`, `ww2_remembrance`.
+     - **3 Vietnamese occasions**: `tet` (Lunar New Year), `mid_autumn` (15th day of the 8th lunar month), `vn_national_day` (September 2).
+   - Artworks tagged with `occasions` are only shown on their matching occasion and never on ordinary days.
+3. **Anti-Repeat Window (`repeat_days`)**:
+   - Excludes recently shown artworks from `history` unless the user triggers *Allow recently shown again* (`forget-recent`) or the candidate pool drops below `MIN_WORKS = 20`.
+4. **Season & Weather Matching**:
+   - Determines the active season from latitude (`lat`) for Northern or Southern hemisphere.
+   - Removes artworks whose weather tags conflict with today's forecast (e.g., `snow`/`freezing` conflicts with `hot`; `storm` conflicts with `calm`).
+   - Works marked `topical: true` are only eligible when their weather tag is actually forecast today.
+5. **Weighted Random Selection**:
+   - Base tier weights: `s = 2.0`, `a = 1.0`, `b = 0.5`, `c = 0.25` (favorited works are promoted to `s`).
+   - Multiplies by `MATCH_WEIGHT = 5.0` for season/weather matches and `PALETTE_WEIGHT = 3.0` for palette matches (`warm`, `cool`, `light`, `dark`).
+6. **TV Storage & Disk Cache Pruning**:
+   - Retains at most `TV_KEEP = 8` app-uploaded artworks on each TV (FIFO eviction so TV storage never fills up).
+   - Automatically prunes `/data/cache/` to at most `CACHE_KEEP = 24` 4K images and `THUMB_KEEP = 400` `480px` thumbnails.
+
+---
+
+## 4. On-Disk Storage Layout (`/data`)
+
+```text
+/data
+├── config.json              # Global settings: language, theme, catalog_url, auth, weather, notifications
+├── tvs/
+│   └── <tv-uuid>.json       # Per-TV config & state (IP, MAC, token, history, favorites, settings, power_schedule)
+├── personal/
+│   ├── catalog.json         # Personal photo metadata & CIELAB color analysis
+│   ├── images/              # Rendered 3840×2160 JPEG personal photos
+│   └── thumbs/              # 480px thumbnails for the Web UI
+└── cache/
+    ├── images/              # Cached 4K catalog artworks (max 24)
+    └── thumbs/              # Cached 480px thumbnails (max 400)
 ```
 
-## Talking to the TV
+---
 
-The integration does not talk to the TV directly. It calls the Art Mode
-services of the [SamsungTV Smart and Art Mode](https://github.com/TheFab21/ha-samsungtv-smart) integration (`art_upload`, `art_select_image`,
-`art_delete`, `art_available`, `art_change_matte`), which work over the TV's
-local WebSocket API. Frame of Mind keeps a small number of its own uploads on
-the TV and removes older ones, and it never touches photos you uploaded yourself.
+## 5. REST API & Real-Time SSE Overview
 
-## Choosing the day's work
+All `/api/` endpoints (except `/api/health` and `/api/auth/*`) are automatically protected when password authentication is enabled (`AUTH_PASSWORD` or Settings UI).
 
-Each day at a set time (and on *Next*), the integration builds a pool of
-candidates and draws one from it, weighted by how well each work fits.
-
-### Settings
-
-| Setting | Values | Default |
-|---|---|---|
-| Season mode | on / off | on |
-| Weather mode | on / off | on |
-| Each season (spring, summer, autumn, winter) | Auto / Always / Never | Auto |
-| Each weather type | Auto / Always / Never | Auto |
-| Freezing threshold | °C | 0 |
-| Hot threshold | °C | 25 |
-| Do not repeat within | days | 60 |
-
-The weather types are: sunny, calm, wind, storm, rain, fog, snow, freezing,
-hot and clear night.
-
-### Rules
-
-1. **Never always wins.** A work tagged with a season or weather type set to
-   *Never* is not chosen, whatever else applies. Nor is a hidden work, a work
-   with nudity, violence, a religious subject or mythology unless it is allowed, a work with any subject whose
-   switch is off, or a work whose tier is outside the *Selection* setting.
-2. **Occasions take over.** On an occasion that is switched on, the pool holds
-   only that occasion's works, and the season and weather rules are skipped.
-   On those days, *Show nudity on occasions* and *Show violence on occasions*
-   allow such content in occasion works, in addition to the general switches.
-   On every other day, occasion works are left out. If an occasion has no
-   allowed works, it is a normal day.
-3. **Season sets the pool.** With season mode on, the pool holds works tagged
-   with the current season, works with no season tag (they suit any time of
-   year), and works tagged with a season set to *Always*. With season mode off,
-   every work is in the pool.
-4. **Weather adjusts the odds.** With weather mode on, today's forecast is turned
-   into weather types. Works tagged with a matching type are much more likely to
-   be chosen; works whose tags contradict the forecast (snow on a hot day) are
-   left out; untagged works keep their normal chance. A weather type set to
-   *Always* is treated as if it were always forecast. Works marked *topical*
-   (a rainy street, say) are only chosen when one of their weather types is
-   forecast or set to *Always*. Weather never empties the pool: if nothing is
-   left, the rule is dropped for that day. With weather mode off, none of this
-   applies and topical works are treated like any other.
-5. **No repeats.** Works shown within the repeat window are left out. If that
-   would empty the pool, the oldest shown work is allowed back.
-6. **Hand-picked works win.** A work you choose manually is shown until the
-   next daily change.
-
-Tiers and weights: within the pool, a tier S work (the catalogue's top picks,
-and your favourites) has weight 2, tier A 1, tier B 0.5 and tier C 0.25, multiplied by 5 when the work matches the forecast and by 3 when it
-is in the preferred *Palette*. *Warm* and *Cool* are the warmest and coolest
-quarter of the catalogue by `warmth`; *Light* the quarter with the lightest
-`shadows`, so pictures without heavy shadows; *Dark* the 15% with the lowest
-`key`, the perceived lightness of the middle tones and brightest passages, so
-nocturnes and candlelit scenes rather than vivid pictures that merely have deep
-shadows. `fom analyze` records all three. The palette never leaves a work out. *Selection*
-sets which tiers take part: *Curated* (S and A), *Broad* (S, A and B, the
-default) or *Everything* (every tier).
-
-Occasions and their days:
-
-| Occasion | Day |
-|---|---|
-| Christmas | 24–26 December |
-| Easter | Good Friday to Easter Monday |
-| New Year's Eve | 31 December |
-| King's Day | 27 April, or 26 April when the 27th is a Sunday |
-| Fourth of July | 4 July |
-| Bastille Day | 14 July |
-| Armistice Day | 11 November |
-| WWII remembrance | 4 and 5 May in the Netherlands (Remembrance and Liberation Day); 8 May (VE Day) elsewhere |
-
-Seasons are meteorological (spring is March to May in the northern
-hemisphere), and the hemisphere follows Home Assistant's location.
-
-### From forecast to weather types
-
-The forecast for today (or for the coming hours, when the change happens in the
-evening) is mapped as follows:
-
-| Forecast | Weather type |
-|---|---|
-| condition `sunny` | sunny |
-| condition `clear-night` | clear night |
-| condition `rainy`, `pouring` | rain |
-| condition `snowy`, `snowy-rainy` | snow |
-| condition `lightning`, `lightning-rainy` | storm |
-| condition `fog` | fog |
-| condition `windy`, `windy-variant`, or wind ≥ 39 km/h | wind |
-| wind ≤ 11 km/h and no precipitation | calm |
-| minimum temperature ≤ freezing threshold | freezing |
-| maximum temperature ≥ hot threshold | hot |
-
-## Controls in Home Assistant
-
-| Entity | What it does |
-|---|---|
-| Sensor *Artwork* | The title of the work on screen. Attributes hold the artist, date, collection, credit, description, colours, tags, the forecast used and why the work was chosen. Its picture is the work itself. |
-| Sensors *Artist*, *Description* | The artist (with life dates as attributes) and a short description of the work on screen, for dashboards. |
-| Repair issue *Few artworks left to choose from* | Shown under Settings → Repairs when the settings allow fewer works on ordinary days than the repeat window has days (and never fewer than 20), so works would come back sooner than the window says. It lists how many works are left and how to widen the choice, and goes away by itself once the settings allow enough. It can be ignored in the Repairs panel; it then stays hidden, also after a restart, until the settings allow enough works and later become too restrictive again. |
-| Dashboard card *Frame of Mind* | `custom:frame-of-mind-card`, served from `frontend/` and loaded in every dashboard by the integration. Shows the Artwork sensor's picture and attributes as a museum-style label. |
-| Sidebar page *Frame of Mind* | `frame-of-mind-panel`, in the same file as the cards and registered with `panel_custom` as the integration's own page, so Settings → Devices & services links to it. It shows the four cards for each Frame of Mind entry, with Home Assistant's tile cards for *Next artwork*, *Never show this* and the *Artwork* select below the painting. The settings card needs Home Assistant's card helpers, which the page loads itself when no dashboard has been opened yet. |
-| Dashboard cards *recently shown*, *up next*, *settings* | `custom:frame-of-mind-recent-card` reads the Artwork sensor's `recent` attribute (the last 12 works shown, newest first, with the day each was last shown and whether it is a favourite); its stars call `frame_of_mind.favorite` and `unfavorite` with the sensor's `config_entry_id`. `custom:frame-of-mind-up-next-card` reads the Candidates sensor of the same entry. `custom:frame-of-mind-settings-card` finds the entry's settings on its main device and the devices linked to it, and shows them in a standard entities card under General, Occasions, Seasons and Weather. The integration fetches the catalogue's small copies of the recent works and of every work the next change could choose into `/config/www/frame_of_mind/thumbs/`, keeping up to 400. For a work the catalogue has no small copy of, it makes one from the full image once that work is shown. |
-| Sensor *Candidates* | How many works the next change would be drawn from. The `works` attribute lists each with its title, artist and chance in percent (most likely first); `rules` says which rules shaped the pool; `everyday_works` is how many works the settings allow on ordinary days, whatever the season, weather or history. It uses the same rules as the change itself, and is updated when settings or the catalogue change, after each change, and hourly with the forecast. The list is not stored in the recorder. |
-| Button *Next artwork* | Choose another work now, by the same rules. |
-| Button *Never show this artwork* | Leave the work on screen out from now on, and move on. |
-| Button *Allow recently shown works again* | Let the works shown lately be chosen again without waiting for *Do not repeat within*. They stay in the recently shown list; the work on screen is not chosen again at once, and a work counts as recent again once it is shown again. |
-| Select *Artwork* | Show a work of your choice until the next daily change. |
-| Switch *Daily change* | Pause or resume the daily change. |
-| Switches *Season mode*, *Weather mode* | Turn either mode on or off. |
-| Switches *Show nudity*, *Show violence* | Off by default. Allow works marked with nudity or violence to be chosen. A work you pick by hand is always shown. |
-| Select *Palette* | *Any* (the default), *Warm*, *Cool*, *Light* or *Dark*. Works in that palette are three times as likely to be chosen; none are left out. |
-| Select *Selection* | *Curated* (tiers S and A), *Broad* (S, A and B; the default) or *Everything* (every tier). S works are chosen twice as often as A, B and C works less often. |
-| Switch *Favourite* | Whether the work on screen is one of your favourites. The catalogue's tier S works start as favourites. Turn it on to add a work: a favourite is chosen as a tier S work. Turn it off for a tier S work and it is chosen as tier A. Your choices are kept by the integration, so a new catalogue or release does not undo them. Hiding a work removes it from the favourites. |
-| Switches *Show nature*, *Show cityscapes*, *Show still lifes*, *Show people in the foreground* | On by default. A work with any subject switched off is left out, on occasions too. |
-| Switches *Show religious works*, *Show mythology* | Religious works are off by default, mythology on. Like the nudity and violence switches, they hold back works marked with that content. |
-| Switch *Show religious works on occasions* | On by default. On an occasion, allow religious works for that occasion, such as a nativity at Christmas. |
-| Switches *Christmas*, *Easter*, *New Year's Eve*, *King's Day (Netherlands)*, *Fourth of July (United States)*, *Bastille Day (France)*, *Armistice Day*, *WWII remembrance* | Show the occasion's works on its day. Christmas and New Year's Eve are on by default everywhere, Easter nowhere; the others only when Home Assistant's country is one that marks the day: King's Day in NL, the Fourth of July in the US, Bastille Day in FR, Armistice Day in AU, BE, CA, FR, GB and NZ, WWII remembrance in BE, FR, GB and NL. |
-| Switches *Show nudity on occasions*, *Show violence on occasions* | Off by default. On an occasion, allow such content in that occasion's works, such as *Liberty Leading the People* on Bastille Day. |
-| Selects *Spring*, *Summer*, *Autumn*, *Winter* and one per weather type | Auto, Always or Never for each season and weather type. |
-| Number *Do not repeat within* | Days before a work may come back. |
-
-The settings for occasions, seasons and weather sit on three devices of their
-own, *Frame of Mind occasions*, *Frame of Mind seasons* and *Frame of Mind
-weather*, linked to the main device. Home Assistant lists all of a device's
-settings in one list, and with some 45 settings that list was hard to read.
-The main device keeps the general settings: the daily change, selection,
-palette, subjects, content and repeat window.
-
-Actions do the same from scripts: `frame_of_mind.show`, `frame_of_mind.hide`,
-`frame_of_mind.favorite`, `frame_of_mind.unfavorite` and
-`frame_of_mind.show_next` each take an `artwork_id`;
-`frame_of_mind.clear_next` takes none. `show_next` sets the work the next
-change shows instead of choosing one by the rules: the daily change or
-*Next artwork*, whichever comes first. The Artwork sensor's `next` attribute
-holds that work, and the *up next* card shows it at the top. In the *up next*
-and *recently shown* cards, tapping a work offers to show it now or next.
-
-The blueprint in `blueprints/automation/frame_of_mind/` sends a notification
-with the title and description of each new work, with *Skip* and *Never show
-again* buttons.
-
-The daily change time, weather entity, catalogue address and the freezing and
-hot thresholds are set in the integration's options.
-
-## Images and the TV
-
-Images are fetched from the catalogue when a work is first shown and kept in
-`/config/www/frame_of_mind/`, checked against the `sha256` in the catalogue;
-the most recent 24 are kept. Each is uploaded to the TV without a matte and
-shown. Frame of Mind remembers the TV's content id for its last 8 uploads, so
-a work shown again is selected rather than uploaded again, and deletes older
-uploads of its own. It never deletes anything it did not upload.
-
-If the TV is unreachable at the daily change, the work is chosen anyway and
-shown as soon as the TV comes back.
-
-The catalogue index is refreshed once a day, so new works appear without
-updating the integration.
-
-## Publishing
-
-`fom publish` builds `catalog.json` from `catalog/artworks` (never from
-`catalog/pending`) and uploads it with any new or changed images to a
-Cloudflare R2 bucket. `fom publish --folder <path>` writes the same to a
-local folder instead; with `--include-pending` that folder also holds the
-pending works, for private use.
-
-Each image also gets a small copy, 480 pixels wide, in `thumbs/`, made by
-`fom publish` in `library/thumbs/` whenever the image is new or changed and
-listed in `catalog.json` as `image.thumb` with its checksum. The dashboard
-cards show these instead of the full images.
+- **System & Authentication**:
+  - `GET /api/health` — Container liveness check (used by Docker `HEALTHCHECK`)
+  - `GET /api/auth/status`, `POST /api/auth/login`, `POST /api/auth/logout`
+  - `GET /api/events` — **SSE** stream pushing live TV status, rotation progress, and weather updates to the Web UI
+  - `GET / PUT /api/system/config`, `GET /api/weather/search`, `POST /api/notify/test`
+- **Multi-TV Management & Actions**:
+  - `GET / POST /api/tvs`, `GET /api/tvs/discover`, `PUT / DELETE /api/tvs/{id}`
+  - `POST /api/tvs/{id}/pair`, `GET /api/tvs/{id}/status`, `GET /api/tvs/{id}/state`
+  - `PATCH /api/tvs/{id}/settings`
+  - `POST /api/tvs/{id}/actions/{next|show|hide|favorite|unfavorite|show-next|clear-next|forget-recent|power-off|wake}`
+- **Catalog, Media & Personal Photos**:
+  - `GET /api/catalog`, `POST /api/catalog/refresh`
+  - `GET /media/images/{file}`, `GET /media/thumbs/{file}`
+  - `GET / POST /api/personal` (`50 MB` body limit), `PUT / DELETE /api/personal/{id}`
