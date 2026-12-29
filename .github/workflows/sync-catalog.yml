@@ -1,0 +1,62 @@
+name: Sync Catalog from Upstream
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC (10:00 ICT)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Clone upstream repository
+        id: upstream
+        run: |
+          git clone --depth 1 --branch main https://github.com/fjwillemsen/ha_frame_of_mind.git /tmp/upstream
+          SHA=$(git -C /tmp/upstream rev-parse --short HEAD)
+          FULL_SHA=$(git -C /tmp/upstream rev-parse HEAD)
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "full_sha=${FULL_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Sync catalog directory
+        run: |
+          if [ ! -d /tmp/upstream/catalog/artworks ]; then
+            echo "Error: /tmp/upstream/catalog/artworks not found, aborting sync." >&2
+            exit 1
+          fi
+          rsync -a --delete /tmp/upstream/catalog/ catalog/
+
+      - name: Commit and push changes
+        run: |
+          if [ -z "$(git status --porcelain -- catalog/)" ]; then
+            echo "Catalog is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add --all catalog/
+
+          ADDED=$(git diff --cached --name-only --diff-filter=A -- catalog/ | wc -l | tr -d ' ')
+          MODIFIED=$(git diff --cached --name-only --diff-filter=M -- catalog/ | wc -l | tr -d ' ')
+          DELETED=$(git diff --cached --name-only --diff-filter=D -- catalog/ | wc -l | tr -d ' ')
+
+          git commit -m "chore(catalog): sync metadata from upstream (${{ steps.upstream.outputs.sha }})" \
+                     -m "Upstream commit: https://github.com/fjwillemsen/ha_frame_of_mind/commit/${{ steps.upstream.outputs.full_sha }}" \
+                     -m "Summary: +${ADDED} added, ~${MODIFIED} modified, -${DELETED} deleted"
+
+          git push origin HEAD:main
