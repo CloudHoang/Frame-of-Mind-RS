@@ -290,6 +290,7 @@ async fn test_power_off_schedule_logic_and_enforcement() {
 
     // 2. End-to-end enforcement with MockDisplayDriver
     let (_dir, mgr, driver, _app) = setup_test_app(3).await;
+    let idle = std::time::Duration::from_millis(80);
     let tv = mgr
         .create_tv(TvConfig {
             name: "Bedroom Frame".into(),
@@ -307,8 +308,34 @@ async fn test_power_off_schedule_logic_and_enforcement() {
         .await
         .unwrap();
 
-    // Scheduler should call power_off_full on the online TV
-    mgr.check_power_schedules().await;
+    // 2a. TV is online and actively used (NOT in Art Mode) -> must NOT power off
+    driver.set_online(true);
+    driver.set_art_mode(false);
+    mgr.check_power_schedules_with_idle(idle).await;
+    tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    mgr.check_power_schedules_with_idle(idle).await;
+    assert_eq!(driver.power_off_calls(), 0);
+
+    // 2b. TV switches to Art Mode -> starts idle countdown, should NOT power off immediately
+    driver.set_art_mode(true);
+    driver.set_selected(Some("MY_F0001".into()));
+    mgr.check_power_schedules_with_idle(idle).await;
+    assert_eq!(driver.power_off_calls(), 0);
+
+    // 2c. User changes artwork in Art Mode before idle timeout -> resets countdown
+    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    driver.set_selected(Some("MY_F0002".into()));
+    mgr.check_power_schedules_with_idle(idle).await;
+    assert_eq!(driver.power_off_calls(), 0);
+
+    // Even 50ms after artwork change (still < 80ms), should not power off yet
+    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    mgr.check_power_schedules_with_idle(idle).await;
+    assert_eq!(driver.power_off_calls(), 0);
+
+    // 2d. After remaining idle in Art Mode past threshold with no changes -> powers off
+    tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    mgr.check_power_schedules_with_idle(idle).await;
     assert_eq!(driver.power_off_calls(), 1);
 
     // Pushing an artwork during power-off window should defer (pending = true) and NOT upload
@@ -337,7 +364,7 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     )
     .await
     .unwrap();
-    mgr.check_power_schedules().await;
+    mgr.check_power_schedules_with_idle(idle).await;
     assert_eq!(driver.wake_calls(), 1);
     assert_eq!(driver.uploaded_count(), 1);
     assert!(!mgr.dashboard_state(&tv.id).await.unwrap().waiting_for_tv);

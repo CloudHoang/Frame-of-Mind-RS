@@ -281,31 +281,16 @@ impl SamsungFrameDriver {
         }
         ApiMode::V4
     }
-}
 
-#[async_trait]
-impl DisplayDriver for SamsungFrameDriver {
-    async fn status(&self, tv: &TvConfig) -> Result<TvStatus> {
+    async fn rest_status(tv: &TvConfig) -> Result<(bool, bool, Option<String>)> {
         if tv.ip.trim().is_empty() {
-            return Ok(TvStatus {
-                online: false,
-                art_mode: false,
-                model: None,
-                api_mode: tv.api_mode,
-            });
+            return Ok((false, false, None));
         }
         let client = Client::builder().timeout(Duration::from_secs(4)).build()?;
         let url = format!("http://{}:8001/api/v2/", tv.ip.trim());
         let resp = match client.get(&url).send().await {
             Ok(r) if r.status().is_success() => r,
-            _ => {
-                return Ok(TvStatus {
-                    online: false,
-                    art_mode: false,
-                    model: None,
-                    api_mode: tv.api_mode,
-                });
-            }
+            _ => return Ok((false, false, None)),
         };
         let info: RestApiV2 = resp.json().await.unwrap_or(RestApiV2 { device: None });
         let power = info
@@ -320,10 +305,78 @@ impl DisplayDriver for SamsungFrameDriver {
             .is_some_and(|v| v.eq_ignore_ascii_case("true"));
         let model = info.device.as_ref().and_then(|d| d.model_name.clone());
         // Samsung The Frame responds to Art Mode even in standby when FrameTVSupport is true
-        let online = power.eq_ignore_ascii_case("on") || (is_frame && power.eq_ignore_ascii_case("standby"));
+        let online =
+            power.eq_ignore_ascii_case("on") || (is_frame && power.eq_ignore_ascii_case("standby"));
+        Ok((online, is_frame, model))
+    }
+
+    /// Query actual Art Mode status (and current artwork content_id when in Art Mode)
+    /// via the `com.samsung.art-app` WebSocket channel.
+    /// Fails safe to `(false, None)` on error/timeout so we never power off an active TV.
+    async fn query_art_mode_info(tv: &TvConfig) -> (bool, Option<String>) {
+        let Ok((mut ws, _)) = Self::connect_channel(tv, "com.samsung.art-app", 5).await else {
+            tracing::debug!(tv = %tv.name, ip = %tv.ip, "Art WS connect failed while checking Art Mode status");
+            return (false, None);
+        };
+
+        let status_req = json!({
+            "request": "get_artmode_status",
+            "id": uuid::Uuid::new_v4().to_string()
+        });
+        if Self::send_art_request(&mut ws, status_req).await.is_err() {
+            return (false, None);
+        }
+        let Ok(resp) =
+            Self::read_art_event(&mut ws, &["artmode_status", "get_artmode_status"], 5).await
+        else {
+            tracing::debug!(tv = %tv.name, ip = %tv.ip, "Timed out reading get_artmode_status");
+            return (false, None);
+        };
+
+        let in_art_mode = resp
+            .get("value")
+            .or_else(|| resp.get("status"))
+            .and_then(|v| v.as_str())
+            .is_some_and(|s| s.eq_ignore_ascii_case("on"));
+
+        if !in_art_mode {
+            return (false, None);
+        }
+
+        let current_req = json!({
+            "request": "get_current_artwork",
+            "id": uuid::Uuid::new_v4().to_string()
+        });
+        let current_artwork = if Self::send_art_request(&mut ws, current_req).await.is_ok() {
+            Self::read_art_event(&mut ws, &["get_current_artwork", "current_artwork"], 4)
+                .await
+                .ok()
+                .and_then(|v| {
+                    v.get("content_id")
+                        .and_then(|c| c.as_str())
+                        .map(String::from)
+                })
+        } else {
+            None
+        };
+
+        (true, current_artwork)
+    }
+}
+
+#[async_trait]
+impl DisplayDriver for SamsungFrameDriver {
+    async fn status(&self, tv: &TvConfig) -> Result<TvStatus> {
+        let (online, is_frame, model) = Self::rest_status(tv).await?;
+        let (art_mode, current_artwork) = if online && is_frame {
+            Self::query_art_mode_info(tv).await
+        } else {
+            (false, None)
+        };
         Ok(TvStatus {
             online,
-            art_mode: is_frame && online,
+            art_mode,
+            current_artwork,
             model,
             api_mode: tv.api_mode,
         })
@@ -585,8 +638,8 @@ impl DisplayDriver for SamsungFrameDriver {
         // Wait up to 12 seconds for TV network stack to come online
         let mut online = false;
         for _ in 0..6 {
-            if let Ok(st) = self.status(tv).await {
-                if st.online {
+            if let Ok((is_online, _, _)) = Self::rest_status(tv).await {
+                if is_online {
                     online = true;
                     break;
                 }

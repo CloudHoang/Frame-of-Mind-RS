@@ -15,6 +15,8 @@ use crate::models::{ApiMode, TvConfig};
 pub struct TvStatus {
     pub online: bool,
     pub art_mode: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub current_artwork: Option<String>,
     pub model: Option<String>,
     pub api_mode: ApiMode,
 }
@@ -50,6 +52,7 @@ pub struct MockDisplayDriver {
 #[derive(Debug, Default)]
 pub struct MockState {
     pub online: bool,
+    pub art_mode: bool,
     pub counter: u32,
     pub uploaded: HashSet<String>,
     pub selected: Option<String>,
@@ -61,12 +64,24 @@ pub struct MockState {
 impl MockDisplayDriver {
     pub fn online() -> Self {
         let d = Self::default();
-        d.inner.lock().unwrap().online = true;
+        {
+            let mut st = d.inner.lock().unwrap();
+            st.online = true;
+            st.art_mode = true;
+        }
         d
     }
 
     pub fn set_online(&self, online: bool) {
         self.inner.lock().unwrap().online = online;
+    }
+
+    pub fn set_art_mode(&self, art_mode: bool) {
+        self.inner.lock().unwrap().art_mode = art_mode;
+    }
+
+    pub fn set_selected(&self, content_id: Option<String>) {
+        self.inner.lock().unwrap().selected = content_id;
     }
 
     pub fn selected(&self) -> Option<String> {
@@ -94,9 +109,11 @@ impl MockDisplayDriver {
 impl DisplayDriver for MockDisplayDriver {
     async fn status(&self, tv: &TvConfig) -> Result<TvStatus> {
         let st = self.inner.lock().unwrap();
+        let art_mode = st.online && st.art_mode;
         Ok(TvStatus {
             online: st.online,
-            art_mode: st.online,
+            art_mode,
+            current_artwork: if art_mode { st.selected.clone() } else { None },
             model: Some("Mock Frame TV".into()),
             api_mode: tv.api_mode,
         })
@@ -153,6 +170,7 @@ impl DisplayDriver for MockDisplayDriver {
         let mut st = self.inner.lock().unwrap();
         st.power_off_calls += 1;
         st.online = false;
+        st.art_mode = false;
         Ok(())
     }
 
@@ -160,6 +178,7 @@ impl DisplayDriver for MockDisplayDriver {
         let mut st = self.inner.lock().unwrap();
         st.wake_calls += 1;
         st.online = true;
+        st.art_mode = true;
         Ok(())
     }
 }

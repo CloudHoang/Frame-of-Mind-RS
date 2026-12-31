@@ -36,12 +36,17 @@ pub enum AppEvent {
     CatalogUpdated,
 }
 
+/// Minimum continuous idle duration in Art Mode before scheduled power-off triggers.
+pub const ART_MODE_IDLE_BEFORE_POWER_OFF: Duration = Duration::from_secs(60);
+
 struct TvRuntime {
     record: TvRecord,
     last_error: Option<String>,
     push_lock: Arc<Mutex<()>>,
     last_power_off_window: bool,
     last_power_off_attempt: Option<Instant>,
+    art_mode_idle_since: Option<Instant>,
+    art_mode_last_artwork: Option<String>,
 }
 
 pub struct AppManager {
@@ -94,6 +99,8 @@ impl AppManager {
                                     push_lock: Arc::new(Mutex::new(())),
                                     last_power_off_window: false,
                                     last_power_off_attempt: None,
+                                    art_mode_idle_since: None,
+                                    art_mode_last_artwork: None,
                                 },
                             );
                         }
@@ -125,14 +132,18 @@ impl AppManager {
     }
 
     pub fn start_background_tasks(self: &Arc<Self>) {
-        // 1. Every 60s: check power-off schedules & daily change_time catch-up
+        // 1. Every 30s: check power-off schedules; every 60s: daily change_time catch-up
         let mgr1 = Arc::clone(self);
         tokio::spawn(async move {
-            let mut interval = tokio::time::interval(Duration::from_secs(60));
+            let mut interval = tokio::time::interval(Duration::from_secs(30));
+            let mut run_daily = true;
             loop {
                 interval.tick().await;
                 mgr1.check_power_schedules().await;
-                mgr1.check_scheduled_changes().await;
+                if run_daily {
+                    mgr1.check_scheduled_changes().await;
+                }
+                run_daily = !run_daily;
             }
         });
 
@@ -385,6 +396,8 @@ impl AppManager {
                 push_lock: Arc::new(Mutex::new(())),
                 last_power_off_window: false,
                 last_power_off_attempt: None,
+                art_mode_idle_since: None,
+                art_mode_last_artwork: None,
             },
         );
         let _ = self.events.send(AppEvent::TvUpdated {
@@ -838,6 +851,8 @@ impl AppManager {
             let mut tvs = self.tvs.write().await;
             if let Some(rt) = tvs.get_mut(tv_id) {
                 rt.record.state.pending = true;
+                rt.art_mode_idle_since = None;
+                rt.art_mode_last_artwork = None;
                 let _ = atomic_write_json(&self.paths.tv_file(tv_id), &rt.record);
             }
             let _ = self.events.send(AppEvent::TvUpdated {
@@ -1156,8 +1171,10 @@ impl AppManager {
 
     pub async fn wake_tv(&self, tv_id: &str) -> Result<()> {
         let (push_lock, tv_cfg) = {
-            let tvs = self.tvs.read().await;
-            let rt = tvs.get(tv_id).ok_or_else(|| anyhow!("TV not found"))?;
+            let mut tvs = self.tvs.write().await;
+            let rt = tvs.get_mut(tv_id).ok_or_else(|| anyhow!("TV not found"))?;
+            rt.art_mode_idle_since = None;
+            rt.art_mode_last_artwork = None;
             (Arc::clone(&rt.push_lock), rt.record.config.clone())
         };
         let _guard = push_lock.lock().await;
@@ -1169,48 +1186,150 @@ impl AppManager {
     }
 
     /// Enforce per-TV full power-off windows and wake TVs back to Art Mode when the window ends.
+    /// During the power-off window, only powers off if the TV is in Art Mode and has remained
+    /// idle in Art Mode for at least `ART_MODE_IDLE_BEFORE_POWER_OFF` (1 minute).
     pub async fn check_power_schedules(&self) {
+        self.check_power_schedules_with_idle(ART_MODE_IDLE_BEFORE_POWER_OFF)
+            .await;
+    }
+
+    pub async fn check_power_schedules_with_idle(&self, idle_duration: Duration) {
+        struct PowerScheduleSnapshot {
+            tv_id: String,
+            tv_cfg: TvConfig,
+            was_off: bool,
+            last_attempt: Option<Instant>,
+            idle_since: Option<Instant>,
+            prev_artwork: Option<String>,
+            is_pending: bool,
+        }
+
         let now = Local::now().naive_local();
-        let snapshot: Vec<(String, TvConfig, bool, Option<Instant>, bool)> = self
+        let snapshot: Vec<PowerScheduleSnapshot> = self
             .tvs
             .read()
             .await
             .values()
-            .map(|rt| {
-                (
-                    rt.record.config.id.clone(),
-                    rt.record.config.clone(),
-                    rt.last_power_off_window,
-                    rt.last_power_off_attempt,
-                    rt.record.state.pending,
-                )
+            .map(|rt| PowerScheduleSnapshot {
+                tv_id: rt.record.config.id.clone(),
+                tv_cfg: rt.record.config.clone(),
+                was_off: rt.last_power_off_window,
+                last_attempt: rt.last_power_off_attempt,
+                idle_since: rt.art_mode_idle_since,
+                prev_artwork: rt.art_mode_last_artwork.clone(),
+                is_pending: rt.record.state.pending,
             })
             .collect();
 
-        for (tv_id, tv_cfg, was_off, last_attempt, is_pending) in snapshot {
+        for PowerScheduleSnapshot {
+            tv_id,
+            tv_cfg,
+            was_off,
+            last_attempt,
+            idle_since,
+            prev_artwork,
+            is_pending,
+        } in snapshot
+        {
             let is_off = tv_cfg.power_schedule.is_off_window(now);
             if is_off {
-                let should_check = !was_off
-                    || last_attempt.is_none_or(|t| t.elapsed() >= Duration::from_secs(300));
-                if should_check {
-                    let online = self
-                        .driver
-                        .status(&tv_cfg)
-                        .await
-                        .map(|s| s.online)
-                        .unwrap_or(false);
-                    if online {
-                        if let Err(e) = self.power_off_tv(&tv_id).await {
-                            tracing::warn!(tv = %tv_cfg.name, error = %e, "Scheduled full power-off failed");
-                        }
-                    }
+                if !was_off {
                     let mut tvs = self.tvs.write().await;
                     if let Some(rt) = tvs.get_mut(&tv_id) {
                         rt.last_power_off_window = true;
-                        rt.last_power_off_attempt = Some(Instant::now());
                     }
-                    if !was_off {
-                        let _ = self.events.send(AppEvent::TvUpdated { tv_id });
+                    let _ = self.events.send(AppEvent::TvUpdated {
+                        tv_id: tv_id.clone(),
+                    });
+                }
+
+                // Short cooldown right after a power-off attempt so we don't double-send KEY_POWER
+                // while the TV is still shutting down.
+                if last_attempt.is_some_and(|t| t.elapsed() < idle_duration) {
+                    continue;
+                }
+
+                let status = match self.driver.status(&tv_cfg).await {
+                    Ok(st) => st,
+                    Err(e) => {
+                        tracing::debug!(tv = %tv_cfg.name, error = %e, "Failed to query TV status during power-off window");
+                        continue;
+                    }
+                };
+
+                if !status.online || !status.art_mode {
+                    // TV is either already off or actively being used (not in Art Mode):
+                    // never interrupt active usage and reset the idle timer.
+                    if idle_since.is_some() || prev_artwork.is_some() {
+                        let mut tvs = self.tvs.write().await;
+                        if let Some(rt) = tvs.get_mut(&tv_id) {
+                            rt.art_mode_idle_since = None;
+                            rt.art_mode_last_artwork = None;
+                        }
+                    }
+                    if status.online {
+                        tracing::debug!(
+                            tv = %tv_cfg.name,
+                            "TV is active (not in Art Mode) during power-off window; skipping power-off"
+                        );
+                    }
+                    continue;
+                }
+
+                // TV is online and in Art Mode: check for artwork change / activity.
+                let artwork_changed = match (&prev_artwork, &status.current_artwork) {
+                    (Some(prev), Some(curr)) => prev != curr,
+                    _ => false,
+                };
+
+                match idle_since {
+                    None => {
+                        let mut tvs = self.tvs.write().await;
+                        if let Some(rt) = tvs.get_mut(&tv_id) {
+                            rt.art_mode_idle_since = Some(Instant::now());
+                            rt.art_mode_last_artwork = status.current_artwork;
+                        }
+                        tracing::info!(
+                            tv = %tv_cfg.name,
+                            idle_secs = idle_duration.as_secs(),
+                            "TV is in Art Mode during power-off window; starting idle countdown"
+                        );
+                    }
+                    Some(_) if artwork_changed => {
+                        let mut tvs = self.tvs.write().await;
+                        if let Some(rt) = tvs.get_mut(&tv_id) {
+                            rt.art_mode_idle_since = Some(Instant::now());
+                            rt.art_mode_last_artwork = status.current_artwork;
+                        }
+                        tracing::info!(
+                            tv = %tv_cfg.name,
+                            "Art Mode activity detected (artwork changed); resetting idle countdown"
+                        );
+                    }
+                    Some(since) => {
+                        if let Some(curr) = status.current_artwork {
+                            if prev_artwork.is_none() {
+                                let mut tvs = self.tvs.write().await;
+                                if let Some(rt) = tvs.get_mut(&tv_id) {
+                                    rt.art_mode_last_artwork = Some(curr);
+                                }
+                            }
+                        }
+                        if since.elapsed() >= idle_duration {
+                            tracing::info!(
+                                tv = %tv_cfg.name,
+                                "TV remained idle in Art Mode past threshold; triggering full power-off"
+                            );
+                            if let Err(e) = self.power_off_tv(&tv_id).await {
+                                tracing::warn!(tv = %tv_cfg.name, error = %e, "Scheduled full power-off failed");
+                            }
+                            let mut tvs = self.tvs.write().await;
+                            if let Some(rt) = tvs.get_mut(&tv_id) {
+                                rt.art_mode_idle_since = None;
+                                rt.art_mode_last_artwork = None;
+                                rt.last_power_off_attempt = Some(Instant::now());
+                            }
+                        }
                     }
                 }
             } else if was_off {
@@ -1219,6 +1338,8 @@ impl AppManager {
                     if let Some(rt) = tvs.get_mut(&tv_id) {
                         rt.last_power_off_window = false;
                         rt.last_power_off_attempt = None;
+                        rt.art_mode_idle_since = None;
+                        rt.art_mode_last_artwork = None;
                     }
                 }
                 if tv_cfg.power_schedule.wake_on_end {
