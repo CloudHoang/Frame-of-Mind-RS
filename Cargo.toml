@@ -1,6 +1,6 @@
 [package]
 name = "frame-of-mind-rs"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Frame of Mind RS — Standalone Rust art server for Samsung The Frame TVs"
 

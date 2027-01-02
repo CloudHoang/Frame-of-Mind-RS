@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) | **Tiếng Việt**
 
+## [0.1.2] - 2027-01-02
+
+### Changed
+- Nâng cấp toàn bộ GitHub Actions (`actions/checkout@v7`, `actions/setup-node@v7` và các Docker actions) lên phiên bản hỗ trợ Node.js 24, loại bỏ cảnh báo Node.js 20 deprecated.
+
 ## [0.1.1] - 2027-01-02
 
 ### Added

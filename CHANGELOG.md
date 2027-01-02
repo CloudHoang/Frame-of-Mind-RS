@@ -2,6 +2,11 @@
 
 **English** | [Tiếng Việt](CHANGELOG-VI.md)
 
+## [0.1.2] - 2027-01-02
+
+### Changed
+- Upgraded GitHub Actions workflows (`actions/checkout@v7`, `actions/setup-node@v7`, and Docker actions) to Node.js 24-native versions to eliminate Node.js 20 deprecation warnings.
+
 ## [0.1.1] - 2027-01-02
 
 ### Added
