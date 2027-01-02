@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | **Tiếng Việt**
 
+## [0.1.1] - 2027-01-02
+
+### Added
+- **Hiển thị trạng thái TV trực tiếp trên Dashboard**: Thêm badge trạng thái TV ở góc trên bên phải (*Art Mode*, *Đang bật*, *Tắt theo lịch*, *Đang tắt*), tự động cập nhật mỗi 30 giây, đồng bộ qua SSE và bấm trực tiếp để làm mới.
+- **Nhiều khung giờ tắt/bật TV trong 1 ngày**: Hỗ trợ tạo nhiều khung giờ tắt hẳn / bật lại Art Mode khác nhau trong cùng một ngày (VD: giờ đi làm và ban đêm) với tên tùy chọn, nút bật/tắt từng khung giờ, chọn ngày áp dụng và tùy chọn tự đánh thức WoL (`wake_on_end`) riêng biệt. Tương thích ngược hoàn toàn với cấu hình cũ.
+
+### Fixed
+- Chỉ tắt nguồn TV theo lịch khi TV đang ở chế độ Art Mode và đứng yên liên tục ít nhất 1 phút, tránh tắt nhầm khi đang xem TV hoặc thao tác đổi tranh.
+
 ## [0.1.0] - 2026-12-29
 
 Phiên bản phát hành đầu tiên của **Frame of Mind RS** (package `frame-of-mind-rs`) — viết lại hoàn toàn bằng **Rust + Embedded Preact Web UI**, chạy độc lập trong 1 Docker container cho **Armbian (`linux/arm64`)** và **`linux/amd64`**, không phụ thuộc vào Home Assistant.

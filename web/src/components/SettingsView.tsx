@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { AlertTriangle, Moon, Power, Sun } from 'lucide-preact';
+import { AlertTriangle, Moon, Plus, Power, Sun, Trash2 } from 'lucide-preact';
 import { api } from '../api/client';
 import {
   OCCASIONS,
@@ -11,12 +11,13 @@ import {
   type ModeChoice,
   type PaletteChoice,
   type PowerSchedule,
+  type PowerScheduleWindow,
   type SelectionTier,
   type TvConfig,
   type TvDashboardState,
   type TvSettings,
 } from '../api/types';
-import type { TranslationDict } from '../i18n';
+import { formatStr, type TranslationDict } from '../i18n';
 
 interface SettingsViewProps {
   state: TvDashboardState;
@@ -40,6 +41,19 @@ export function SettingsView({ state, t, onRefresh, onToast }: SettingsViewProps
     wake_on_end: true,
   };
 
+  const windows: PowerScheduleWindow[] = ps.windows !== undefined
+    ? ps.windows
+    : [
+        {
+          id: 'default',
+          enabled: true,
+          off_time: ps.off_time || '23:00',
+          on_time: ps.on_time || '07:00',
+          days: ps.days ?? [1, 2, 3, 4, 5, 6, 7],
+          wake_on_end: ps.wake_on_end ?? true,
+        },
+      ];
+
   const patch = async (payload: { rotation?: boolean; settings?: Partial<TvSettings>; tv?: Partial<TvConfig> }) => {
     try {
       await api.patchSettings(tvId, payload);
@@ -50,16 +64,51 @@ export function SettingsView({ state, t, onRefresh, onToast }: SettingsViewProps
     }
   };
 
-  const patchPowerSchedule = (partial: Partial<PowerSchedule>) => {
-    patch({ tv: { power_schedule: { ...ps, ...partial } } });
+  const savePowerSchedule = (nextEnabled: boolean, nextWindows: PowerScheduleWindow[]) => {
+    const first = nextWindows[0];
+    patch({
+      tv: {
+        power_schedule: {
+          enabled: nextEnabled,
+          off_time: first?.off_time ?? ps.off_time ?? '23:00',
+          on_time: first?.on_time ?? ps.on_time ?? '07:00',
+          days: first?.days ?? ps.days ?? [1, 2, 3, 4, 5, 6, 7],
+          wake_on_end: first?.wake_on_end ?? ps.wake_on_end ?? true,
+          windows: nextWindows,
+        },
+      },
+    });
   };
 
-  const toggleDay = (day: number) => {
-    const exists = ps.days.includes(day);
+  const updateWindow = (winId: string, partial: Partial<PowerScheduleWindow>) => {
+    const nextWindows = windows.map((w) => (w.id === winId ? { ...w, ...partial } : w));
+    savePowerSchedule(ps.enabled, nextWindows);
+  };
+
+  const toggleWindowDay = (win: PowerScheduleWindow, day: number) => {
+    const exists = win.days.includes(day);
     const nextDays = exists
-      ? ps.days.filter((d) => d !== day)
-      : [...ps.days, day].sort((a, b) => a - b);
-    patchPowerSchedule({ days: nextDays });
+      ? win.days.filter((d) => d !== day)
+      : [...win.days, day].sort((a, b) => a - b);
+    updateWindow(win.id, { days: nextDays });
+  };
+
+  const addWindow = () => {
+    const hasNight = windows.some((w) => w.off_time >= '21:00' || w.off_time <= '02:00');
+    const newWin: PowerScheduleWindow = {
+      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `win-${Date.now()}`,
+      enabled: true,
+      off_time: hasNight ? '08:30' : '23:00',
+      on_time: hasNight ? '17:30' : '07:00',
+      days: hasNight ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, 5, 6, 7],
+      wake_on_end: true,
+    };
+    savePowerSchedule(ps.enabled, [...windows, newWin]);
+  };
+
+  const removeWindow = (winId: string) => {
+    const nextWindows = windows.filter((w) => w.id !== winId);
+    savePowerSchedule(ps.enabled, nextWindows);
   };
 
   const runPowerAction = async (action: 'off' | 'wake') => {
@@ -211,64 +260,120 @@ export function SettingsView({ state, t, onRefresh, onToast }: SettingsViewProps
                     <input
                       type="checkbox"
                       checked={ps.enabled}
-                      onChange={(e) => patchPowerSchedule({ enabled: (e.target as HTMLInputElement).checked })}
+                      onChange={(e) => savePowerSchedule((e.target as HTMLInputElement).checked, windows)}
                     />
                     <span class="slider" />
                   </label>
                 </div>
 
-                <div class="form-grid" style={{ marginTop: '12px' }}>
-                  <div class="form-group">
-                    <label class="form-label" for="ps-off-time">{t.settings.powerSchedule.offTime}</label>
-                    <input
-                      id="ps-off-time"
-                      class="input"
-                      type="time"
-                      value={ps.off_time}
-                      onChange={(e) => patchPowerSchedule({ off_time: (e.target as HTMLInputElement).value })}
-                    />
+                {windows.length === 0 ? (
+                  <div class="form-hint" style={{ marginTop: '12px' }}>
+                    {t.settings.powerSchedule.emptyWindows}
                   </div>
-                  <div class="form-group">
-                    <label class="form-label" for="ps-on-time">{t.settings.powerSchedule.onTime}</label>
-                    <input
-                      id="ps-on-time"
-                      class="input"
-                      type="time"
-                      value={ps.on_time}
-                      onChange={(e) => patchPowerSchedule({ on_time: (e.target as HTMLInputElement).value })}
-                    />
-                  </div>
-                </div>
+                ) : (
+                  <div class="schedule-window-list">
+                    {windows.map((win, idx) => (
+                      <div key={win.id} class={`schedule-window-card ${!ps.enabled || !win.enabled ? 'disabled' : ''}`}>
+                        <div class="schedule-window-header">
+                          <input
+                            class="input schedule-window-label-input"
+                            type="text"
+                            value={win.label ?? ''}
+                            placeholder={formatStr(t.settings.powerSchedule.windowDefaultLabel, { n: idx + 1 }) + ' — ' + t.settings.powerSchedule.windowLabelPlaceholder}
+                            onBlur={(e) => {
+                              const val = (e.target as HTMLInputElement).value.trim();
+                              if (val !== (win.label ?? '')) {
+                                updateWindow(win.id, { label: val || undefined });
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                (e.target as HTMLInputElement).blur();
+                              }
+                            }}
+                          />
+                          <label class="switch" aria-label={t.settings.powerSchedule.enabled}>
+                            <input
+                              type="checkbox"
+                              checked={win.enabled}
+                              onChange={(e) => updateWindow(win.id, { enabled: (e.target as HTMLInputElement).checked })}
+                            />
+                            <span class="slider" />
+                          </label>
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-ghost"
+                            title={t.settings.powerSchedule.removeWindow}
+                            aria-label={t.settings.powerSchedule.removeWindow}
+                            onClick={() => removeWindow(win.id)}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
 
-                <div class="form-group" style={{ marginTop: '12px' }}>
-                  <div class="form-label">{t.settings.powerSchedule.days}</div>
-                  <div class="chips-row">
-                    {[1, 2, 3, 4, 5, 6, 7].map((day, idx) => {
-                      const active = ps.days.includes(day);
-                      return (
-                        <button
-                          key={day}
-                          type="button"
-                          class={`chip ${active ? 'active' : ''}`}
-                          onClick={() => toggleDay(day)}
-                        >
-                          {t.settings.powerSchedule.dayLabels[idx]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                        <div class="form-grid">
+                          <div class="form-group">
+                            <label class="form-label" for={`ps-off-${win.id}`}>{t.settings.powerSchedule.offTime}</label>
+                            <input
+                              id={`ps-off-${win.id}`}
+                              class="input"
+                              type="time"
+                              value={win.off_time}
+                              onChange={(e) => updateWindow(win.id, { off_time: (e.target as HTMLInputElement).value })}
+                            />
+                          </div>
+                          <div class="form-group">
+                            <label class="form-label" for={`ps-on-${win.id}`}>{t.settings.powerSchedule.onTime}</label>
+                            <input
+                              id={`ps-on-${win.id}`}
+                              class="input"
+                              type="time"
+                              value={win.on_time}
+                              onChange={(e) => updateWindow(win.id, { on_time: (e.target as HTMLInputElement).value })}
+                            />
+                          </div>
+                        </div>
 
-                <label class="setting-row" style={{ cursor: 'pointer', marginTop: '8px' }}>
-                  <div class="setting-title" style={{ fontSize: '0.9rem' }}>
-                    {t.settings.powerSchedule.wakeOnEnd}
+                        <div class="form-group" style={{ marginTop: '10px' }}>
+                          <div class="form-label">{t.settings.powerSchedule.days}</div>
+                          <div class="chips-row">
+                            {[1, 2, 3, 4, 5, 6, 7].map((day, dIdx) => {
+                              const active = win.days.includes(day);
+                              return (
+                                <button
+                                  key={day}
+                                  type="button"
+                                  class={`chip ${active ? 'active' : ''}`}
+                                  onClick={() => toggleWindowDay(win, day)}
+                                >
+                                  {t.settings.powerSchedule.dayLabels[dIdx]}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <label class="setting-row" style={{ cursor: 'pointer', marginTop: '6px', paddingBottom: 0, borderBottom: 'none' }}>
+                          <div class="setting-title" style={{ fontSize: '0.88rem' }}>
+                            {t.settings.powerSchedule.wakeOnEnd}
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={win.wake_on_end}
+                            onChange={(e) => updateWindow(win.id, { wake_on_end: (e.target as HTMLInputElement).checked })}
+                          />
+                        </label>
+                      </div>
+                    ))}
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={ps.wake_on_end}
-                    onChange={(e) => patchPowerSchedule({ wake_on_end: (e.target as HTMLInputElement).checked })}
-                  />
-                </label>
+                )}
+
+                <div style={{ marginTop: '12px' }}>
+                  <button type="button" class="btn btn-sm" onClick={addWindow}>
+                    <Plus size={14} />
+                    {t.settings.powerSchedule.addWindow}
+                  </button>
+                </div>
 
                 {!state.tv.mac && (
                   <div class="notice-box row" style={{ gap: '8px', alignItems: 'flex-start', marginTop: '10px' }}>

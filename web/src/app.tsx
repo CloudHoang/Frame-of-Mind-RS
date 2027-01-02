@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import {
   Frame,
   Image,
   LogOut,
   Moon,
+  RefreshCw,
   Server,
   Settings,
   Sliders,
@@ -18,6 +19,7 @@ import type {
   ThemeChoice,
   TvConfig,
   TvDashboardState,
+  TvStatus,
 } from './api/types';
 import { getDict, getInitialLang, saveLang } from './i18n';
 import { ArtworkModal, type ModalArtworkItem } from './components/ArtworkModal';
@@ -58,6 +60,10 @@ export function App() {
   const [tvs, setTvs] = useState<TvConfig[]>([]);
   const [selectedTvId, setSelectedTvId] = useState<string | null>(null);
   const [tvState, setTvState] = useState<TvDashboardState | null>(null);
+  const [tvStatus, setTvStatus] = useState<TvStatus | null>(null);
+  const [tvStatusLoading, setTvStatusLoading] = useState(false);
+  const [tvStatusError, setTvStatusError] = useState(false);
+  const statusReqRef = useRef(0);
   const [catalog, setCatalog] = useState<ArtworkSummary[]>([]);
   const [tvManagerOpen, setTvManagerOpen] = useState(false);
   const [modalArtwork, setModalArtwork] = useState<ModalArtworkItem | ArtworkSummary | null>(null);
@@ -139,6 +145,27 @@ export function App() {
     }
   }, [pushToast, t.common.error]);
 
+  const loadTvStatus = useCallback(async (tvId: string) => {
+    const reqId = ++statusReqRef.current;
+    setTvStatusLoading(true);
+    try {
+      const st = await api.getTvStatus(tvId);
+      if (statusReqRef.current === reqId) {
+        setTvStatus(st);
+        setTvStatusError(false);
+      }
+    } catch {
+      if (statusReqRef.current === reqId) {
+        setTvStatus(null);
+        setTvStatusError(true);
+      }
+    } finally {
+      if (statusReqRef.current === reqId) {
+        setTvStatusLoading(false);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     loadAuth();
   }, [loadAuth]);
@@ -154,24 +181,37 @@ export function App() {
   useEffect(() => {
     if (!isAllowed || !selectedTvId) {
       setTvState(null);
+      setTvStatus(null);
+      setTvStatusError(false);
       return;
     }
     loadTvState(selectedTvId);
-  }, [isAllowed, selectedTvId, loadTvState]);
+    loadTvStatus(selectedTvId);
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadTvStatus(selectedTvId);
+      }
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, [isAllowed, selectedTvId, loadTvState, loadTvStatus]);
 
   // SSE subscription
   useEffect(() => {
     if (!isAllowed) return;
     return subscribeEvents({
       onTvUpdated: (tvId) => {
-        if (tvId === selectedTvId) loadTvState(tvId);
+        if (tvId === selectedTvId) {
+          loadTvState(tvId);
+          loadTvStatus(tvId);
+        }
       },
       onCatalogUpdated: () => {
         loadCatalog();
         if (selectedTvId) loadTvState(selectedTvId);
       },
     });
-  }, [isAllowed, selectedTvId, loadTvState, loadCatalog]);
+  }, [isAllowed, selectedTvId, loadTvState, loadTvStatus, loadCatalog]);
 
   const handleLogin = async (e: Event) => {
     e.preventDefault();
@@ -219,8 +259,44 @@ export function App() {
   }
 
   const refreshCurrent = () => {
-    if (selectedTvId) loadTvState(selectedTvId);
+    if (selectedTvId) {
+      loadTvState(selectedTvId);
+      loadTvStatus(selectedTvId);
+    }
   };
+
+  const selectedTv = tvs.find((x) => x.id === selectedTvId) ?? null;
+
+  const statusMeta = (() => {
+    if (!selectedTvId) return null;
+    if (tvStatusLoading && !tvStatus && !tvStatusError) {
+      return { cls: 'checking', label: t.tvStatus.checking };
+    }
+    if (tvStatusError) {
+      return { cls: 'off', label: t.tvStatus.unknown };
+    }
+    if (tvStatus?.online && tvStatus.art_mode) {
+      return { cls: 'art', label: t.tvStatus.artMode };
+    }
+    if (tvStatus?.online) {
+      return { cls: 'on', label: t.tvStatus.tvOn };
+    }
+    if (tvState?.in_power_off_window) {
+      return { cls: 'scheduled', label: t.tvStatus.scheduledOff };
+    }
+    return { cls: 'off', label: t.tvStatus.offline };
+  })();
+
+  const statusTooltip = selectedTv
+    ? [
+        selectedTv.name,
+        selectedTv.ip,
+        tvStatus?.model,
+        t.tvStatus.clickToRefresh,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : t.tvStatus.clickToRefresh;
 
   return (
     <div class="app-shell">
@@ -270,6 +346,20 @@ export function App() {
           </nav>
 
           <div class="header-controls">
+            {statusMeta && selectedTvId && (
+              <button
+                type="button"
+                class={`tv-status-pill ${statusMeta.cls}`}
+                onClick={() => loadTvStatus(selectedTvId)}
+                disabled={tvStatusLoading}
+                title={statusTooltip}
+                aria-label={statusMeta.label}
+              >
+                <span class="tv-status-dot" />
+                <span>{statusMeta.label}</span>
+                {tvStatusLoading && <RefreshCw size={12} class="spin" />}
+              </button>
+            )}
             <button class="btn btn-sm" onClick={toggleLang}>{lang.toUpperCase()}</button>
             <button class="btn btn-sm btn-icon" onClick={toggleTheme} aria-label="Theme">
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}

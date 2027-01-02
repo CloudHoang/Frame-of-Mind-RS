@@ -51,7 +51,10 @@ pub enum FitMode {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
-pub struct PowerSchedule {
+pub struct PowerScheduleWindow {
+    pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
     pub enabled: bool,
     /// Start of full power-off window ("HH:MM", e.g. "23:00")
     pub off_time: String,
@@ -59,14 +62,16 @@ pub struct PowerSchedule {
     pub on_time: String,
     /// Active ISO weekdays: 1=Mon .. 7=Sun
     pub days: Vec<u8>,
-    /// Wake TV via WoL + resume Art Mode when the window ends
+    /// Wake TV via WoL + resume Art Mode when this window ends
     pub wake_on_end: bool,
 }
 
-impl Default for PowerSchedule {
+impl Default for PowerScheduleWindow {
     fn default() -> Self {
         Self {
-            enabled: false,
+            id: uuid::Uuid::new_v4().to_string(),
+            label: None,
+            enabled: true,
             off_time: "23:00".to_string(),
             on_time: "07:00".to_string(),
             days: vec![1, 2, 3, 4, 5, 6, 7],
@@ -75,10 +80,10 @@ impl Default for PowerSchedule {
     }
 }
 
-impl PowerSchedule {
-    /// Returns true if `now` falls inside the configured full power-off window.
+impl PowerScheduleWindow {
+    /// Returns true if `now` falls inside this full power-off window.
     /// Supports both same-day windows (e.g. 09:00..17:00) and overnight windows (e.g. 23:00..07:00).
-    pub fn is_off_window(&self, now: chrono::NaiveDateTime) -> bool {
+    pub fn is_active(&self, now: chrono::NaiveDateTime) -> bool {
         use chrono::{Datelike, NaiveTime};
 
         if !self.enabled || self.days.is_empty() {
@@ -108,6 +113,72 @@ impl PowerSchedule {
             (t >= start && self.days.contains(&today_iso))
                 || (t < end && self.days.contains(&yesterday_iso))
         }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct PowerSchedule {
+    pub enabled: bool,
+    /// Legacy single-window start ("HH:MM", e.g. "23:00"), used when `windows` is `None`.
+    pub off_time: String,
+    /// Legacy single-window end ("HH:MM", e.g. "07:00"), used when `windows` is `None`.
+    pub on_time: String,
+    /// Legacy active ISO weekdays: 1=Mon .. 7=Sun, used when `windows` is `None`.
+    pub days: Vec<u8>,
+    /// Legacy wake-on-end flag, used when `windows` is `None`.
+    pub wake_on_end: bool,
+    /// Multiple power-off windows per day. When `Some`, supersedes the legacy single-window fields.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub windows: Option<Vec<PowerScheduleWindow>>,
+}
+
+impl Default for PowerSchedule {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            off_time: "23:00".to_string(),
+            on_time: "07:00".to_string(),
+            days: vec![1, 2, 3, 4, 5, 6, 7],
+            wake_on_end: true,
+            windows: None,
+        }
+    }
+}
+
+impl PowerSchedule {
+    /// Returns the effective list of power-off windows (falling back to legacy fields when `windows` is `None`).
+    pub fn effective_windows(&self) -> Vec<PowerScheduleWindow> {
+        match &self.windows {
+            Some(list) => list.clone(),
+            None => vec![PowerScheduleWindow {
+                id: "default".to_string(),
+                label: None,
+                enabled: true,
+                off_time: self.off_time.clone(),
+                on_time: self.on_time.clone(),
+                days: self.days.clone(),
+                wake_on_end: self.wake_on_end,
+            }],
+        }
+    }
+
+    /// Returns true if `now` falls inside any enabled power-off window.
+    pub fn is_off_window(&self, now: chrono::NaiveDateTime) -> bool {
+        if !self.enabled {
+            return false;
+        }
+        self.effective_windows().iter().any(|w| w.is_active(now))
+    }
+
+    /// Returns true if any currently active power-off window has `wake_on_end` enabled.
+    pub fn active_wake_on_end(&self, now: chrono::NaiveDateTime) -> bool {
+        if !self.enabled {
+            return false;
+        }
+        self.effective_windows()
+            .iter()
+            .any(|w| w.is_active(now) && w.wake_on_end)
     }
 }
 

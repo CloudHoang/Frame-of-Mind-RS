@@ -44,6 +44,7 @@ struct TvRuntime {
     last_error: Option<String>,
     push_lock: Arc<Mutex<()>>,
     last_power_off_window: bool,
+    last_power_off_wake_on_end: bool,
     last_power_off_attempt: Option<Instant>,
     art_mode_idle_since: Option<Instant>,
     art_mode_last_artwork: Option<String>,
@@ -98,6 +99,7 @@ impl AppManager {
                                     last_error: None,
                                     push_lock: Arc::new(Mutex::new(())),
                                     last_power_off_window: false,
+                                    last_power_off_wake_on_end: false,
                                     last_power_off_attempt: None,
                                     art_mode_idle_since: None,
                                     art_mode_last_artwork: None,
@@ -395,6 +397,7 @@ impl AppManager {
                 last_error: None,
                 push_lock: Arc::new(Mutex::new(())),
                 last_power_off_window: false,
+                last_power_off_wake_on_end: false,
                 last_power_off_attempt: None,
                 art_mode_idle_since: None,
                 art_mode_last_artwork: None,
@@ -1198,6 +1201,7 @@ impl AppManager {
             tv_id: String,
             tv_cfg: TvConfig,
             was_off: bool,
+            was_wake_on_end: bool,
             last_attempt: Option<Instant>,
             idle_since: Option<Instant>,
             prev_artwork: Option<String>,
@@ -1214,6 +1218,7 @@ impl AppManager {
                 tv_id: rt.record.config.id.clone(),
                 tv_cfg: rt.record.config.clone(),
                 was_off: rt.last_power_off_window,
+                was_wake_on_end: rt.last_power_off_wake_on_end,
                 last_attempt: rt.last_power_off_attempt,
                 idle_since: rt.art_mode_idle_since,
                 prev_artwork: rt.art_mode_last_artwork.clone(),
@@ -1225,6 +1230,7 @@ impl AppManager {
             tv_id,
             tv_cfg,
             was_off,
+            was_wake_on_end,
             last_attempt,
             idle_since,
             prev_artwork,
@@ -1233,11 +1239,15 @@ impl AppManager {
         {
             let is_off = tv_cfg.power_schedule.is_off_window(now);
             if is_off {
-                if !was_off {
+                let wake_on_end_now = tv_cfg.power_schedule.active_wake_on_end(now);
+                {
                     let mut tvs = self.tvs.write().await;
                     if let Some(rt) = tvs.get_mut(&tv_id) {
                         rt.last_power_off_window = true;
+                        rt.last_power_off_wake_on_end = wake_on_end_now;
                     }
+                }
+                if !was_off {
                     let _ = self.events.send(AppEvent::TvUpdated {
                         tv_id: tv_id.clone(),
                     });
@@ -1337,12 +1347,13 @@ impl AppManager {
                     let mut tvs = self.tvs.write().await;
                     if let Some(rt) = tvs.get_mut(&tv_id) {
                         rt.last_power_off_window = false;
+                        rt.last_power_off_wake_on_end = false;
                         rt.last_power_off_attempt = None;
                         rt.art_mode_idle_since = None;
                         rt.art_mode_last_artwork = None;
                     }
                 }
-                if tv_cfg.power_schedule.wake_on_end {
+                if was_wake_on_end {
                     if let Err(e) = self.wake_tv(&tv_id).await {
                         tracing::warn!(tv = %tv_cfg.name, error = %e, "Scheduled wake to Art Mode failed");
                     }

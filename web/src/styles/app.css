@@ -1008,6 +1008,92 @@ a:hover { text-decoration: underline; }
   flex-wrap: wrap;
 }
 
+/* TV Status Pill in Header */
+.tv-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.tv-status-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+.tv-status-pill.art {
+  background: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  color: var(--success);
+}
+.tv-status-pill.on {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--accent);
+}
+.tv-status-pill.scheduled {
+  background: var(--warning-bg);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  color: var(--warning);
+}
+.tv-status-pill.off {
+  background: var(--danger-bg);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  color: var(--danger);
+}
+.tv-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Multi-window Power Schedule Cards */
+.schedule-window-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.schedule-window-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: color-mix(in srgb, var(--bg-subtle) 35%, transparent);
+  transition: opacity 0.15s, border-color 0.15s;
+}
+.schedule-window-card.disabled {
+  opacity: 0.62;
+}
+.schedule-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.schedule-window-label-input {
+  flex: 1;
+  min-width: 140px;
+  padding: 5px 9px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .gallery-grid {

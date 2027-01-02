@@ -2,6 +2,15 @@
 
 **English** | [Tiếng Việt](CHANGELOG-VI.md)
 
+## [0.1.1] - 2027-01-02
+
+### Added
+- **Live TV Status Badge**: Displays real-time TV state (*Art Mode*, *TV Active*, *Scheduled Off*, *Off / Offline*) in the top-right dashboard header, with automatic 30s refresh, SSE updates, and click-to-refresh.
+- **Multiple Power-Off Schedules per Day**: Configure multiple independent power-off/on time windows per day (e.g. daytime work hours and overnight) with optional labels, per-window enable switches, weekday selectors, and per-window Wake-on-LAN (`wake_on_end`) settings. Fully backward-compatible with legacy single-window configs.
+
+### Fixed
+- Only trigger scheduled full power-off after the TV has remained idle in Art Mode for at least 1 minute, avoiding interruptions during active TV viewing or Art Mode browsing.
+
 ## [0.1.0] - 2026-12-29
 
 Initial release of **Frame of Mind RS** (package `frame-of-mind-rs`) — completely rewritten in **Rust + Embedded Preact Web UI**, running as a standalone single-container Docker service for **Armbian (`linux/arm64`)** and **`linux/amd64`**, with zero Home Assistant dependencies.

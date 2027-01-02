@@ -255,13 +255,14 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     use chrono::NaiveDate;
     use frame_of_mind_rs::models::PowerSchedule;
 
-    // 1. Overnight schedule 23:00 -> 07:00 on Mon..Fri (1..=5)
+    // 1. Overnight schedule 23:00 -> 07:00 on Mon..Fri (1..=5) (legacy single-window format)
     let sched = PowerSchedule {
         enabled: true,
         off_time: "23:00".into(),
         on_time: "07:00".into(),
         days: vec![1, 2, 3, 4, 5],
         wake_on_end: true,
+        windows: None,
     };
     // Monday 2026-12-28 23:30 -> inside window
     let mon_night = NaiveDate::from_ymd_opt(2026, 12, 28)
@@ -302,6 +303,7 @@ async fn test_power_off_schedule_logic_and_enforcement() {
                 on_time: "23:59".into(),
                 days: vec![1, 2, 3, 4, 5, 6, 7],
                 wake_on_end: true,
+                windows: None,
             },
             ..Default::default()
         })
@@ -368,4 +370,134 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     assert_eq!(driver.wake_calls(), 1);
     assert_eq!(driver.uploaded_count(), 1);
     assert!(!mgr.dashboard_state(&tv.id).await.unwrap().waiting_for_tv);
+}
+
+#[tokio::test]
+async fn test_multiple_power_schedule_windows_in_same_day() {
+    use chrono::NaiveDate;
+    use frame_of_mind_rs::models::{PowerSchedule, PowerScheduleWindow};
+
+    // Two windows in one day:
+    // 1) Work hours: 08:30 -> 17:30 Mon..Fri (wake_on_end = true)
+    // 2) Overnight:  23:00 -> 07:00 every day (wake_on_end = false)
+    // 3) Disabled midday window: 18:00 -> 20:00 (must not trigger)
+    let sched = PowerSchedule {
+        enabled: true,
+        windows: Some(vec![
+            PowerScheduleWindow {
+                id: "work".into(),
+                label: Some("Work hours".into()),
+                enabled: true,
+                off_time: "08:30".into(),
+                on_time: "17:30".into(),
+                days: vec![1, 2, 3, 4, 5],
+                wake_on_end: true,
+            },
+            PowerScheduleWindow {
+                id: "night".into(),
+                label: Some("Overnight".into()),
+                enabled: true,
+                off_time: "23:00".into(),
+                on_time: "07:00".into(),
+                days: vec![1, 2, 3, 4, 5, 6, 7],
+                wake_on_end: false,
+            },
+            PowerScheduleWindow {
+                id: "disabled-eve".into(),
+                label: Some("Disabled".into()),
+                enabled: false,
+                off_time: "18:00".into(),
+                on_time: "20:00".into(),
+                days: vec![1, 2, 3, 4, 5, 6, 7],
+                wake_on_end: true,
+            },
+        ]),
+        ..Default::default()
+    };
+
+    // Monday 2026-12-28
+    let mon = |h, m| {
+        NaiveDate::from_ymd_opt(2026, 12, 28)
+            .unwrap()
+            .and_hms_opt(h, m, 0)
+            .unwrap()
+    };
+    assert!(sched.is_off_window(mon(6, 30)));
+    assert!(!sched.active_wake_on_end(mon(6, 30))); // overnight has wake_on_end = false
+    assert!(!sched.is_off_window(mon(7, 30))); // morning Art Mode
+    assert!(sched.is_off_window(mon(9, 0))); // inside work hours
+    assert!(sched.active_wake_on_end(mon(9, 0))); // work hours has wake_on_end = true
+    assert!(!sched.is_off_window(mon(18, 30))); // evening Art Mode (disabled window ignored)
+    assert!(sched.is_off_window(mon(23, 15))); // overnight window
+
+    // Saturday 2026-12-26 10:00 -> work hours not active on weekend
+    let sat_morning = NaiveDate::from_ymd_opt(2026, 12, 26)
+        .unwrap()
+        .and_hms_opt(10, 0, 0)
+        .unwrap();
+    assert!(!sched.is_off_window(sat_morning));
+
+    // Explicit empty windows list must NOT fall back to legacy fields
+    let empty_sched = PowerSchedule {
+        enabled: true,
+        off_time: "00:00".into(),
+        on_time: "23:59".into(),
+        days: vec![1, 2, 3, 4, 5, 6, 7],
+        wake_on_end: true,
+        windows: Some(vec![]),
+    };
+    assert!(!empty_sched.is_off_window(mon(12, 0)));
+
+    // Verify PATCH /api/tvs/:id/settings persists multiple windows & /api/tvs/:id/status returns TV status
+    let (_dir, mgr, driver, app) = setup_test_app(2).await;
+    let tv = mgr
+        .create_tv(TvConfig {
+            name: "Living Frame".into(),
+            ip: "192.168.1.70".into(),
+            ..Default::default()
+        })
+        .await
+        .unwrap();
+
+    let patch_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::PATCH)
+                .uri(format!("/api/tvs/{}/settings", tv.id))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(
+                    json!({ "tv": { "power_schedule": sched } }).to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(patch_res.status(), StatusCode::OK);
+
+    let st = mgr.dashboard_state(&tv.id).await.unwrap();
+    assert_eq!(st.tv.power_schedule.effective_windows().len(), 3);
+
+    // Check /api/tvs/:id/status reflects Art Mode vs Active TV vs Offline
+    driver.set_online(true);
+    driver.set_art_mode(true);
+    let status_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri(format!("/api/tvs/{}/status", tv.id))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(status_res.status(), StatusCode::OK);
+    let status_json: serde_json::Value = serde_json::from_slice(
+        &axum::body::to_bytes(status_res.into_body(), 64 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(status_json["online"], true);
+    assert_eq!(status_json["art_mode"], true);
 }

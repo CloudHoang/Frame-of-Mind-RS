@@ -12,12 +12,23 @@ export interface AuthStatus {
   authenticated: boolean;
 }
 
-export interface PowerSchedule {
+export interface PowerScheduleWindow {
+  id: string;
+  label?: string;
   enabled: boolean;
   off_time: string; // "HH:MM" (VD: "23:00")
   on_time: string;  // "HH:MM" (VD: "07:00")
   days: number[];   // 1=Mon .. 7=Sun
   wake_on_end: boolean;
+}
+
+export interface PowerSchedule {
+  enabled: boolean;
+  off_time: string; // Legacy fallback "HH:MM"
+  on_time: string;  // Legacy fallback "HH:MM"
+  days: number[];   // Legacy fallback 1=Mon .. 7=Sun
+  wake_on_end: boolean;
+  windows?: PowerScheduleWindow[];
 }
 
 export interface TvConfig {
