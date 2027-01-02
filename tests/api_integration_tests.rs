@@ -340,7 +340,7 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     mgr.check_power_schedules_with_idle(idle).await;
     assert_eq!(driver.power_off_calls(), 1);
 
-    // Pushing an artwork during power-off window should defer (pending = true) and NOT upload
+    // Pushing an artwork while TV is OFFLINE during power-off window should defer (pending = true) and NOT upload
     mgr.show_artwork(&tv.id, "work-00", true, "during sleep".into())
         .await
         .unwrap();
@@ -348,6 +348,24 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     assert!(st.waiting_for_tv);
     assert!(st.in_power_off_window);
     assert_eq!(driver.uploaded_count(), 0);
+
+    // If TV is ONLINE (e.g. user turned TV on in Art Mode during scheduled off window),
+    // manual artwork change MUST succeed immediately instead of getting stuck in pending
+    driver.set_online(true);
+    driver.set_art_mode(true);
+    mgr.show_artwork(&tv.id, "work-01", true, "manual during window".into())
+        .await
+        .unwrap();
+    let st_online = mgr.dashboard_state(&tv.id).await.unwrap();
+    assert!(!st_online.waiting_for_tv);
+    assert_eq!(driver.uploaded_count(), 1);
+
+    // Turn TV back off and queue another offline artwork to test wake + pending flush on window exit
+    driver.set_online(false);
+    mgr.show_artwork(&tv.id, "work-00", true, "offline again".into())
+        .await
+        .unwrap();
+    assert!(mgr.dashboard_state(&tv.id).await.unwrap().waiting_for_tv);
 
     // Disable power-off schedule -> exiting window should trigger wake_to_art_mode + push pending
     mgr.patch_tv_settings(
@@ -368,7 +386,7 @@ async fn test_power_off_schedule_logic_and_enforcement() {
     .unwrap();
     mgr.check_power_schedules_with_idle(idle).await;
     assert_eq!(driver.wake_calls(), 1);
-    assert_eq!(driver.uploaded_count(), 1);
+    assert_eq!(driver.uploaded_count(), 2);
     assert!(!mgr.dashboard_state(&tv.id).await.unwrap().waiting_for_tv);
 }
 

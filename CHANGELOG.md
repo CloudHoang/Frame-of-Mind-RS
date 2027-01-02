@@ -2,6 +2,12 @@
 
 **English** | [Tiếng Việt](CHANGELOG-VI.md)
 
+## [0.1.3] - 2027-01-02
+
+### Fixed
+- Allow user-initiated artwork changes (*Next artwork*, *Show now*, *Hide*, Telegram buttons) to push immediately whenever the TV is currently online (e.g. in Art Mode) even during a scheduled power-off window, instead of getting stuck in `waiting_for_tv` (`pending`). Background scheduled rotations still defer during power-off windows.
+- Clarify the dashboard schedule badge label (`In scheduled off window`) so it does not contradict the live `TV: Art Mode` status indicator.
+
 ## [0.1.2] - 2027-01-02
 
 ### Changed

@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) | **Tiếng Việt**
 
+## [0.1.3] - 2027-01-02
+
+### Fixed
+- Cho phép các thao tác đổi tranh chủ động (*Tác phẩm tiếp theo*, *Hiển thị ngay*, *Ẩn*, nút Telegram) đẩy tranh lên TV ngay lập tức khi TV đang online (VD: đang ở Art Mode) kể cả khi đang nằm trong khung giờ lịch tắt, thay vì bị kẹt ở trạng thái `Đang chờ TV bật...`. Đổi tranh tự động nền vẫn tôn trọng khung giờ tắt.
+- Cập nhật nhãn badge thành `Trong khung giờ tắt theo lịch` để rõ ràng và không mâu thuẫn với trạng thái `TV: Art Mode`.
+
 ## [0.1.2] - 2027-01-02
 
 ### Changed

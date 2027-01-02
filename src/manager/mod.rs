@@ -670,6 +670,14 @@ impl AppManager {
     // --- Core TV Actions (1:1 parity with FrameManager) ---
 
     pub async fn show_next_auto(&self, tv_id: &str) -> Result<Option<String>> {
+        self.show_next_auto_inner(tv_id, true).await
+    }
+
+    async fn show_next_auto_inner(
+        &self,
+        tv_id: &str,
+        allow_during_off_window: bool,
+    ) -> Result<Option<String>> {
         let cfg = self.config.read().await.clone();
         let (tv_cfg, state) = {
             let tvs = self.tvs.read().await;
@@ -685,8 +693,14 @@ impl AppManager {
         // Priority 1: queued artwork
         if let Some(ref qid) = state.queued {
             if works.iter().any(|w| w.id == *qid) && !state.hidden.contains(qid) {
-                self.show_artwork(tv_id, qid, false, "chosen in advance".to_string())
-                    .await?;
+                self.show_artwork_inner(
+                    tv_id,
+                    qid,
+                    false,
+                    "chosen in advance".to_string(),
+                    allow_during_off_window,
+                )
+                .await?;
                 return Ok(Some(qid.clone()));
             }
         }
@@ -723,7 +737,8 @@ impl AppManager {
 
         match choice {
             Some(c) => {
-                self.show_artwork(tv_id, &c.id, false, c.reason).await?;
+                self.show_artwork_inner(tv_id, &c.id, false, c.reason, allow_during_off_window)
+                    .await?;
                 Ok(Some(c.id))
             }
             None => Ok(None),
@@ -736,6 +751,18 @@ impl AppManager {
         artwork_id: &str,
         manual: bool,
         reason: String,
+    ) -> Result<()> {
+        self.show_artwork_inner(tv_id, artwork_id, manual, reason, true)
+            .await
+    }
+
+    async fn show_artwork_inner(
+        &self,
+        tv_id: &str,
+        artwork_id: &str,
+        manual: bool,
+        reason: String,
+        allow_during_off_window: bool,
     ) -> Result<()> {
         let artwork = self
             .find_artwork(artwork_id)
@@ -803,7 +830,8 @@ impl AppManager {
         });
 
         // Push to TV
-        self.push_current_to_tv(tv_id, &artwork, &image_path).await;
+        self.push_current_to_tv(tv_id, &artwork, &image_path, allow_during_off_window)
+            .await;
 
         // Send notifications (Telegram + Webhook)
         let notif_reason = if reason.is_empty() && manual {
@@ -824,7 +852,13 @@ impl AppManager {
         Ok(())
     }
 
-    async fn push_current_to_tv(&self, tv_id: &str, artwork: &Artwork, image_path: &Path) {
+    async fn push_current_to_tv(
+        &self,
+        tv_id: &str,
+        artwork: &Artwork,
+        image_path: &Path,
+        allow_during_off_window: bool,
+    ) {
         let (push_lock, tv_cfg, existing_cid) = {
             let tvs = self.tvs.read().await;
             let Some(rt) = tvs.get(tv_id) else {
@@ -846,10 +880,12 @@ impl AppManager {
 
         let _guard = push_lock.lock().await;
 
-        // Respect full power-off schedule: never push/wake TV during the power-off window.
-        if tv_cfg
-            .power_schedule
-            .is_off_window(Local::now().naive_local())
+        // Respect full power-off schedule for background/automatic pushes:
+        // defer during the off window. User-initiated changes are allowed if the TV is currently online.
+        if !allow_during_off_window
+            && tv_cfg
+                .power_schedule
+                .is_off_window(Local::now().naive_local())
         {
             let mut tvs = self.tvs.write().await;
             if let Some(rt) = tvs.get_mut(tv_id) {
@@ -921,6 +957,11 @@ impl AppManager {
             if let Some(rt) = tvs.get_mut(tv_id) {
                 rt.record.state.pending = !pushed_ok;
                 rt.last_error = err_msg;
+                if pushed_ok {
+                    // User or system just changed artwork: reset Art Mode idle countdown
+                    rt.art_mode_idle_since = Some(Instant::now());
+                    rt.art_mode_last_artwork = None;
+                }
                 if let Some(cid) = new_cid {
                     rt.record.state.uploads.retain(|u| u.artwork_id != artwork.id);
                     rt.record.state.uploads.push(UploadEntry {
@@ -1152,7 +1193,7 @@ impl AppManager {
             .collect();
 
         for tv_id in due_ids {
-            if let Err(e) = self.show_next_auto(&tv_id).await {
+            if let Err(e) = self.show_next_auto_inner(&tv_id, false).await {
                 tracing::warn!(tv_id = %tv_id, error = %e, "Scheduled artwork change failed");
             }
         }
@@ -1368,7 +1409,7 @@ impl AppManager {
                     if let Some(art_id) = cur {
                         if let Some(art) = self.find_artwork(&art_id).await {
                             if let Some(img_path) = self.resolve_image_path(&art_id).await {
-                                self.push_current_to_tv(&tv_id, &art, &img_path).await;
+                                self.push_current_to_tv(&tv_id, &art, &img_path, false).await;
                             }
                         }
                     }
@@ -1397,7 +1438,7 @@ impl AppManager {
         for (tv_id, art_id) in pending {
             if let Some(art) = self.find_artwork(&art_id).await {
                 if let Some(img_path) = self.resolve_image_path(&art_id).await {
-                    self.push_current_to_tv(&tv_id, &art, &img_path).await;
+                    self.push_current_to_tv(&tv_id, &art, &img_path, false).await;
                 }
             }
         }

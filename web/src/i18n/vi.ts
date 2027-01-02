@@ -30,7 +30,7 @@ export const vi = {
   },
   gallery: {
     waitingForTv: 'Đang chờ TV bật...',
-    poweredOffBySchedule: 'Đang tắt hẳn theo lịch',
+    poweredOffBySchedule: 'Trong khung giờ tắt theo lịch',
     manualSelection: 'Chọn thủ công',
     noArtwork: 'Chưa có tác phẩm nào đang hiển thị.',
     favorite: 'Yêu thích',

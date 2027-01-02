@@ -32,7 +32,7 @@ export const en: TranslationDict = {
   },
   gallery: {
     waitingForTv: 'Waiting for TV...',
-    poweredOffBySchedule: 'Powered off by schedule',
+    poweredOffBySchedule: 'In scheduled off window',
     manualSelection: 'Manual selection',
     noArtwork: 'No artwork is currently displayed.',
     favorite: 'Favorite',
